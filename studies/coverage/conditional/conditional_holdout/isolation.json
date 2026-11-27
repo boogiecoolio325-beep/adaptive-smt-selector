@@ -1,0 +1,26 @@
+{
+  "historical_diversity": {
+    "formulas": 1024,
+    "programs": 236,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 235
+  },
+  "uniform": {
+    "formulas": 1024,
+    "programs": 241,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 238
+  }
+}

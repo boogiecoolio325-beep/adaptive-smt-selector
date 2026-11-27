@@ -32,6 +32,8 @@ TRANSFER_NAMES = ("structure_primary", "structure_single_family", *(f"structure_
 COVERAGE_GROUPS["transfer"] = tuple(
     n for n in TRANSFER_NAMES if (DEFAULT_MODEL.parents[1] / "studies/coverage/transfer" / n / "model.joblib").is_file()
 )
+if (DEFAULT_MODEL.parents[1] / "studies/coverage/conditional/conditional_holdout/model.joblib").is_file():
+    COVERAGE_GROUPS["conditional"] = ("conditional_holdout",)
 COVERAGE_DIRS = {name: folder for folder, entries in COVERAGE_GROUPS.items() for name in entries}
 
 def main():

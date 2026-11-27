@@ -207,10 +207,13 @@ class GraphPolicy:
     full: object = None
     kind: str = "context_graph"
 
-    def choose(self, z, counts):
+    def scores(self, z, counts):
         value = (1 - self.graph_weight) * self.baseline.scores(z)
         for blend, head in ((1 - self.full_weight, self.early), (self.full_weight, self.full)):
             if blend and head is not None:
                 value += self.graph_weight * blend * average(head.predict(z, counts, members(self.method)), self.method)
         value[:, self.anchor] += 1e-9
-        return np.argmax(value, axis=1)
+        return value
+
+    def choose(self, z, counts):
+        return np.argmax(self.scores(z, counts), axis=1)
