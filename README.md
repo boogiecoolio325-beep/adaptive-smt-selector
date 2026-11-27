@@ -6,7 +6,7 @@
 
 训练和部署共享公式预处理。项目比较语法计数、规范化前后的 38 项结构特征、非线性乘积和布尔结构，另实现 MachSMT 的成对比较器与经验成本模型。按家族划分训练和测试，可直接查看每个结构组在两个集合上的实际求解器偏好。[聚类与 MachSMT 实验](studies/fastest/README.md) · [独立本机实验的封存记录](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/e1e99bbd88b2dbcd0883d17e2ae4b333b4ae43eb)
 
-竞赛条目回放中，随机森林覆盖 2026 年三方并集的 **1088/1127（96.54%）**，固定 Z3 为 **1039/1127**。核查官方 cvc5 提交发现，其启动脚本显式启用 `--use-portfolio`。这组成绩描述的是选择一个竞赛条目的效果。项目实求使用显式关闭该选项的 cvc5，可单独核验完全禁用候选调度的结果。5 秒本机测试使用直接执行的三个二进制，cvc5 的默认 portfolio 选项经查询为 false。[严格执行与归档回放](studies/coverage/README.md) · [官方 cvc5 运行包](https://zenodo.org/records/20571963) · [实求命令](examples/commands.json)
+竞赛条目回放中，随机森林覆盖 2026 年三方并集的 **1088/1127（96.54%）**，固定 Z3 为 **1039/1127**。核查官方 cvc5 提交发现，其启动脚本显式启用 `--use-portfolio`。这组成绩描述的是选择一个竞赛条目的效果。当前实求命令显式关闭 cvc5 portfolio，并把 Z3 固定为预处理后只调用一个 SMT 搜索引擎。早期 5 秒本机测试使用默认 Z3 tactic；该配置可能依次运行不同搜索算法。[严格执行与归档回放](studies/coverage/README.md) · [官方 cvc5 运行包](https://zenodo.org/records/20571963) · [实求命令](examples/commands.json)
 
 ## 使用
 

@@ -15,6 +15,11 @@ def load_commands(config, mapping):
         if not isinstance(args, list) or not args or not all(isinstance(s, str) and s for s in args):
             raise ValueError(f"expected a nonempty argument list for {solver}")
         executable = args[0]
+        portfolio_flag = any(a.split("=", 1)[0] == "--use-portfolio" and
+                             a.lower() not in ("--use-portfolio=false", "--use-portfolio=0")
+                             for a in args[1:])
+        if Path(executable).name == "starexec_run_sq" or portfolio_flag:
+            raise ValueError(f"{solver} must use a single-engine command")
         if "/" in executable and not Path(executable).is_absolute():
             executable = str((config.parent / executable).resolve())
         commands[solver] = [executable, *args[1:]]
@@ -44,28 +49,25 @@ def run_stage(argv, deadline):
 
 
 def execute(stages, commands, path, start, budget):
+    if len(stages) != 1 or stages[0].get("max_wall_s") != "remaining":
+        raise ValueError("live solving requires exactly one solver for the remaining budget")
+    solver = stages[0]["solver"]
+    if solver not in commands:
+        raise ValueError(f"missing command for {solver}")
     absolute = str(Path(path).resolve())
     deadline = start + budget
-    history = []
+    now = perf_counter()
+    attempts = []
     answer = "unknown"
-    for stage in stages:
-        solver = stage["solver"]
-        if solver not in commands:
-            raise ValueError(f"missing command for {solver}")
-        now = perf_counter()
-        if now >= deadline:
-            break
-        cap = stage["max_wall_s"]
-        stop = deadline if cap == "remaining" else min(deadline, now + cap)
-        status, detail = run_stage([*commands[solver], absolute], stop)
+    if now < deadline:
+        status, detail = run_stage([*commands[solver], absolute], deadline)
         finished = perf_counter()
-        if finished > stop and status in ("sat", "unsat"):
+        if finished > deadline and status in ("sat", "unsat"):
             status = "timeout"
         item = dict(solver=solver, status=status, wall_s=round(finished - now, 6))
         if detail:
             item["detail"] = detail
-        history.append(item)
+        attempts.append(item)
         if status in ("sat", "unsat"):
             answer = status
-            break
-    return dict(answer=answer, elapsed_s=round(perf_counter() - start, 6), attempts=history)
+    return dict(answer=answer, elapsed_s=round(perf_counter() - start, 6), attempts=attempts)

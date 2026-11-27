@@ -19,6 +19,7 @@ from .runner import execute, load_commands
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib"
 COVERAGE_GROUPS = {
     "": ("comp22", "comp23", "comp24", "cav25", "local", "panel", "rewrite", "algebra"),
+    "single": ("single_family", "single_program", "single_temporal", "single_cold"),
     "official": ("family25", "cross26", "temporal26", "program26"),
     "motifs": ("graph25", "graph26", "rolling26"),
     "multitask": ("neural25", "neural26", "neural_program26"),
@@ -139,7 +140,8 @@ def main():
         if "motif_rule" in bundle and bundle["motif_rule"].kind != "fixed":
             from .coverage.motifs import count_function
             count_function()
-        if "neural" in bundle and bundle["neural"].mode != "fixed":
+        if (("neural" in bundle and bundle["neural"].mode != "fixed") or
+                ("single" in bundle and bundle["single"].kind != "fixed")):
             from .coverage.motifs import count_function
             from .coverage.rewrite import library
             count_function()

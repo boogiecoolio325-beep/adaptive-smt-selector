@@ -13,6 +13,24 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "single" in bundle:
+        from .single_features import features
+        from .single_model import design
+
+        rule = bundle["single"]
+        if rule.kind == "fixed":
+            if not Path(path).is_file():
+                raise ValueError("input file not found")
+            parsed = perf_counter()
+            j = rule.anchor
+        else:
+            vector, counts, _ = features(Path(path).read_bytes())
+            parsed = perf_counter()
+            j = int(rule.choose(design(vector[None,:],counts[None,:]))[0])
+        return dict(input=str(path),solver=bundle["solvers"][j],profile=bundle["source"],
+                    objective="solved_union_coverage",model=bundle["name"],solver_input="original",
+                    total_budget_s=bundle["limit_s"],feature_s=parsed-start,
+                    inference_s=perf_counter()-parsed), None
     if "robust" in bundle:
         from .rewrite import prepare as bounded
 

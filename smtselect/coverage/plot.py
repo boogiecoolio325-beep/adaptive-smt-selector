@@ -21,11 +21,11 @@ def points():
         rows.append((name, 100 * s / u, 100 * f / u, f"{s:,} / {u:,}"))
 
     for name, path in (
-        ("2026  ·  historical programs allowed", "official/temporal26"),
-        ("2026  ·  source programs held out", "official/program26"),
-        ("2025  ·  four families held out", "official/family25"),
-        ("CAV 2025  ·  five families held out", "cav25"),
-        ("Local  ·  614 formulas, five families", "panel"),
+        ("Competition entry 2026 · historical programs allowed", "official/temporal26"),
+        ("Competition entry 2026 · source programs held out", "official/program26"),
+        ("Competition entry 2025 · four families held out", "official/family25"),
+        ("CAV 2025, default Z3 · five families held out", "cav25"),
+        ("Local, default Z3 · 614 formulas, five families", "panel"),
     ):
         d = load(path + "/results.json")
         s = d["selector"]
@@ -33,24 +33,33 @@ def points():
     s = load("rewrite/live_results.json")
     d = load("rewrite/results.json")
     add(
-        "Local  ·  1,254 formulas, two families",
+        "Local, default Z3 · 1,254 formulas, two families",
         s["covered_base_union"],
         d["fixed"]["base/yices2"]["solved"],
         s["base_union"],
     )
     d = load("algebra/results.json")["all"]
     add(
-        "Local  ·  2,382 formulas, five families",
+        "Local, default Z3 · 2,382 formulas, five families",
         d["selector"]["solved"],
         d["fixed"][d["best_fixed"]]["solved"],
         d["selector"]["union"],
     )
+    d = load("robust/robust_local/results.json")["all"]
+    add("Local, default Z3 · 486 new formulas", d["selector"]["solved"],
+        d["fixed"][d["best_fixed"]]["solved"],d["selector"]["union"])
+    for name, filename, cap in (("Single engine · held-out CAV families","single/single_family",300),
+                                ("Single engine · held-out CAV programs","single/single_program",300),
+                                ("Single engine · local 2026, historical policy","standalone",1200)):
+        if (ROOT/filename/"results.json").exists():
+            d=load(filename+"/results.json")[str(cap)]
+            add(name,d["selector"]["solved"],d["fixed"][d["best_fixed"]]["solved"],d["selector"]["union"])
     return rows
 
 
 def plot():
     rows = points()
-    fig, ax = plt.subplots(figsize=(9.4, 4.15), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10.7, 1.65 + len(rows)*.43), layout="constrained")
     for i, (_, s, f, u) in enumerate(rows):
         ax.plot([s, f], [i, i], color="#889499", linewidth=2, zorder=1)
         ax.scatter(f, i, facecolors="white", edgecolors="#3f4a52", s=70, lw=1.6, zorder=2)

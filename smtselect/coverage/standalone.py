@@ -14,7 +14,6 @@ from queue import Queue
 from time import perf_counter
 
 import joblib
-import numpy as np
 from threadpoolctl import threadpool_limits
 from smtselect.data import digest
 from smtselect.features import formula_input
@@ -22,7 +21,6 @@ from smtselect.fastest.local import physical_cpus
 from smtselect.runner import run_stage
 from smtselect.study.data import read_table, writer, put_json
 from .features import ROOT
-from .score import outcome
 from .serve import decide
 from .temporal import SIGNATURES
 
@@ -116,6 +114,12 @@ def measure(formulas, bins, cache, workers):
     verify()
     rows = read_table(DIR / "predictions.csv.gz")
     info = json.loads((DIR / "commands.json").read_text())
+    measure_reference(rows, formulas, bins, cache, workers, DIR, digest(DIR / "freeze.json"), info)
+
+
+def measure_reference(rows, formulas, bins, cache, workers, dest, identity, info):
+    dest.mkdir(parents=True, exist_ok=True)
+    deadlines = {r["instance"]: float(r.get("budget_s", LIMIT)) for r in rows}
     for s, b in zip(SOLVERS, bins):
         if digest(Path(b)) != info["solvers"][s]["sha256"]:
             raise ValueError("different executable: " + s)
@@ -129,7 +133,7 @@ def measure(formulas, bins, cache, workers):
         ):
             raise ValueError("different reference input")
     cache.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(cache / (digest(DIR / "freeze.json")[:20] + ".sqlite3"))
+    db = sqlite3.connect(cache / (identity[:20] + ".sqlite3"))
     db.execute("PRAGMA journal_mode=WAL")
     db.execute(
         "CREATE TABLE IF NOT EXISTS trials(instance TEXT,solver TEXT,status TEXT,seconds REAL,cpu INTEGER,detail TEXT, PRIMARY KEY(instance,solver))"
@@ -153,16 +157,17 @@ def measure(formulas, bins, cache, workers):
         options = info["solvers"][s]["options"]
         cmd = [prlimit, f"--as={MEMORY}", "--", bins[j], *options, str((formulas / k).resolve())]
         start = perf_counter()
-        deadline = start + LIMIT
+        limit = deadlines[k]
+        deadline = start + limit
         status, detail = run_stage(cmd, deadline)
         dt = perf_counter() - start
-        if status in ("sat", "unsat") and dt > LIMIT:
+        if status in ("sat", "unsat") and dt > limit:
             status = "timeout"
         if status == "error" and any(
             v in detail.lower() for v in ("memory", "bad_alloc", "allocation", "malloc", "out of mem")
         ):
             status = "memout"
-        return k, s, status, min(dt, LIMIT), state.cpu, detail
+        return k, s, status, min(dt, limit), state.cpu, detail
 
     with ThreadPoolExecutor(len(cpus), initializer=init) as pool:
         waiting = [pool.submit(one, t) for t in jobs]
@@ -175,12 +180,12 @@ def measure(formulas, bins, cache, workers):
     if db.execute("SELECT count(*) FROM trials").fetchone()[0] != len(rows) * 3:
         raise ValueError("reference set incomplete")
     fields = ("instance", "solver", "status", "seconds", "cpu", "detail")
-    with writer(DIR / "reference.csv.gz", fields) as out:
+    with writer(dest / "reference.csv.gz", fields) as out:
         out.writerows(
             dict(zip(fields, r)) for r in db.execute("SELECT * FROM trials ORDER BY instance,solver")
         )
     put_json(
-        DIR / "machine.json",
+        dest / "machine.json",
         dict(
             cpus=cpus,
             linux=os.uname().release,
@@ -190,7 +195,8 @@ def measure(formulas, bins, cache, workers):
                 if l.startswith("model name")
             ),
             trials=len(rows) * 3,
-            limit_s=LIMIT,
+            limits_s=sorted(set(deadlines.values())),
+            hostname=os.uname().nodename,
             address_space_bytes=MEMORY,
         ),
     )
@@ -202,37 +208,13 @@ def score():
     verify()
     p = read_table(DIR / "predictions.csv.gz")
     trials = read_table(DIR / "reference.csv.gz")
-    index = {(r["instance"], r["solver"]): r for r in trials}
-    if len(index) != len(p) * 3 or len(index) != len(trials):
-        raise ValueError("invalid reference population")
-    t = np.full((len(p), 3), np.inf)
-    for i, r in enumerate(p):
-        fields = [index[r["instance"], s] for s in SOLVERS]
-        answers = {v["status"] for v in fields if v["status"] in ("sat", "unsat")}
-        if len(answers) > 1:
-            raise ValueError("contradictory reference answers")
-        for j, v in enumerate(fields):
-            if v["status"] in ("sat", "unsat"):
-                t[i, j] = float(v["seconds"])
-    chosen = np.array([SOLVERS.index(r["solver"]) for r in p])
-    ids = np.arange(len(p))
-    overhead = np.array([float(r["preparation_s"]) + float(r["inference_s"]) for r in p])
-    result = {}
-    for limit in (60.0, 300.0, 1200.0):
-        fixed = t <= limit
-        union = fixed.any(axis=1)
-        ok = t[ids, chosen] + overhead <= limit
-        best = int(fixed.sum(axis=0).argmax())
-        result[str(int(limit))] = dict(
-            total=len(p),
-            selector=outcome(ok, union),
-            best_fixed=SOLVERS[best],
-            fixed={s: outcome(fixed[:, j], union) for j, s in enumerate(SOLVERS)},
-            gained_over_best_fixed=int((ok & ~fixed[:, best]).sum()),
-            lost_to_best_fixed=int((~ok & fixed[:, best]).sum()),
-        )
+    from .single_score import grade
+
+    result, rows = grade(p, trials, (60.0, 300.0, 1200.0), official=True)
     put_json(DIR / "results.json", result)
-    print(result, flush=True)
+    with writer(DIR / "outcomes.csv.gz", list(rows[0])) as out:
+        out.writerows(rows)
+    print({k: r["selector"] for k, r in result.items()}, flush=True)
 
 
 if __name__ == "__main__":
