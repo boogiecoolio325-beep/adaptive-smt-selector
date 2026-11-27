@@ -29,10 +29,28 @@
 | 三者都能解 | 10,965 | 37 | 1,421 | 12,423 / 12,423 |
 | 三者都未解 | 2,567 | 0 | 2,471 | 分母外的 5,038 题 |
 
+## 用同一个成功集合判据比较学习方法
+
+以下各行使用完全相同的四个外折。对每种方法，只在该折训练源程序的内部验证记录里选参数，用全部训练题重拟合，然后对外折每题给出唯一选择。所有方法都使用 300 秒三个候选的成败标签。聚类在训练集学习 24 个中心，利用组内的可解偏好为新题指派一个求解器。[逐题选择及其冻结记录](comparison/freeze.json) · [各折开发参数](comparison/validation_choices.json)
+
+| 方法 | 命中 / 20,320 | 命中率 | 较固定 Z3 净增 | 仅一方能解时命中 / 2,331 |
+|---|---:|---:|---:|---:|
+| 固定 Z3 | 18,861 | 92.82% | 0 | 1,222 |
+| 24 个结构聚类 | 19,320 | 95.08% | 459 | 1,525 |
+| 决策树 | 19,334 | 95.15% | 473 | 1,566 |
+| 随机森林 | 19,471 | 95.82% | 610 | 1,649 |
+| XGBoost | 19,473 | 95.83% | 612 | 1,637 |
+| MLP | 19,248 | 94.72% | 387 | 1,515 |
+| 极端随机树 | 19,536 | 96.14% | 675 | 1,694 |
+| 每折按开发命中数选型的策略 | **19,522** | **96.07%** | **661** | **1,678** |
+
+只做结构聚类并学习组内偏好就比固定 Z3 多命中 459 题。按开发数据选出的逐题模型在这批题上比纯聚类再多命中 202 题。极端随机树在第四折比开发集选出的 XGBoost 多命中 14 题；后验模型对照保留了这项差异，正式四折成绩使用原冻结选择。[集合命中与逐折结果](comparison/results.json)
+
 ```bash
 python -m smtselect.coverage.single_train --cache "$CAV_DIR" --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.single_score reference --cache "$CAV_DIR" --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.single_score score --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.cav_folds
 python -m smtselect.coverage.cav_folds --verify-files "$CAV_DIR/formulas/non-incremental/QF_NIA"
+python -m smtselect.coverage.cav_models score
 ```

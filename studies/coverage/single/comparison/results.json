@@ -1,0 +1,118 @@
+{
+  "instances": 25358,
+  "union": 20320,
+  "models": {
+    "cluster24": {
+      "prediction": {
+        "solved": 19320,
+        "union": 20320,
+        "missing": 1000,
+        "coverage": 0.9507874015748031
+      },
+      "only_one_hit": 1525,
+      "one_or_two_hit": 6897,
+      "by_fold": {
+        "cav_fold0": 3443,
+        "cav_fold1": 3261,
+        "cav_fold2": 8175,
+        "cav_fold3": 4441
+      }
+    },
+    "tree": {
+      "prediction": {
+        "solved": 19334,
+        "union": 20320,
+        "missing": 986,
+        "coverage": 0.9514763779527559
+      },
+      "only_one_hit": 1566,
+      "one_or_two_hit": 6911,
+      "by_fold": {
+        "cav_fold0": 3414,
+        "cav_fold1": 3243,
+        "cav_fold2": 8222,
+        "cav_fold3": 4455
+      }
+    },
+    "forest": {
+      "prediction": {
+        "solved": 19471,
+        "union": 20320,
+        "missing": 849,
+        "coverage": 0.9582185039370079
+      },
+      "only_one_hit": 1649,
+      "one_or_two_hit": 7048,
+      "by_fold": {
+        "cav_fold0": 3449,
+        "cav_fold1": 3258,
+        "cav_fold2": 8277,
+        "cav_fold3": 4487
+      }
+    },
+    "extra": {
+      "prediction": {
+        "solved": 19536,
+        "union": 20320,
+        "missing": 784,
+        "coverage": 0.9614173228346456
+      },
+      "only_one_hit": 1694,
+      "one_or_two_hit": 7113,
+      "by_fold": {
+        "cav_fold0": 3467,
+        "cav_fold1": 3311,
+        "cav_fold2": 8261,
+        "cav_fold3": 4497
+      }
+    },
+    "boost": {
+      "prediction": {
+        "solved": 19473,
+        "union": 20320,
+        "missing": 847,
+        "coverage": 0.9583169291338582
+      },
+      "only_one_hit": 1637,
+      "one_or_two_hit": 7050,
+      "by_fold": {
+        "cav_fold0": 3468,
+        "cav_fold1": 3267,
+        "cav_fold2": 8255,
+        "cav_fold3": 4483
+      }
+    },
+    "mlp": {
+      "prediction": {
+        "solved": 19248,
+        "union": 20320,
+        "missing": 1072,
+        "coverage": 0.947244094488189
+      },
+      "only_one_hit": 1515,
+      "one_or_two_hit": 6825,
+      "by_fold": {
+        "cav_fold0": 3396,
+        "cav_fold1": 3235,
+        "cav_fold2": 8204,
+        "cav_fold3": 4413
+      }
+    },
+    "selector": {
+      "prediction": {
+        "solved": 19522,
+        "union": 20320,
+        "missing": 798,
+        "coverage": 0.9607283464566929
+      },
+      "only_one_hit": 1678,
+      "one_or_two_hit": 7099,
+      "by_fold": {
+        "cav_fold0": 3467,
+        "cav_fold1": 3311,
+        "cav_fold2": 8261,
+        "cav_fold3": 4483
+      }
+    }
+  }
+}
