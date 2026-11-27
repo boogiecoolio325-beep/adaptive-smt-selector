@@ -1,0 +1,40 @@
+{
+  "folds": {
+    "cav_fold0": {
+      "instances": 4679,
+      "choices": {
+        "z3": 3346,
+        "yices2": 1333
+      },
+      "freeze_sha256": "34d3f56caaf2175b017b0e45528e3d97fc90ab0adaf7a0c0e383a88e0f29fcd9"
+    },
+    "cav_fold1": {
+      "instances": 4843,
+      "choices": {
+        "z3": 3141,
+        "yices2": 1689,
+        "cvc5": 13
+      },
+      "freeze_sha256": "b95b340305bf5496d9d2f3aeb152d680bb1dc1e9979a769884cdd723412c22c6"
+    },
+    "cav_fold2": {
+      "instances": 9842,
+      "choices": {
+        "z3": 8126,
+        "yices2": 1701,
+        "cvc5": 15
+      },
+      "freeze_sha256": "712f37344a11facd9a02953f453b3ac8c8e58233e5a5c8fc40b36e7c5c3901e9"
+    },
+    "cav_fold3": {
+      "instances": 5994,
+      "choices": {
+        "z3": 4009,
+        "yices2": 1969,
+        "cvc5": 16
+      },
+      "freeze_sha256": "10ac297256c17176f7ca5492cbb7b9a912787e412afc51b1a81334f264b27469"
+    }
+  },
+  "matched": 25358
+}

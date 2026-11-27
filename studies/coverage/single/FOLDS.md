@@ -14,6 +14,8 @@
 
 单选在每个外折均超过该折最强固定求解器。按题合计命中率 96.07%，固定 Z3 为 92.82%，等概率随机单选期望为 16,910.67/20,320。模型命中了 899 道 Z3 未解题，丢了 238 道 Z3 可解题，净增 661 道，距并集还有 798 道。加进选择开销后 19,521 道仍在 300 秒内完成。总计 1,621 个源程序组，5,038 道三者均未解。[四模型及逐题选择的冻结提交](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/e432833) · [可复算的总分及分折统计](program_folds.json)
 
+从全部 25,358 份原始文件重新调用部署决策函数，每次选择均与冻结记录一致。首次复核在一处提升树分支发现浮点取整差异，现统一在对数及比例变换前转为训练使用的 float32。另在单次源程序留出的 4,679 个输入和完整家族留出的 22,091 个输入上逐个完成了同样的核对。[四折在线复核](program_folds_online.json) · [源程序复核](single_program/online_verification.json) · [家族复核](single_family/online_verification.json) · [取整修正与回归测试](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/16fd040)
+
 在只有一到两个候选能解的 7,897 道题上，模型命中 7,099 道，Z3 命中 6,438 道，随机期望 4,487.67 道。仅一方能解时，模型分别命中 Z3 的 1,032/1,222、cvc5 的 0/165、Yices2 的 646/944。只有 Z3 和 cvc5 能解时，模型命中 498/546。选择是根据公式计算的，模型未学会识别这一历史版本中 cvc5 的独解题。[逐成功集合统计](program_folds.json)
 
 | 300 秒内实际可解的候选 | 选了 Z3 | 选了 cvc5 | 选了 Yices2 | 命中 / 有解 |
@@ -32,4 +34,5 @@ python -m smtselect.coverage.single_train --cache "$CAV_DIR" --source cav_fold0 
 python -m smtselect.coverage.single_score reference --cache "$CAV_DIR" --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.single_score score --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.cav_folds
+python -m smtselect.coverage.cav_folds --verify-files "$CAV_DIR/formulas/non-incremental/QF_NIA"
 ```
