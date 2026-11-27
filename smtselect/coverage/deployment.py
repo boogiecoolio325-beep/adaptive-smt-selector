@@ -12,7 +12,7 @@ FILE = DIR / "deployment.json"
 def select():
     details = {}
     for use, suffix in (("primary", "temporal"), ("unseen_program", "cold")):
-        names = ["window_" + suffix, "incidence_" + suffix]
+        names = ["window_" + suffix, "incidence_" + suffix, "pair_gate_" + suffix]
         if len({digest(DIR / n / "training.csv.gz") for n in names}) != 1:
             raise ValueError("model comparison requires identical historical targets and validation folds")
         options = {}
@@ -31,8 +31,9 @@ def select():
                 model_sha256=digest(p / "model.joblib"),
                 predictions_sha256=digest(p / "predictions.csv.gz"),
             )
-        final = max(names, key=lambda n: options[n]["training_covered"])
-        details[use] = dict(profile=final, candidates=options)
+        baseline = max(names[:2], key=lambda n: options[n]["training_covered"])
+        final = max((baseline, names[2]), key=lambda n: options[n]["training_covered"])
+        details[use] = dict(profile=final, originally_registered_window_choice=baseline, candidates=options)
     put_json(
         FILE,
         {

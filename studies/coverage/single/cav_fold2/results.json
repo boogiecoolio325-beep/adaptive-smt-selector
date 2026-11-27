@@ -1,0 +1,652 @@
+{
+  "300": {
+    "total": 9842,
+    "prediction": {
+      "solved": 8261,
+      "union": 8537,
+      "missing": 276,
+      "coverage": 0.9676701417359729
+    },
+    "selector": {
+      "solved": 8261,
+      "union": 8537,
+      "missing": 276,
+      "coverage": 0.9676701417359729
+    },
+    "outside_union": 1305,
+    "membership_gained_over_best_fixed": 287,
+    "membership_lost_to_best_fixed": 75,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 8049,
+        "union": 8537,
+        "missing": 488,
+        "coverage": 0.942837062199836
+      },
+      "cvc5": {
+        "solved": 6169,
+        "union": 8537,
+        "missing": 2368,
+        "coverage": 0.7226191870680567
+      },
+      "yices2": {
+        "solved": 7974,
+        "union": 8537,
+        "missing": 563,
+        "coverage": 0.9340517746280895
+      }
+    },
+    "gained_over_best_fixed": 287,
+    "lost_to_best_fixed": 75,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 7397.333333333333,
+    "chosen": {
+      "z3": 8126,
+      "yices2": 1701,
+      "cvc5": 15
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 319,
+        "union": 380,
+        "missing": 61,
+        "coverage": 0.8394736842105263
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 10,
+        "missing": 10,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 220,
+        "union": 361,
+        "missing": 141,
+        "coverage": 0.6094182825484764
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 2668,
+        "correct_choice": 2392,
+        "fixed": {
+          "z3": 2180,
+          "cvc5": 300,
+          "yices2": 2105
+        },
+        "expected_uniform_random_hits": 1528.3333333333333
+      },
+      "one": {
+        "eligible": 751,
+        "correct_choice": 539,
+        "fixed": {
+          "z3": 380,
+          "cvc5": 10,
+          "yices2": 361
+        },
+        "expected_uniform_random_hits": 250.33333333333334
+      },
+      "two": {
+        "eligible": 1917,
+        "correct_choice": 1853,
+        "fixed": {
+          "z3": 1800,
+          "cvc5": 290,
+          "yices2": 1744
+        },
+        "expected_uniform_random_hits": 1278.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 1305,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 844,
+          "cvc5": 0,
+          "yices2": 461
+        }
+      },
+      "z3": {
+        "instances": 380,
+        "eligible": 380,
+        "correct_choice": 319,
+        "wrong_choice": 61,
+        "solved_within_shared_budget": 319,
+        "choices": {
+          "z3": 319,
+          "cvc5": 0,
+          "yices2": 61
+        }
+      },
+      "cvc5": {
+        "instances": 10,
+        "eligible": 10,
+        "correct_choice": 0,
+        "wrong_choice": 10,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 6,
+          "cvc5": 0,
+          "yices2": 4
+        }
+      },
+      "z3|cvc5": {
+        "instances": 173,
+        "eligible": 173,
+        "correct_choice": 159,
+        "wrong_choice": 14,
+        "solved_within_shared_budget": 159,
+        "choices": {
+          "z3": 155,
+          "cvc5": 4,
+          "yices2": 14
+        }
+      },
+      "yices2": {
+        "instances": 361,
+        "eligible": 361,
+        "correct_choice": 220,
+        "wrong_choice": 141,
+        "solved_within_shared_budget": 220,
+        "choices": {
+          "z3": 141,
+          "cvc5": 0,
+          "yices2": 220
+        }
+      },
+      "z3|yices2": {
+        "instances": 1627,
+        "eligible": 1627,
+        "correct_choice": 1627,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1627,
+        "choices": {
+          "z3": 1167,
+          "cvc5": 0,
+          "yices2": 460
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 117,
+        "eligible": 117,
+        "correct_choice": 67,
+        "wrong_choice": 50,
+        "solved_within_shared_budget": 67,
+        "choices": {
+          "z3": 50,
+          "cvc5": 0,
+          "yices2": 67
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 5869,
+        "eligible": 5869,
+        "correct_choice": 5869,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 5869,
+        "choices": {
+          "z3": 5444,
+          "cvc5": 11,
+          "yices2": 414
+        }
+      }
+    },
+    "clusters": {
+      "0": {
+        "samples": 858,
+        "union": 778,
+        "correct_choice": 713,
+        "solved": 713,
+        "fixed": [
+          690,
+          246,
+          717
+        ],
+        "training_support": 592,
+        "training_favorite": "z3"
+      },
+      "1": {
+        "samples": 217,
+        "union": 197,
+        "correct_choice": 194,
+        "solved": 194,
+        "fixed": [
+          194,
+          174,
+          171
+        ],
+        "training_support": 495,
+        "training_favorite": "z3"
+      },
+      "2": {
+        "samples": 84,
+        "union": 81,
+        "correct_choice": 81,
+        "solved": 81,
+        "fixed": [
+          81,
+          80,
+          72
+        ],
+        "training_support": 258,
+        "training_favorite": "z3"
+      },
+      "3": {
+        "samples": 644,
+        "union": 593,
+        "correct_choice": 577,
+        "solved": 577,
+        "fixed": [
+          558,
+          403,
+          555
+        ],
+        "training_support": 816,
+        "training_favorite": "z3"
+      },
+      "4": {
+        "samples": 453,
+        "union": 275,
+        "correct_choice": 245,
+        "solved": 245,
+        "fixed": [
+          248,
+          150,
+          232
+        ],
+        "training_support": 563,
+        "training_favorite": "z3"
+      },
+      "6": {
+        "samples": 2245,
+        "union": 2232,
+        "correct_choice": 2175,
+        "solved": 2175,
+        "fixed": [
+          2175,
+          1981,
+          2202
+        ],
+        "training_support": 746,
+        "training_favorite": "z3"
+      },
+      "7": {
+        "samples": 50,
+        "union": 36,
+        "correct_choice": 36,
+        "solved": 36,
+        "fixed": [
+          35,
+          15,
+          28
+        ],
+        "training_support": 231,
+        "training_favorite": "z3"
+      },
+      "9": {
+        "samples": 191,
+        "union": 170,
+        "correct_choice": 155,
+        "solved": 155,
+        "fixed": [
+          134,
+          89,
+          149
+        ],
+        "training_support": 451,
+        "training_favorite": "z3"
+      },
+      "10": {
+        "samples": 11,
+        "union": 1,
+        "correct_choice": 1,
+        "solved": 1,
+        "fixed": [
+          1,
+          1,
+          1
+        ],
+        "training_support": 88,
+        "training_favorite": "yices2"
+      },
+      "11": {
+        "samples": 273,
+        "union": 232,
+        "correct_choice": 218,
+        "solved": 218,
+        "fixed": [
+          212,
+          117,
+          209
+        ],
+        "training_support": 834,
+        "training_favorite": "yices2"
+      },
+      "12": {
+        "samples": 457,
+        "union": 344,
+        "correct_choice": 330,
+        "solved": 330,
+        "fixed": [
+          327,
+          152,
+          257
+        ],
+        "training_support": 1028,
+        "training_favorite": "z3"
+      },
+      "13": {
+        "samples": 614,
+        "union": 473,
+        "correct_choice": 460,
+        "solved": 460,
+        "fixed": [
+          381,
+          258,
+          462
+        ],
+        "training_support": 1158,
+        "training_favorite": "yices2"
+      },
+      "14": {
+        "samples": 7,
+        "union": 7,
+        "correct_choice": 7,
+        "solved": 7,
+        "fixed": [
+          7,
+          7,
+          7
+        ],
+        "training_support": 722,
+        "training_favorite": "z3"
+      },
+      "15": {
+        "samples": 28,
+        "union": 27,
+        "correct_choice": 26,
+        "solved": 26,
+        "fixed": [
+          26,
+          26,
+          25
+        ],
+        "training_support": 82,
+        "training_favorite": "z3"
+      },
+      "16": {
+        "samples": 80,
+        "union": 16,
+        "correct_choice": 16,
+        "solved": 16,
+        "fixed": [
+          14,
+          3,
+          15
+        ],
+        "training_support": 181,
+        "training_favorite": "yices2"
+      },
+      "17": {
+        "samples": 323,
+        "union": 88,
+        "correct_choice": 79,
+        "solved": 79,
+        "fixed": [
+          31,
+          2,
+          78
+        ],
+        "training_support": 515,
+        "training_favorite": "yices2"
+      },
+      "18": {
+        "samples": 330,
+        "union": 171,
+        "correct_choice": 171,
+        "solved": 171,
+        "fixed": [
+          171,
+          138,
+          148
+        ],
+        "training_support": 638,
+        "training_favorite": "z3"
+      },
+      "19": {
+        "samples": 1941,
+        "union": 1883,
+        "correct_choice": 1862,
+        "solved": 1862,
+        "fixed": [
+          1861,
+          1767,
+          1843
+        ],
+        "training_support": 482,
+        "training_favorite": "z3"
+      },
+      "20": {
+        "samples": 341,
+        "union": 280,
+        "correct_choice": 275,
+        "solved": 275,
+        "fixed": [
+          275,
+          173,
+          232
+        ],
+        "training_support": 583,
+        "training_favorite": "z3"
+      },
+      "21": {
+        "samples": 166,
+        "union": 138,
+        "correct_choice": 130,
+        "solved": 130,
+        "fixed": [
+          126,
+          54,
+          112
+        ],
+        "training_support": 428,
+        "training_favorite": "z3"
+      },
+      "22": {
+        "samples": 121,
+        "union": 111,
+        "correct_choice": 107,
+        "solved": 107,
+        "fixed": [
+          103,
+          44,
+          102
+        ],
+        "training_support": 767,
+        "training_favorite": "z3"
+      },
+      "23": {
+        "samples": 408,
+        "union": 404,
+        "correct_choice": 403,
+        "solved": 403,
+        "fixed": [
+          399,
+          289,
+          357
+        ],
+        "training_support": 702,
+        "training_favorite": "z3"
+      }
+    },
+    "hindsight_one_solver_per_cluster_ceiling": 8247,
+    "families": {
+      "20170427-VeryMax": {
+        "total": 7257,
+        "prediction": {
+          "solved": 5810,
+          "union": 5989,
+          "missing": 179,
+          "coverage": 0.9701118717649023
+        },
+        "selector": {
+          "solved": 5810,
+          "union": 5989,
+          "missing": 179,
+          "coverage": 0.9701118717649023
+        },
+        "fixed": [
+          5600,
+          4068,
+          5474
+        ]
+      },
+      "20210219-Dartagnan": {
+        "total": 84,
+        "prediction": {
+          "solved": 81,
+          "union": 81,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 81,
+          "union": 81,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          81,
+          80,
+          72
+        ]
+      },
+      "20220315-MathProblems": {
+        "total": 11,
+        "prediction": {
+          "solved": 1,
+          "union": 1,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 1,
+          "union": 1,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          1,
+          1,
+          1
+        ]
+      },
+      "AProVE": {
+        "total": 2409,
+        "prediction": {
+          "solved": 2290,
+          "union": 2386,
+          "missing": 96,
+          "coverage": 0.9597652975691534
+        },
+        "selector": {
+          "solved": 2290,
+          "union": 2386,
+          "missing": 96,
+          "coverage": 0.9597652975691534
+        },
+        "fixed": [
+          2288,
+          1943,
+          2350
+        ]
+      },
+      "LassoRanker": {
+        "total": 18,
+        "prediction": {
+          "solved": 16,
+          "union": 17,
+          "missing": 1,
+          "coverage": 0.9411764705882353
+        },
+        "selector": {
+          "solved": 16,
+          "union": 17,
+          "missing": 1,
+          "coverage": 0.9411764705882353
+        },
+        "fixed": [
+          16,
+          16,
+          15
+        ]
+      },
+      "UltimateAutomizer": {
+        "total": 6,
+        "prediction": {
+          "solved": 6,
+          "union": 6,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 6,
+          "union": 6,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          6,
+          6,
+          6
+        ]
+      },
+      "UltimateLassoRanker": {
+        "total": 9,
+        "prediction": {
+          "solved": 9,
+          "union": 9,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 9,
+          "union": 9,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          9,
+          9,
+          9
+        ]
+      },
+      "calypto": {
+        "total": 48,
+        "prediction": {
+          "solved": 48,
+          "union": 48,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 48,
+          "union": 48,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          48,
+          46,
+          47
+        ]
+      }
+    },
+    "training_cluster_favorite_solved_before_overhead": 8175
+  }
+}

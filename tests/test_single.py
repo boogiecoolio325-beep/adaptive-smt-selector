@@ -94,6 +94,18 @@ class SingleEngineTests(unittest.TestCase):
         self.assertEqual(isolated(dev, held, "single_cold"), [unique])
         self.assertEqual(len(held), 1)
 
+    def test_pairwise_gate_routes_only_one_action_and_ignores_agreement_labels(self):
+        from smtselect.coverage.motifs import WIDTH
+        from smtselect.coverage.pair_gate import fit, route
+
+        scores = np.array([[.8, .95, .2], [.3, .7, .1], [.5, .5, .99], [.9, .2, .8]])
+        np.testing.assert_array_equal(route(scores, .5), [2, 1, 0, 1])
+        np.testing.assert_array_equal(route(scores, 1.), [2, 0, 0, 2])
+        z = np.ones((4, WIDTH + 1))
+        labels = np.array([[1, 0, 0], [1, 1, 1], [0, 0, 0], [1, 0, 0]], dtype=bool)
+        heads = fit("extra", z, labels, np.ones(4))
+        np.testing.assert_allclose(heads.predict(z[:1]), [[.25, .25, .5]])
+
     def test_preprocessing_has_no_access_to_expected_result_or_benchmark_name(self):
         raw = Path("examples/product.smt2").read_bytes()
         x, g, sha = features(raw)

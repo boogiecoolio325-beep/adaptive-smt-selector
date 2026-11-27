@@ -39,7 +39,7 @@ def audit(profile):
     features = [table[i] for i in order]
     counts = checked_counts(source, table)[order]
     z = design(matrix(features), counts).astype("<f4", copy=False)
-    if profile.startswith("incidence_"):
+    if profile.startswith(("incidence_", "pair_gate_")):
         from . import incidence
 
         lookup = {(r["instance"], r["formula_sha256"]): r for r in read_table(DIR / "incidence.csv.gz")}

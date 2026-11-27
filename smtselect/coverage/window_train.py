@@ -171,11 +171,11 @@ def training_manifest(path, local, old, folds):
                 )
 
 
-def train(profile, cache, workers):
+def prepare_training(profile, cache, extended):
     path = DIR / profile
     path.mkdir(parents=True, exist_ok=True)
     local, old, test = datasets(profile, cache)
-    extended = profile.startswith("incidence_")
+    added = latency = None
     if extended:
         from . import incidence
 
@@ -212,6 +212,13 @@ def train(profile, cache, workers):
             },
         ),
     )
+    return local, old, test, added, latency, long, folds, fixed
+
+
+def train(profile, cache, workers):
+    local, old, test, added, latency, long, folds, fixed = prepare_training(
+        profile, cache, profile.startswith("incidence_")
+    )
     scores = {("fixed", "direct", False, 0.0): fixed}
     with ThreadPoolExecutor(workers) as pool:
         for result in pool.map(lambda k: validate(k, local, old, folds), KINDS):
@@ -235,6 +242,18 @@ def train(profile, cache, workers):
         )
         rule = window_model.DeadlinePolicy(kind, ar, mode, bias, e.get(aux), l, d)
     name = f"{kind}/{mode}/historical{int(aux)}/bias{bias:g}"
+    freeze_policy(
+        profile, name, rule, winner, scores, ["method", "window", "use_archive", "anchor_bias"],
+        local, test, added, latency, long, fixed,
+    )
+    print(profile, len(local), len(long), len(old), winner, scores[winner], flush=True)
+
+
+def freeze_policy(profile, name, rule, winner, scores, columns, local, test, added, latency, long, fixed):
+    from . import incidence
+
+    path = DIR / profile
+    extended = added is not None
     bundle = dict(
         single=rule,
         source=profile,
@@ -254,7 +273,7 @@ def train(profile, cache, workers):
             validation_union=int((local.t[long] <= 1200.0).any(axis=1).sum()),
             training_selected_fixed_covered=fixed,
             criterion="chosen solver belongs to the full-budget success set",
-            columns=["method", "window", "use_archive", "anchor_bias", "covered"],
+            columns=[*columns, "covered"],
             rows=[[*k, v] for k, v in scores.items()],
         ),
     )
@@ -263,8 +282,8 @@ def train(profile, cache, workers):
     with writer(path / "predictions.csv.gz", [*ID_FIELDS, "solver", "preparation_s", "inference_s"]) as out:
         for i, r in enumerate(test):
             start = perf_counter()
-            if kind == "fixed":
-                j = anchor
+            if rule.kind == "fixed":
+                j = rule.anchor
                 prep = 0.0
             else:
                 vector = design(target_x[i : i + 1], counts[i : i + 1])
@@ -282,7 +301,6 @@ def train(profile, cache, workers):
             )
     files = ("model.joblib", "validation.json", "training.csv.gz", "isolation.json", "predictions.csv.gz")
     put_json(path / "freeze.json", {f: digest(path / f) for f in files})
-    print(profile, len(local), len(long), len(old), winner, scores[winner], flush=True)
 
 
 if __name__ == "__main__":
