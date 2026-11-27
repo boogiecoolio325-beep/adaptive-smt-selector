@@ -17,7 +17,7 @@ from . import matched, window_model
 from .single_features import DIR, ID_FIELDS, archive, checked_counts
 from .single_model import design
 from .single_score import align
-from .single_train import isolated, matrix, observed, summarize_split
+from .single_train import PROGRAM_FOLDS, isolated, matrix, observed, summarize_split
 from .standalone import SOLVERS
 from .temporal import origin
 
@@ -51,6 +51,17 @@ def sample(source, all_rows, kept, times, caps):
     )
 
 
+def historical_times(rows, cache=None):
+    keys = {r["instance"] for r in rows}
+    if cache is not None:
+        raw = archive(cache, keys)
+        return np.array([observed(raw, r["instance"])[0] for r in rows])
+    records = [
+        r for fold in PROGRAM_FOLDS for r in read_table(DIR / fold / "reference.csv.gz") if r["instance"] in keys
+    ]
+    return align(rows, records)
+
+
 def datasets(profile, cache):
     target = read_table(DIR / "later.csv.gz")
     cold = "single_cold" if profile.endswith("_cold") else None
@@ -70,8 +81,7 @@ def datasets(profile, cache):
     caps = np.array([float(manifest[r["instance"]]["budget_s"]) for r in dev])
     hist = isolated(historical, target, cold)
     hist = isolated(hist, dev, None)
-    runs = archive(cache, {r["instance"] for r in hist})
-    hist_t = np.array([observed(runs, r["instance"])[0] for r in hist])
+    hist_t = historical_times(hist, cache)
     loc = sample("matched", matching, dev, dev_t, caps)
     old = sample("cav", historical, hist, hist_t, np.full(len(hist), 300.0))
     return loc, old, target
@@ -305,7 +315,7 @@ def freeze_policy(profile, name, rule, winner, scores, columns, local, test, add
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--cache", type=Path, required=True)
+    p.add_argument("--cache", type=Path, help="read the original CAV logs in place of the bundled reference rows")
     p.add_argument("--source", nargs="+", choices=PROFILES, default=list(PROFILES))
     p.add_argument("--workers", type=int, default=4)
     args = p.parse_args()

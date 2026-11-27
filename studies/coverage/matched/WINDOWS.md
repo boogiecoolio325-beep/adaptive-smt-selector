@@ -7,3 +7,12 @@
 主部署协议允许历史同源程序，另发布完全隔离源程序的结果。两套各自按开发折做唯一选择，同样在此前冻结的全部 1329 个测试输入上计分，不按测试得分选用策略。
 
 同一组开发折还比较“聚类后在组内预测”的模型。先用训练公式的结构和图邻域学习 24 个中心，每组达到 60 个开发样本时训练局部极端随机树，局部模型的权重为组内支持量除以该量加 80。其他组使用全局随机森林。在线依据该公式的结构分到一个组，按实际训练支持量综合组内与全局的成功概率，只启动概率最高的一个求解器。开发验证同时保留纯聚类、全局森林和组内模型各自的解出数。
+
+仓库提供历史特征、三种配置的运行记录与分组信息。重新拟合可在单独的工作副本运行以下命令，模型与预测会写入该副本的对应目录。训练脚本只读取历史运行标签，后续测试公式仅提供结构特征。运行原始 CAV 日志时可另传 `--cache` 指向包含 `logs/nia` 的目录。[成对模型的开发准入条件](PAIR_GATE.md)
+
+```bash
+python -m smtselect.coverage.window_train --workers 4
+python -m smtselect.coverage.pair_gate_train --source pair_gate_temporal
+python -m smtselect.coverage.pair_gate_train --source pair_gate_cold
+python -m smtselect.coverage.deployment
+```

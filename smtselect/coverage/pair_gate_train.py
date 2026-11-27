@@ -66,7 +66,7 @@ def train(profile, cache):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", choices=PROFILES, required=True)
-    p.add_argument("--cache", type=Path, required=True)
+    p.add_argument("--cache", type=Path, help="read the original CAV logs in place of the bundled reference rows")
     args = p.parse_args()
     with threadpool_limits(1):
         train(args.source, args.cache)
