@@ -132,6 +132,23 @@ def score():
     put_json(DIR / "results.json", report)
     with writer(DIR / "paired_evidence.csv.gz", list(details[0])) as out:
         out.writerows(details)
+    body = [
+        "# 同一公式两轮运行是否有共同的成功求解器", "",
+        f'第一轮参考并集有 {report["first_union"]:,} 题。对于其中 {report["already_verified_witnesses"]:,} 题，'
+        '所选求解器已在独立参考运行和端到端实求中各成功一次。'
+        f'对其余 {report["full_repeat_panels"]} 题，三个引擎分别在同一服务器按原配置再运行完整 1,200 秒。',
+        "", "| 配对结果 | 题数 |", "|---|---:|",
+        f'| 两轮至少一家相同的求解器均成功 | {report["shared_successful_solver"]:,} |',
+        f'| 两轮都可解，但成功集合互不相交 | {report["disjoint_successful_sets"]:,} |',
+        f'| 第一轮可解，第二轮三方均失败 | {report["second_union_empty"]:,} |', "",
+        f'在这批第一轮可解的公式上，两轮合计有 {report["eligible_instance_rounds"]:,} 个可解题次。'
+        f'允许事后为每题选一个求解器、并在两轮始终使用同一方，最高能覆盖 '
+        f'{report["maximum_deterministic_hits"]:,} 个题次（{report["maximum_fraction"]:.3%}）。'
+        f'已部署选择器在同一份配对数据上覆盖 {report["selected_hits"]:,} 个题次。', "",
+        '这份配对上界刻画已观察到的运行可重复性。正式的单轮成绩仍按原始独立测量的逐题并集计算。'
+        '[登记方法](PROTOCOL.md) · [独立重复运行](repeated/reference.csv.gz) · [逐题共同见证](paired_evidence.csv.gz) · [另一轮实际单选成绩](../single/window_temporal/live_results.json)', "",
+    ]
+    (DIR / "README.md").write_text("\n".join(body))
     print(report, flush=True)
 
 
