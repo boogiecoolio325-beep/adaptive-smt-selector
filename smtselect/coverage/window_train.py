@@ -225,6 +225,21 @@ def prepare_training(profile, cache, extended):
     return local, old, test, added, latency, long, folds, fixed
 
 
+def fit_selected(local, old, winner):
+    kind, mode, aux, bias = winner
+    if kind == "fixed":
+        anchor = int((local.t[local.limits == 1200] <= 1200).sum(axis=0).argmax())
+        return window_model.DeadlinePolicy(kind, anchor, mode, bias)
+    anchor, early, late, direct = components(
+        kind, local, old, np.arange(len(local)), np.arange(len(old)),
+        need_direct=mode in ("direct", "combined"),
+        need_late=mode in ("two_windows", "combined"),
+        source_flags=(aux,),
+        early_needed=mode != "direct",
+    )
+    return window_model.DeadlinePolicy(kind, anchor, mode, bias, early.get(aux), late, direct)
+
+
 def train(profile, cache, workers):
     local, old, test, added, latency, long, folds, fixed = prepare_training(
         profile, cache, profile.startswith("incidence_")
@@ -234,23 +249,8 @@ def train(profile, cache, workers):
         for result in pool.map(lambda k: validate(k, local, old, folds), KINDS):
             scores.update(result)
     winner = max(scores, key=scores.get)
+    rule = fit_selected(local, old, winner)
     kind, mode, aux, bias = winner
-    anchor = int((local.t[long] <= 1200).sum(axis=0).argmax())
-    if kind == "fixed":
-        rule = window_model.DeadlinePolicy(kind, anchor, mode, bias)
-    else:
-        ar, e, l, d = components(
-            kind,
-            local,
-            old,
-            np.arange(len(local)),
-            np.arange(len(old)),
-            need_direct=mode in ("direct", "combined"),
-            need_late=mode in ("two_windows", "combined"),
-            source_flags=(aux,),
-            early_needed=mode != "direct",
-        )
-        rule = window_model.DeadlinePolicy(kind, ar, mode, bias, e.get(aux), l, d)
     name = f"{kind}/{mode}/historical{int(aux)}/bias{bias:g}"
     freeze_policy(
         profile, name, rule, winner, scores, ["method", "window", "use_archive", "anchor_bias"],

@@ -22,6 +22,27 @@ def points():
     def add(name, s, f, u):
         rows.append((name, 100 * s / u, 100 * f / u, f"{s:,} / {u:,}"))
 
+    deployed = ROOT / "single/deployment.json"
+    if deployed.exists():
+        registry = json.loads(deployed.read_text())
+        for role, label in (
+            ("primary", "historical programs allowed"), ("unseen_program", "source programs held out")
+        ):
+            directory = deployed.parent / registry[role]["profile"]
+            live = directory / "live_results.json"
+            reference = directory / "results.json"
+            if live.exists():
+                result = json.loads(live.read_text())
+                label += ", end to end"
+            elif reference.exists():
+                result = json.loads(reference.read_text())["1200"]
+                label += ", replay"
+            else:
+                continue
+            chosen = result["selector"]
+            strongest = result["fixed"][result["best_fixed"]]
+            add("Single engine · 2026 " + label, chosen["solved"], strongest["solved"], chosen["union"])
+
     for name, path in (
         ("Competition entry 2026 · historical programs allowed", "official/temporal26"),
         ("Competition entry 2026 · source programs held out", "official/program26"),
@@ -68,18 +89,6 @@ def points():
             "Single engine · all CAV programs, four outer folds",
             d["selector"]["solved"], d["fixed"][d["best_fixed"]]["solved"], d["selector"]["union"],
         )
-    deployed = ROOT / "single/deployment.json"
-    if deployed.exists():
-        name = json.loads(deployed.read_text())["primary"]["profile"]
-        live = ROOT / "single" / name / "live_results.json"
-        if live.exists():
-            d = json.loads(live.read_text())
-            add(
-                "Single engine · deployed on 1,329 formulas",
-                d["selector"]["solved"],
-                d["fixed"][d["best_fixed"]]["solved"],
-                d["selector"]["union"],
-            )
     return sorted(rows, key=lambda r: not r[0].startswith("Single engine"))
 
 
@@ -113,6 +122,42 @@ def live_cactus(directory):
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(loc="upper left", frameon=False)
     fig.savefig(directory / "cactus.png", dpi=160, facecolor="white")
+    plt.close(fig)
+
+
+def feature_effects(deployment):
+    data = {}
+    for role in ("primary", "unseen_program"):
+        name = deployment[role]["profile"]
+        path = ROOT / "single" / name / "coverage_ablation.json"
+        if not path.exists():
+            return
+        data[role] = json.loads(path.read_text())
+    order = [("neighborhoods", "Anonymous subexpressions"), ("algebra", "Algebraic structure"),
+             ("raw_dag", "Basic formula DAG")]
+    fig, ax = plt.subplots(figsize=(7.6, 3.4), layout="constrained")
+    for role, label, color, offset in (
+        ("primary", "Historical programs allowed", "#00776d", -0.12),
+        ("unseen_program", "Held-out source programs", "#865136", 0.12),
+    ):
+        result = data[role]
+        for i, (group, _) in enumerate(order):
+            shuffled = result["within_test_family_permutation"][group]["correct_choice"]
+            loss = [result["full_correct_choice"] - hits for hits in shuffled]
+            y = i + offset
+            ax.hlines(y, min(loss), max(loss), color=color, lw=2)
+            ax.scatter(sum(loss) / len(loss), y, color=color, s=38, label=label if i == 0 else None)
+    ax.axvline(0, color="#6c7776", ls="--", lw=0.8)
+    ax.set_yticks(range(len(order)), [display for _, display in order])
+    ax.invert_yaxis()
+    ax.set_xlabel("Additional missed choices after shuffling (instances)")
+    ax.set_title("Feature groups in the 2026 selectors", loc="left", weight="semibold")
+    ax.grid(axis="x", lw=0.7, color="#e4e9e8")
+    ax.set_axisbelow(True)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.legend(loc="outside lower center", ncol=2, frameon=False)
+    fig.savefig(ROOT / "single/feature-contribution.png", dpi=160, facecolor="white")
     plt.close(fig)
 
 
@@ -156,7 +201,9 @@ def plot():
     plt.close(fig)
     deployment = ROOT / "single/deployment.json"
     if deployment.exists():
-        directory = deployment.parent / json.loads(deployment.read_text())["primary"]["profile"]
+        specs = json.loads(deployment.read_text())
+        feature_effects(specs)
+        directory = deployment.parent / specs["primary"]["profile"]
         if (directory / "live_results.json").exists():
             live_cactus(directory)
 

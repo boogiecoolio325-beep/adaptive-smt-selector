@@ -60,6 +60,12 @@
 
 ## 哪些特征对集合命中有贡献
 
+在 2026 年测试上固定已部署的权重，在每个测试家族内部随机打乱一个特征组，其他输入值保留原位。五次重复中，默认模型在打乱匿名子表达式、代数结构、基础 DAG 后平均分别多漏 **26.4、14.0、6.2** 题。下图的点为均值，线段是五次的最小值到最大值。[默认 XGBoost 特征实验](window_temporal/coverage_ablation.json) · [隔离源程序模型的特征实验](window_cold/coverage_ablation.json)
+
+![两个单选模型在同家族内打乱特征后的额外漏解数](feature-contribution.png)
+
+另将相同的历史训练样本、目标和已选超参数固定，删除部分特征后重新拟合。只保留基础 DAG 时，默认训练方法命中 **1,071** 道，原完整模型为 **1,066**。在完全隔离源程序的训练条件下，基础 DAG 命中 **1,034**，加入代数结构后为 **1,050**，完整模型为 **1,036**。置换反映已训练模型依赖哪些输入，重训消融反映其余特征能否补上信息。上述研究对照在正式结果冻结后计算。[共享消融与重训实现](../../../smtselect/coverage/single_ablation.py)
+
 固定开发集选出的模型类型、超参数与训练行，只删除相应特征后重新训练。源程序留出上，原始 DAG 单独命中 3,447 题，加匿名图邻域后为 3,468，全部特征为 3,461。五家族留出上分别为 14,669、15,671、15,513。原始树已经固定后，在同一测试家族内随机打乱图邻域，五次平均分别减少 125.4 和 110.4 个命中。消融用于解释已公开模型；上线版本依据开发折确定。[源程序消融](single_program/coverage_ablation.json) · [五家族消融](single_family/coverage_ablation.json)
 
 ## 使用与复算
@@ -71,6 +77,8 @@
 .venv/bin/python -m smtselect.coverage.single_score score --source primary unseen_program
 .venv/bin/python -m smtselect.coverage.single_live score --source primary
 .venv/bin/python -m smtselect.coverage.paired_intervals
+.venv/bin/python -m smtselect.coverage.single_ablation --source window_temporal window_cold
+.venv/bin/python -m smtselect.coverage.plot
 .venv/bin/python -m smtselect --coverage single_program examples/product.smt2
 .venv/bin/python -m smtselect --coverage single_program --run examples/commands-cav25.json examples/product.smt2
 .venv/bin/python -m smtselect.coverage.single_score score --source single_family single_program

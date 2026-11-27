@@ -1,13 +1,15 @@
-"""Measure the contribution of input features in union hits for the frozen CAV model families."""
+"""Refit frozen model specifications with reduced input features and count union hits."""
 
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 
 import joblib
 import numpy as np
 from threadpoolctl import threadpool_limits
 
+from smtselect.data import digest
 from smtselect.features import FEATURES
 from smtselect.study.data import put_json, read_table
 from .motifs import WIDTH
@@ -16,7 +18,7 @@ from .single_features import DIR, checked_counts
 from .single_model import design, fit
 from .single_score import align
 from .single_train import groups, matrix
-from .standalone import SOLVERS
+from .standalone import DIR as REFERENCE_2026, SOLVERS
 
 GROUPS = ("raw_dag", "algebra", "neighborhoods")
 
@@ -31,35 +33,67 @@ def mask(z, blocks, keep):
     return out
 
 
-def evaluate(profile, workers):
+def cav_inputs(profile, test, winner):
     path = DIR / profile
     data = read_table(DIR / "cav.csv.gz")
     hist = checked_counts("cav", data)
     idx = {r["instance"]: i for i, r in enumerate(data)}
     train = read_table(path / "training.csv.gz")
-    test = read_table(path / "predictions.csv.gz")
     tr = np.array([idx[r["instance"]] for r in train])
     va = np.array([idx[r["instance"]] for r in test])
     x = design(matrix(data), hist)
+    z, zt = x[tr], x[va]
+    train_cost = np.array([float(data[i]["feature_s"]) for i in tr])
+    t = np.array([[float(r[s]) for s in SOLVERS] for r in train])
+    group = np.array([groups(r["instance"], profile) for r in train])
+    kind, aux, bias, _ = winner
+
+    def refit(blocks, keep):
+        model = fit(kind, aux, mask(z, blocks, keep), t, train_cost, group)
+        model.bias = bias
+        return model
+
+    return zt, path / "reference.csv.gz", 300.0, refit
+
+
+def window_inputs(profile, test, winner):
+    from .window_train import datasets, fit_selected
+
+    local, old, target = datasets(profile, cache=None)
+    if [r["instance"] for r in target] != [r["instance"] for r in test]:
+        raise ValueError("different test formulas or ordering")
+    zt = design(matrix(target), checked_counts("later", target))
+
+    def refit(blocks, keep):
+        reduced = replace(local, z=mask(local.z, blocks, keep))
+        archive = replace(old, z=mask(old.z, blocks, keep))
+        return fit_selected(reduced, archive, winner)
+
+    return zt, REFERENCE_2026 / "reference.csv.gz", 1200.0, refit
+
+
+def evaluate(profile, workers):
+    path = DIR / profile
+    for name, sha in json.loads((path / "freeze.json").read_text()).items():
+        if digest(path / name) != sha:
+            raise ValueError(f"changed frozen file {name}")
+    test = read_table(path / "predictions.csv.gz")
+    winner = json.loads((path / "validation.json").read_text())["winner"]
+    loader = window_inputs if profile.startswith("window_") else cav_inputs
+    zt, reference, limit, refit = loader(profile, test, winner)
     numeric = transform(np.zeros((1, len(FEATURES)))).shape[1]
     blocks = {
         "raw_dag": slice(0, numeric),
-        "algebra": slice(numeric, x.shape[1] - 2 * WIDTH),
-        "neighborhoods": slice(x.shape[1] - 2 * WIDTH, None),
+        "algebra": slice(numeric, zt.shape[1] - 2 * WIDTH),
+        "neighborhoods": slice(zt.shape[1] - 2 * WIDTH, None),
     }
-    z, zt = x[tr], x[va]
-    train_cost = np.array([float(data[i]["feature_s"]) for i in tr])
     elapsed = np.array([float(r["preparation_s"]) + float(r["inference_s"]) for r in test])
-    t = np.array([[float(r[s]) for s in SOLVERS] for r in train])
-    val = align(test, read_table(path / "reference.csv.gz"))
-    union = (val <= 300.0).any(axis=1)
-    row = np.arange(len(va))
-    group = np.array([groups(r["instance"], profile) for r in train])
-    winner = json.loads((path / "validation.json").read_text())["winner"]
-    kind, aux, bias, _ = winner
+    val = align(test, read_table(reference))
+    union = (val <= limit).any(axis=1)
+    row = np.arange(len(test))
     all_actions = np.array([SOLVERS.index(r["solver"]) for r in test])
-    matched = val[row, all_actions] + elapsed <= 300.0
-    correct_full = val[row, all_actions] <= 300.0
+    matched = val[row, all_actions] + elapsed <= limit
+    correct_full = val[row, all_actions] <= limit
     cases = [
         GROUPS,
         ("raw_dag",),
@@ -69,13 +103,12 @@ def evaluate(profile, workers):
     ]
 
     def ablate(keep):
-        model = fit(kind, aux, mask(z, blocks, keep), t, train_cost, group)
-        model.bias = bias
+        model = refit(blocks, keep)
         pred = model.choose(mask(zt, blocks, keep))
         if keep == GROUPS and not np.array_equal(pred, all_actions):
             raise ValueError("full reproduction changed the frozen solver choices")
-        correct = val[row, pred] <= 300.0
-        ok = val[row, pred] + elapsed <= 300.0
+        correct = val[row, pred] <= limit
+        ok = val[row, pred] + elapsed <= limit
         return {
             "kept": keep,
             "correct_choice": int(correct.sum()),
@@ -101,8 +134,8 @@ def evaluate(profile, workers):
                 same = np.flatnonzero(families == family)
                 altered[same, column] = zt[rng.permutation(same), column]
             pred = model.choose(altered)
-            scores.append(int((val[row, pred] + elapsed <= 300.0).sum()))
-            membership_scores.append(int((val[row, pred] <= 300.0).sum()))
+            scores.append(int((val[row, pred] + elapsed <= limit).sum()))
+            membership_scores.append(int((val[row, pred] <= limit).sum()))
         permutation[name] = {
             "correct_choice": membership_scores,
             "average_extra_prediction_misses": float(correct_full.sum() - np.mean(membership_scores)),
@@ -127,7 +160,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--source",
-        choices=("single_program", "single_family"),
+        choices=("single_program", "single_family", "window_temporal", "window_cold"),
         nargs="+",
         default=("single_program", "single_family"),
     )
