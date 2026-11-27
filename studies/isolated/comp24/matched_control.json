@@ -1,0 +1,64 @@
+{
+  "timing": "post-unblinding diagnostic using the frozen adaptive prefix and development-best fixed solver",
+  "fixed_main": "Z3-alpha",
+  "adaptive_gains_over_control": 1,
+  "adaptive_losses_to_control": 7,
+  "development": {
+    "solved": 544,
+    "solved_pct": 89.62108731466228,
+    "mean_elapsed_s": 120.90680933278438,
+    "mean_par2_s": 253.09797636392875,
+    "macro_solved_pct": 78.66693034726373,
+    "macro_par2_s": 515.7356435067844
+  },
+  "test": {
+    "solved": 3370,
+    "solved_pct": 79.29411764705883,
+    "mean_elapsed_s": 268.30665699680833,
+    "mean_par2_s": 518.7498252620688,
+    "macro_solved_pct": 81.68959887245313,
+    "macro_par2_s": 501.7997543018711
+  },
+  "by_family": {
+    "20170427-VeryMax": {
+      "solved": 3194,
+      "solved_pct": 80.63620297904569,
+      "mean_elapsed_s": 252.26981477412895,
+      "mean_par2_s": 486.751881203656,
+      "macro_solved_pct": 80.63620297904569,
+      "macro_par2_s": 486.751881203656
+    },
+    "20220315-MathProblems": {
+      "solved": 143,
+      "solved_pct": 58.36734693877551,
+      "mean_elapsed_s": 520.4511373169559,
+      "mean_par2_s": 1020.0429740516497,
+      "macro_solved_pct": 58.36734693877551,
+      "macro_par2_s": 1020.0429740516497
+    },
+    "LCTES": {
+      "solved": 1,
+      "solved_pct": 100.0,
+      "mean_elapsed_s": 265.8003963539377,
+      "mean_par2_s": 265.8003963539377,
+      "macro_solved_pct": 100.0,
+      "macro_par2_s": 265.8003963539377
+    },
+    "UltimateLassoRanker": {
+      "solved": 7,
+      "solved_pct": 100.0,
+      "mean_elapsed_s": 0.8379254931517478,
+      "mean_par2_s": 0.8379254931517478,
+      "macro_solved_pct": 100.0,
+      "macro_par2_s": 0.8379254931517478
+    },
+    "leipzig": {
+      "solved": 25,
+      "solved_pct": 69.44444444444444,
+      "mean_elapsed_s": 368.8989277402935,
+      "mean_par2_s": 735.5655944069601,
+      "macro_solved_pct": 69.44444444444444,
+      "macro_par2_s": 735.5655944069601
+    }
+  }
+}

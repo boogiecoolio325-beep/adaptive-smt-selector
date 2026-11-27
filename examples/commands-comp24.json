@@ -1,0 +1,5 @@
+{
+  "Z3-alpha": ["z3alpha.py"],
+  "cvc5": ["starexec_run_sq"],
+  "Yices2": ["yices_smt2"]
+}

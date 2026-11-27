@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -16,8 +17,33 @@ from .runner import execute, load_commands
 
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib"
 
+def read_fixed_plan(path):
+    plan = json.loads(path.read_text())
+    if not isinstance(plan, dict):
+        raise ValueError("expected a fixed plan object")
+    stages, budget = plan.get("stages"), plan.get("total_budget_s")
+    if not isinstance(budget, (int, float)) or not math.isfinite(budget) or budget <= 0:
+        raise ValueError("expected a positive time budget")
+    if not isinstance(stages, list) or not stages:
+        raise ValueError("a fixed plan must have at least one stage")
+    seen = set()
+    for i, stage in enumerate(stages):
+        if not isinstance(stage, dict):
+            raise ValueError("invalid fixed stage")
+        s, cap = stage.get("solver"), stage.get("max_wall_s")
+        if not isinstance(s, str) or not s or s in seen:
+            raise ValueError("each stage needs a distinct solver")
+        seen.add(s)
+        if i == len(stages) - 1:
+            if cap != "remaining":
+                raise ValueError("the last stage must use the remaining budget")
+        elif not isinstance(cap, (int, float)) or not math.isfinite(cap) or cap <= 0:
+            raise ValueError("each probe needs a positive duration")
+    return {"solver": stages[-1]["solver"], "plan_main": stages[-1]["solver"], "schedule_policy": "fixed",
+            "total_budget_s": budget, "stages": stages}
 
-def select(bundle, path, plan=False):
+
+def select(bundle, path, plan=False, joint=False):
     start = perf_counter()
     features, _ = extract(path)
     model = bundle["model"]
@@ -33,21 +59,25 @@ def select(bundle, path, plan=False):
                     for i in ranking],
         "feature_s": round(parsed - start, 6), "inference_s": round(perf_counter() - parsed, 6),
     }
-    if plan:
+    if plan or joint:
         stages = []
         main = ranking[0]
         prefix = bundle.get("prefix")
         if prefix is None:
             probe = bundle.get("probe")
             prefix = [] if probe is None else [probe]
-        if bundle.get("use_joint"):
-            schedule = bundle["schedule_model"]
+        use_joint = joint or bundle.get("use_joint", False)
+        if use_joint:
+            schedule = bundle.get("schedule_model")
+            if schedule is None:
+                raise ValueError("this model does not include a jointly learned schedule")
             main, prefix = schedule.plans[schedule.choose(x)[0]]
         for index, duration in prefix:
             if index != main:
                 stages.append({"solver": names[index], "max_wall_s": duration})
         stages.append({"solver": names[main], "max_wall_s": "remaining"})
         result.update(total_budget_s=bundle["limit_s"], stages=stages, plan_main=names[main],
+                      schedule_policy="joint" if use_joint else "single_with_probes",
                       inference_s=round(perf_counter() - parsed, 6))
     return result
 
@@ -55,14 +85,29 @@ def select(bundle, path, plan=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", type=Path, nargs="+", metavar="INSTANCE.smt2")
-    parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
-    parser.add_argument("--plan", action="store_true", help="include the validated short-probe schedule")
+    policies = parser.add_mutually_exclusive_group()
+    policies.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
+    schedules = parser.add_mutually_exclusive_group()
+    schedules.add_argument("--plan", action="store_true", help="include the schedule selected on development data")
+    schedules.add_argument("--joint-plan", action="store_true", help="use the separately fitted model of the full schedule")
     parser.add_argument("--run", type=Path, metavar="COMMANDS.json",
                         help="execute the selected configuration(s) using local binaries")
     args = parser.parse_args()
-    bundle = joblib.load(args.model)
-    if bundle["format"] != 1:
-        parser.error("unsupported model format")
+    if args.fixed_plan and (args.plan or args.joint_plan):
+        parser.error("choose either a fixed plan or model-based scheduling")
+    fixed = bundle = None
+    if args.fixed_plan:
+        try:
+            fixed = read_fixed_plan(args.fixed_plan)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        budget = fixed["total_budget_s"]
+    else:
+        bundle = joblib.load(args.model)
+        if bundle["format"] != 1:
+            parser.error("unsupported model format")
+        budget = bundle["limit_s"]
     commands = None
     if args.run:
         try:
@@ -74,10 +119,15 @@ def main():
         for path in args.files:
             try:
                 start = perf_counter()
-                result = select(bundle, path, args.plan)
+                if fixed is None:
+                    result = select(bundle, path, args.plan, args.joint_plan)
+                else:
+                    if not path.is_file():
+                        raise ValueError("input file not found")
+                    result = dict(input=str(path), **fixed)
                 if commands is not None:
                     stages = result.get("stages", [{"solver": result["solver"], "max_wall_s": "remaining"}])
-                    result["run"] = execute(stages, commands, path, start, bundle["limit_s"])
+                    result["run"] = execute(stages, commands, path, start, budget)
                 print(json.dumps(result, ensure_ascii=False), flush=True)
             except (OSError, ValueError, z3.Z3Exception) as exc:
                 print(f"{path}: {exc}", file=sys.stderr)

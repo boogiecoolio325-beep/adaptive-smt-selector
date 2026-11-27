@@ -1,0 +1,5 @@
+{
+  "z3": ["z3"],
+  "cvc5": ["cvc5"],
+  "yices2-new": ["yices2-new"]
+}

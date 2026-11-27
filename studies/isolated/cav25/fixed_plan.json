@@ -1,0 +1,17 @@
+{
+  "total_budget_s": 300.0,
+  "stages": [
+    {
+      "solver": "cvc5",
+      "max_wall_s": 3.0
+    },
+    {
+      "solver": "yices2-new",
+      "max_wall_s": 12.0
+    },
+    {
+      "solver": "z3",
+      "max_wall_s": "remaining"
+    }
+  ]
+}

@@ -2,7 +2,21 @@
 
 *Adaptive SMT Solver Selection Based on Machine Learning and Deep Learning*
 
-输入一个单查询 QF_NIA 的 `.smt2` 文件，默认输出 Z3、cvc5 和 Yices2 的成本排名。加上 `--run` 后只启动排名第一的求解器。发布的策略在 SMT-COMP 2026 的 **1,329 个跨年去重新实例**上解出 **1,045 例**，最强固定基线 Z3 解出 **1,039 例**。平均 PAR-2 从 **538.66 秒降至 525.65 秒**。优势集中在已有生成器产生的新实例上，未见家族的表现见下表。[逐实例预测](results/external_2026/test_predictions.csv) · [按家族是否见过分组](results/external_2026/cohorts.csv)
+输入一个单查询 QF_NIA 的 `.smt2` 文件，可以给 Z3、cvc5 和 Yices2 排名，也可以在同一总时限内执行一份带短探测的调度。最新实验在与开发集完全不同的五个家族、8,542 个新公式上评估。两种预算都选出了先给 cvc5 至多 3 秒、再给 Yices2 至多 12 秒、最后交给主选求解器的策略。[大测试集实验与复现](studies/isolated/README.md) · [按家族、路径、公式及结构进行的隔离审计](studies/isolated/isolation.json)
+
+| 公开档案 | 测试题 | 固定 Z3 解出 | 新模型单选 | 开发集选出的带探测调度 | 调度覆盖三者并集 | 平均 PAR-2，Z3 → 调度 |
+|---|---:|---:|---:|---:|---:|---:|
+| CAV 2025，300 秒 | 8,542 | 6,280 | 6,280 | **6,440** | 6,440 / 6,604 | 170.81 → **156.46 秒** |
+| SMT-COMP 2024，1,200 秒 | 4,250 | 3,291 | 3,285 | **3,364** | 3,364 / 3,449 | 572.97 → **522.10 秒** |
+
+比赛组的 4,250 道题也在 CAV 组中，成绩按各自档案分别比较。固定相同的两个探测，再把末段固定为开发集上的最强单个求解器 Z3，两组分别解出 6,440 和 3,370 题。这项事后归因对照表明，短探测贡献了主要收益。比赛组的净增题数集中在 VeryMax。另行训练的逐题策略树按乘法节点数选择求解顺序，比赛组多解 32 题。[可直接执行的两条筛选规则](studies/isolated/README.md#可直接执行的逐题筛选规则)[同探测对照与逐家族结果](studies/isolated/README.md#家族构成)
+
+```bash
+.venv/bin/python -m smtselect --model studies/isolated/comp24/model.joblib --plan examples/product.smt2
+.venv/bin/python -m smtselect --fixed-plan studies/isolated/comp24/fixed_plan.json examples/product.smt2
+```
+
+下文保留前两轮的 SMT-COMP 2025 家族留出实验与 2026 跨年实验。省略 `--model`、`--fixed-plan` 时，CLI 使用原有 2026 配置和模型；其在 1,329 个跨年去重新实例上单选解出 1,045 例，固定 Z3 解出 1,039 例。[2026 逐实例预测](results/external_2026/test_predictions.csv)
 
 ## 使用
 
@@ -22,7 +36,7 @@ python3 -m venv .venv
 .venv/bin/python -m smtselect examples/product.smt2 --run examples/commands.json
 ```
 
-## 发布的单次筛选策略
+## 2026 跨年实验的单次筛选策略
 
 1. 读取逻辑声明、变量、定义和断言，通过 Z3Py 解析公式，遍历共享的表达式 DAG，生成 38 个特征。路径、family、`:source`、`:status` 和求解成绩均排除在特征之外。
 2. 沿最大深度为 8 的回归决策树找到当前实例的叶节点。对每个候选求解器，取该叶训练样本平均 PAR-2 的 **75%** 加上该求解器在开发集平均 PAR-2 的 **25%**。开发集先验按 Z3、cvc5、Yices2 排列，分别是 467.29、879.95、603.97 秒。
