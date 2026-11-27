@@ -1,0 +1,212 @@
+{
+  "total": 4235,
+  "solvers": [
+    "z3alpha_default",
+    "cvc5-default-2023-05-16-ea045f305_sq",
+    "Yices 2 for SMTCOMP 2023_default"
+  ],
+  "budget_s": 1200.0,
+  "selector": {
+    "solved": 3103,
+    "union": 3369,
+    "missing": 266,
+    "coverage": 0.92104482042149
+  },
+  "solver_only_selector": {
+    "solved": 3103,
+    "union": 3369,
+    "missing": 266,
+    "coverage": 0.92104482042149
+  },
+  "fixed": {
+    "z3alpha_default": {
+      "solved": 3161,
+      "union": 3369,
+      "missing": 208,
+      "coverage": 0.9382606114574058
+    },
+    "cvc5-default-2023-05-16-ea045f305_sq": {
+      "solved": 2754,
+      "union": 3369,
+      "missing": 615,
+      "coverage": 0.8174532502226179
+    },
+    "Yices 2 for SMTCOMP 2023_default": {
+      "solved": 2581,
+      "union": 3369,
+      "missing": 788,
+      "coverage": 0.7661027010982487
+    }
+  },
+  "best_fixed": "z3alpha_default",
+  "gained_over_best_fixed": 3,
+  "lost_to_best_fixed": 61,
+  "missing_due_to_overhead": 0,
+  "unique_solver": {
+    "z3alpha_default": {
+      "solved": 210,
+      "union": 262,
+      "missing": 52,
+      "coverage": 0.8015267175572519
+    },
+    "cvc5-default-2023-05-16-ea045f305_sq": {
+      "solved": 2,
+      "union": 107,
+      "missing": 105,
+      "coverage": 0.018691588785046728
+    },
+    "Yices 2 for SMTCOMP 2023_default": {
+      "solved": 0,
+      "union": 49,
+      "missing": 49,
+      "coverage": 0.0
+    }
+  },
+  "family": {
+    "20170427-VeryMax": {
+      "selector": {
+        "solved": 2965,
+        "union": 3176,
+        "missing": 211,
+        "coverage": 0.9335642317380353
+      },
+      "fixed": {
+        "z3alpha_default": {
+          "solved": 2972,
+          "union": 3176,
+          "missing": 204,
+          "coverage": 0.9357682619647355
+        },
+        "cvc5-default-2023-05-16-ea045f305_sq": {
+          "solved": 2613,
+          "union": 3176,
+          "missing": 563,
+          "coverage": 0.8227329974811083
+        },
+        "Yices 2 for SMTCOMP 2023_default": {
+          "solved": 2524,
+          "union": 3176,
+          "missing": 652,
+          "coverage": 0.7947103274559194
+        }
+      }
+    },
+    "20220315-MathProblems": {
+      "selector": {
+        "solved": 96,
+        "union": 149,
+        "missing": 53,
+        "coverage": 0.6442953020134228
+      },
+      "fixed": {
+        "z3alpha_default": {
+          "solved": 147,
+          "union": 149,
+          "missing": 2,
+          "coverage": 0.9865771812080537
+        },
+        "cvc5-default-2023-05-16-ea045f305_sq": {
+          "solved": 98,
+          "union": 149,
+          "missing": 51,
+          "coverage": 0.6577181208053692
+        },
+        "Yices 2 for SMTCOMP 2023_default": {
+          "solved": 30,
+          "union": 149,
+          "missing": 119,
+          "coverage": 0.20134228187919462
+        }
+      }
+    },
+    "LCTES": {
+      "selector": {
+        "solved": 1,
+        "union": 1,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "fixed": {
+        "z3alpha_default": {
+          "solved": 1,
+          "union": 1,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "cvc5-default-2023-05-16-ea045f305_sq": {
+          "solved": 0,
+          "union": 1,
+          "missing": 1,
+          "coverage": 0.0
+        },
+        "Yices 2 for SMTCOMP 2023_default": {
+          "solved": 0,
+          "union": 1,
+          "missing": 1,
+          "coverage": 0.0
+        }
+      }
+    },
+    "UltimateLassoRanker": {
+      "selector": {
+        "solved": 6,
+        "union": 6,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "fixed": {
+        "z3alpha_default": {
+          "solved": 6,
+          "union": 6,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "cvc5-default-2023-05-16-ea045f305_sq": {
+          "solved": 6,
+          "union": 6,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "Yices 2 for SMTCOMP 2023_default": {
+          "solved": 6,
+          "union": 6,
+          "missing": 0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "leipzig": {
+      "selector": {
+        "solved": 35,
+        "union": 37,
+        "missing": 2,
+        "coverage": 0.9459459459459459
+      },
+      "fixed": {
+        "z3alpha_default": {
+          "solved": 35,
+          "union": 37,
+          "missing": 2,
+          "coverage": 0.9459459459459459
+        },
+        "cvc5-default-2023-05-16-ea045f305_sq": {
+          "solved": 37,
+          "union": 37,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "Yices 2 for SMTCOMP 2023_default": {
+          "solved": 21,
+          "union": 37,
+          "missing": 16,
+          "coverage": 0.5675675675675675
+        }
+      }
+    }
+  },
+  "choice_counts": {
+    "z3alpha_default": 3854,
+    "cvc5-default-2023-05-16-ea045f305_sq": 370,
+    "Yices 2 for SMTCOMP 2023_default": 11
+  }
+}

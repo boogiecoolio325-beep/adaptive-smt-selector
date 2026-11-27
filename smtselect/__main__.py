@@ -87,11 +87,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", type=Path, nargs="+", metavar="INSTANCE.smt2")
     policies = parser.add_mutually_exclusive_group()
-    policies.add_argument("--model", type=Path, default=DEFAULT_MODEL)
+    policies.add_argument("--model", type=Path)
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("comp22","comp23","comp24","cav25","local","panel"),
+    policies.add_argument("--coverage", choices=("family25","cross26","comp22","comp23","comp24","cav25","local","panel","rewrite"),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -102,6 +102,10 @@ def main():
     parser.add_argument("--run", type=Path, metavar="COMMANDS.json",
                         help="execute the selected configuration(s) using local binaries")
     args = parser.parse_args()
+    if args.run and (args.fixed_plan or args.plan or args.joint_plan):
+        parser.error("live solving starts exactly one solver; schedule output is available for historical replay")
+    if not any((args.coverage,args.fastest,args.model,args.fixed_plan,args.plan,args.joint_plan)):
+        args.coverage = "cross26"
     if args.fixed_plan and (args.plan or args.joint_plan):
         parser.error("choose either a fixed plan or model-based scheduling")
     if args.fastest and (args.plan or args.joint_plan):
@@ -113,7 +117,13 @@ def main():
     fixed = bundle = None
     if args.coverage:
         from .coverage.serve import decide as cover
-        bundle = joblib.load(DEFAULT_MODEL.parents[1] / "studies/coverage" / args.coverage / "model.joblib")
+        directory = DEFAULT_MODEL.parents[1] / "studies/coverage"
+        if args.coverage in ("family25", "cross26"):
+            directory = directory / "official"
+        bundle = joblib.load(directory / args.coverage / "model.joblib")
+        if args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed":
+            from .coverage.rewrite import library
+            library()
         budget = bundle["limit_s"]
     elif args.fastest:
         from .fastest.serve import decide
@@ -129,7 +139,7 @@ def main():
             parser.error(str(exc))
         budget = fixed["total_budget_s"]
     else:
-        bundle = joblib.load(args.model)
+        bundle = joblib.load(args.model or DEFAULT_MODEL)
         if bundle["format"] != 1:
             parser.error("unsupported model format")
         budget = bundle["limit_s"]
@@ -155,7 +165,7 @@ def main():
                         raise ValueError("input file not found")
                     result = dict(input=str(path), **fixed)
                 if commands is not None:
-                    stages = result.get("stages", [{"solver": result["solver"], "max_wall_s": "remaining"}])
+                    stages = [{"solver": result["solver"], "max_wall_s": "remaining"}]
                     if (args.fastest or args.coverage) and bundle["normalized_solver_input"]:
                         with tempfile.NamedTemporaryFile(suffix=".smt2") as tmp:
                             tmp.write(normalized)

@@ -2,39 +2,27 @@
 
 *Adaptive SMT Solver Selection Based on Machine Learning and Deep Learning*
 
-输入一个单查询 QF_NIA 的 `.smt2` 文件，可以给 Z3、cvc5 和 Yices2 排名，也可以在同一总时限内执行一份带短探测的调度。最新实验在与开发集完全不同的五个家族、8,542 个新公式上评估。两种预算都选出了先给 cvc5 至多 3 秒、再给 Yices2 至多 12 秒、最后交给主选求解器的策略。[大测试集实验与复现](studies/isolated/README.md) · [按家族、路径、公式及结构进行的隔离审计](studies/isolated/isolation.json)
+对一个单查询 QF_NIA 文件，程序在启动任何求解器之前，从 Z3、cvc5、Yices2 中选定一个，给它剩余的全部时间。评价指标是它覆盖了三方解集并集中的多少题。多种求解器都能解的题，选择其中任何一个并按时解出均得一分。线上求解入口对每题最多启动一次进程。[逐题覆盖率、漏解与固定基线](studies/coverage/README.md)
 
-| 公开档案 | 测试题 | 固定 Z3 解出 | 新模型单选 | 开发集选出的带探测调度 | 调度覆盖三者并集 | 平均 PAR-2，Z3 → 调度 |
-|---|---:|---:|---:|---:|---:|---:|
-| CAV 2025，300 秒 | 8,542 | 6,280 | 6,280 | **6,440** | 6,440 / 6,604 | 170.81 → **156.46 秒** |
-| SMT-COMP 2024，1,200 秒 | 4,250 | 3,291 | 3,285 | **3,364** | 3,364 / 3,449 | 572.97 → **522.10 秒** |
-
-比赛组的 4,250 道题也在 CAV 组中，成绩按各自档案分别比较。固定相同的两个探测，再把末段固定为开发集上的最强单个求解器 Z3，两组分别解出 6,440 和 3,370 题。这项事后归因对照表明，短探测贡献了主要收益。比赛组的净增题数集中在 VeryMax。另行训练的逐题策略树按乘法节点数选择求解顺序，比赛组多解 32 题。[可直接执行的两条筛选规则](studies/isolated/README.md#可直接执行的逐题筛选规则)[同探测对照与逐家族结果](studies/isolated/README.md#家族构成)
-
-```bash
-.venv/bin/python -m smtselect --model studies/isolated/comp24/model.joblib --plan examples/product.smt2
-.venv/bin/python -m smtselect --fixed-plan studies/isolated/comp24/fixed_plan.json examples/product.smt2
-```
-
-下文保留前两轮的 SMT-COMP 2025 家族留出实验与 2026 跨年实验。省略 `--model`、`--fixed-plan` 时，CLI 使用原有 2026 配置和模型；其在 1,329 个跨年去重新实例上单选解出 1,045 例，固定 Z3 解出 1,039 例。[2026 逐实例预测](results/external_2026/test_predictions.csv)
+训练和部署共享公式预处理。项目比较语法计数、规范化前后的 38 项结构特征、非线性乘积和布尔结构，另实现 MachSMT 的成对比较器与经验成本模型。按家族划分训练和测试，可直接查看每个结构组在两个集合上的实际求解器偏好。[聚类与 MachSMT 实验](studies/fastest/README.md) · [独立本机实验的封存记录](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/e1e99bbd88b2dbcd0883d17e2ae4b333b4ae43eb)
 
 ## 使用
 
-项目提供训练好的模型和结果表。在 Linux、Python 3.12 上，从仓库根目录运行以下命令即可得到排名。一次传入多个文件会复用内存中的模型，每个文件输出一行 JSON。
+从仓库根目录运行。默认使用 1200 秒的 SMT-COMP 跨年配置。本机 5 秒配置可用 `--coverage panel` 指定。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m smtselect examples/product.smt2
+.venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
+.venv/bin/python -m smtselect --coverage panel --run examples/commands-fastest-local.json examples/product.smt2
 ```
 
-示例公式要求两个大于 1 的整数之积为 35。发布模型选出 `Z3-alpha2-base`，预测 PAR-2 为 477.13 秒，随后是 cvc5 的 706.21 秒和 Yices2 的 871.13 秒。估计值包含同一叶节点中历史失败实例的惩罚。本机用比赛 Z3 4.16.0 实际执行该例，返回 `sat`。在 VeryMax 的 `From_AProVE_2014__TaylorSeriesRec.jar-obl-13__terminationQ_1_0.smt2` 上，模型选出 Yices2，比赛二进制 Yices 2.7.0 同样返回 `sat`。
+只预测时无需安装外部求解器。使用 `--run` 时将配置中的命令指向对应版本，程序把实际输入文件追加到参数数组末尾。带斜杠的命令相对路径以配置文件所在目录为起点。[本机 5 秒命令表](examples/commands-fastest-local.json) · [SMT-COMP 2026 命令表](examples/commands.json)
 
-要实际求解，将命令配置指向本机已安装的对应版本，再加 `--run`。配置使用参数数组，程序把输入文件追加到数组末尾。示例配置中的可执行文件名通过 PATH 查找，含斜杠的相对路径以配置文件所在目录为起点。[命令配置](examples/commands.json) · [2026 Z3 配置](https://github.com/SMT-COMP/smt-comp.github.io/blob/6e327cced1289e0925bb444de23ebc24f45db6a0/submissions/z3-alpha2-base.json) · [cvc5 配置](https://github.com/SMT-COMP/smt-comp.github.io/blob/6e327cced1289e0925bb444de23ebc24f45db6a0/submissions/cvc5.json) · [Yices2 配置](https://github.com/SMT-COMP/smt-comp.github.io/blob/6e327cced1289e0925bb444de23ebc24f45db6a0/submissions/yices2.json)
+## 历史对照
 
-```bash
-.venv/bin/python -m smtselect examples/product.smt2 --run examples/commands.json
-```
+早期版本优化平均 PAR-2，并离线比较过短探测调度。下文中的原成本树可以用 `--model artifacts/selector.joblib` 重现。五家族的旧调度与三者解集的交集另有逐题档案。[历史回放实验](studies/isolated/README.md) · [旧成本树的冻结结果](results/external_2026/test_predictions.csv)
 
 ## 2026 跨年实验的单次筛选策略
 
@@ -106,7 +94,7 @@ python3 -m venv .venv
 | 只有 cvc5、Yices2 | 49 | 44 |
 | 三者都能解 | 832 | 0 |
 
-为了检查训练量的影响，固定发布树的超参数、10 个训练家族、2026 测试集及逐例选择开销，在每个训练家族内按比例嵌套抽样。各非全量档位重复 20 个随机种子。训练规模为 1,070、2,672、5,344、8,017 时平均解出 1,040.05、1,046.35、1,043.35、1,043.20 例，全量 10,689 条训练记录重拟合后复现了发布树的全部选择（解出 1,045 例）。VeryMax 占训练集的 97.34%，测试集中独靠 cvc5 的 18 例全部漏掉。在这批家族内扩充同分布实例，没有呈现稳定的额外覆盖收益。增加新家族能带来多大收益，仍需独立实验。[抽样结果与范围](results/solver_union.json) · [复现代码](smtselect/coverage.py)
+为了检查训练量的影响，固定发布树的超参数、10 个训练家族、2026 测试集及逐例选择开销，在每个训练家族内按比例嵌套抽样。各非全量档位重复 20 个随机种子。训练规模为 1,070、2,672、5,344、8,017 时平均解出 1,040.05、1,046.35、1,043.35、1,043.20 例，全量 10,689 条训练记录重拟合后复现了发布树的全部选择（解出 1,045 例）。VeryMax 占训练集的 97.34%，测试集中独靠 cvc5 的 18 例全部漏掉。在这批家族内扩充同分布实例，没有呈现稳定的额外覆盖收益。增加新家族能带来多大收益，仍需独立实验。[抽样结果与范围](results/solver_union.json) · [复现代码](smtselect/coverage/legacy.py)
 
 ## 实验三、四　特征重要性与消融
 

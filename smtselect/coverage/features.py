@@ -74,6 +74,10 @@ NAMES = (
 
 def surface(raw):
     formula, _ = formula_input(raw)
+    return surface_formula(formula)
+
+
+def surface_formula(formula):
     # Mask quoted identifiers before lexical counts; labels, paths and :source are absent.
     masked = re.sub(rb"\|[^|]*\|", b"_", formula)
     counts = Counter(HEAD.findall(masked))

@@ -1,0 +1,16 @@
+{
+  "PROTOCOL.md": "ae6d1de7dc3053b89c1a4aa2169b906b2cf791591949de23cb099b7558a950e6",
+  "AUGMENTATION.md": "db4b56f82436fb0548d28d30c3101d05b2eec5dd6d6862165f1a3ecde46eb107",
+  "REPRESENTATION.md": "d936d2fd33d02e27d1279661dadc4edde7b483426dbd99c0b3d1855fbc13f7a2",
+  "isolation.json": "240f52ad99fd25f3f8f2bdb6363535436950aabec796e7c9829a14f04fb2944e",
+  "development_features.csv.gz": "407af3ada6cf4d5a725ce70853485d857bfe5cd17d1f6c4d0b5c537f0eb931ee",
+  "test_features.csv.gz": "a7c4fddbd90256b566f72de8193e409df5cf1da9d2fff0bd7ae612606629c102",
+  "development_base_runs.csv.gz": "0206e92cf6828ddb760c8920da0adb887379e1cff06c02d1c261d77719c472d8",
+  "development_reduced_runs.csv.gz": "05a2c7b425aa7b64d3da7244898d5f18fccb79d0b6d0f03556087f77d4b02497",
+  "development_machines.json": "aef5ccb7b5e4dde3b23a80296254212faa61af255cb9fb2aa15f3f1c8544e22b",
+  "augmented_features.csv.gz": "858fc9e6ea99b334896a6139c0abb05c87a69d01d3758dc01c70bca7fb97126a",
+  "augmented_runs.csv.gz": "f89f90fe1c8d2899498637203fc08d6510f0c0a07fc1182a7ff6dc09ff6cd8a3",
+  "model.joblib": "6ca9d0e7e258f46e8390e221038d7c5ea920ac61a9826f23d1d4f5edc2206894",
+  "predictions.csv.gz": "702985bd3d126122c5ff39b3bcfbd90f84a144b2a57786a7e15d962f31d0e9de",
+  "validation.json": "e0f19deb66f74c962082af78f6daa02b5d0fa36331f59c8d817a1fe7f257ac8a"
+}

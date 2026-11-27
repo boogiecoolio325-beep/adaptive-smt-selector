@@ -1,0 +1,212 @@
+{
+  "total": 4250,
+  "solvers": [
+    "Z3-alpha",
+    "cvc5",
+    "Yices2"
+  ],
+  "budget_s": 1200.0,
+  "selector": {
+    "solved": 2848,
+    "union": 3449,
+    "missing": 601,
+    "coverage": 0.8257465932154248
+  },
+  "solver_only_selector": {
+    "solved": 2848,
+    "union": 3449,
+    "missing": 601,
+    "coverage": 0.8257465932154248
+  },
+  "fixed": {
+    "Z3-alpha": {
+      "solved": 3291,
+      "union": 3449,
+      "missing": 158,
+      "coverage": 0.9541896201797623
+    },
+    "cvc5": {
+      "solved": 2779,
+      "union": 3449,
+      "missing": 670,
+      "coverage": 0.805740794433169
+    },
+    "Yices2": {
+      "solved": 2838,
+      "union": 3449,
+      "missing": 611,
+      "coverage": 0.8228472020875616
+    }
+  },
+  "best_fixed": "Z3-alpha",
+  "gained_over_best_fixed": 112,
+  "lost_to_best_fixed": 555,
+  "missing_due_to_overhead": 0,
+  "unique_solver": {
+    "Z3-alpha": {
+      "solved": 0,
+      "union": 221,
+      "missing": 221,
+      "coverage": 0.0
+    },
+    "cvc5": {
+      "solved": 10,
+      "union": 55,
+      "missing": 45,
+      "coverage": 0.18181818181818182
+    },
+    "Yices2": {
+      "solved": 54,
+      "union": 55,
+      "missing": 1,
+      "coverage": 0.9818181818181818
+    }
+  },
+  "family": {
+    "20170427-VeryMax": {
+      "selector": {
+        "solved": 2775,
+        "union": 3261,
+        "missing": 486,
+        "coverage": 0.8509659613615456
+      },
+      "fixed": {
+        "Z3-alpha": {
+          "solved": 3115,
+          "union": 3261,
+          "missing": 146,
+          "coverage": 0.9552284575283655
+        },
+        "cvc5": {
+          "solved": 2645,
+          "union": 3261,
+          "missing": 616,
+          "coverage": 0.8111008892977615
+        },
+        "Yices2": {
+          "solved": 2776,
+          "union": 3261,
+          "missing": 485,
+          "coverage": 0.8512726157620362
+        }
+      }
+    },
+    "20220315-MathProblems": {
+      "selector": {
+        "solved": 30,
+        "union": 144,
+        "missing": 114,
+        "coverage": 0.20833333333333334
+      },
+      "fixed": {
+        "Z3-alpha": {
+          "solved": 143,
+          "union": 144,
+          "missing": 1,
+          "coverage": 0.9930555555555556
+        },
+        "cvc5": {
+          "solved": 91,
+          "union": 144,
+          "missing": 53,
+          "coverage": 0.6319444444444444
+        },
+        "Yices2": {
+          "solved": 30,
+          "union": 144,
+          "missing": 114,
+          "coverage": 0.20833333333333334
+        }
+      }
+    },
+    "LCTES": {
+      "selector": {
+        "solved": 0,
+        "union": 1,
+        "missing": 1,
+        "coverage": 0.0
+      },
+      "fixed": {
+        "Z3-alpha": {
+          "solved": 1,
+          "union": 1,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "cvc5": {
+          "solved": 0,
+          "union": 1,
+          "missing": 1,
+          "coverage": 0.0
+        },
+        "Yices2": {
+          "solved": 0,
+          "union": 1,
+          "missing": 1,
+          "coverage": 0.0
+        }
+      }
+    },
+    "UltimateLassoRanker": {
+      "selector": {
+        "solved": 7,
+        "union": 7,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "fixed": {
+        "Z3-alpha": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "cvc5": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "Yices2": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        }
+      }
+    },
+    "leipzig": {
+      "selector": {
+        "solved": 36,
+        "union": 36,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "fixed": {
+        "Z3-alpha": {
+          "solved": 25,
+          "union": 36,
+          "missing": 11,
+          "coverage": 0.6944444444444444
+        },
+        "cvc5": {
+          "solved": 36,
+          "union": 36,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "Yices2": {
+          "solved": 25,
+          "union": 36,
+          "missing": 11,
+          "coverage": 0.6944444444444444
+        }
+      }
+    }
+  },
+  "choice_counts": {
+    "Z3-alpha": 8,
+    "cvc5": 45,
+    "Yices2": 4197
+  }
+}

@@ -8,11 +8,11 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import binomtest
 
-from .data import DATASET, DATASET_2026, LIMIT, SOLVERS, SOLVERS_2026
-from .experiment import load_data, save_json, split
-from .external import novel_instances
-from .learning import SEED, fit
-from .metrics import replay
+from ..data import DATASET, DATASET_2026, LIMIT, SOLVERS, SOLVERS_2026
+from ..experiment import load_data, save_json, split
+from ..external import novel_instances
+from ..learning import SEED, fit
+from ..metrics import replay
 
 RESULTS = Path("results")
 EXTERNAL = RESULTS / "external_2026"

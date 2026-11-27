@@ -1,0 +1,1786 @@
+{
+  "source": "panel",
+  "limit_s": 5.0,
+  "total": 614,
+  "eligible": 328,
+  "all_failed": 286,
+  "valid_ties": 0,
+  "winner_counts": [
+    70,
+    22,
+    236
+  ],
+  "solvers": [
+    "z3",
+    "cvc5",
+    "yices2"
+  ],
+  "development_majority": "yices2",
+  "test_best_constant_accuracy": 0.7195121951219512,
+  "scores": {
+    "cluster": {
+      "eligible": 328,
+      "correct": 138,
+      "accuracy": 0.42073170731707316,
+      "family_accuracy": 0.32084582084582086,
+      "macro_f1": 0.2481751164987548,
+      "confusion": [
+        [
+          0,
+          43,
+          27
+        ],
+        [
+          0,
+          10,
+          12
+        ],
+        [
+          0,
+          108,
+          128
+        ]
+      ],
+      "gained_over_majority": 10,
+      "lost_to_majority": 108,
+      "shuffled_accuracy": 0.39926011302795955,
+      "within_family_shuffled_accuracy": 0.4018098432732578
+    },
+    "raw_direct": {
+      "eligible": 328,
+      "correct": 138,
+      "accuracy": 0.42073170731707316,
+      "family_accuracy": 0.32084582084582086,
+      "macro_f1": 0.2481751164987548,
+      "confusion": [
+        [
+          0,
+          43,
+          27
+        ],
+        [
+          0,
+          10,
+          12
+        ],
+        [
+          0,
+          108,
+          128
+        ]
+      ],
+      "gained_over_majority": 10,
+      "lost_to_majority": 108,
+      "shuffled_accuracy": 0.39926011302795955,
+      "within_family_shuffled_accuracy": 0.4018098432732578
+    },
+    "small_tree": {
+      "eligible": 328,
+      "correct": 97,
+      "accuracy": 0.29573170731707316,
+      "family_accuracy": 0.5235031635031635,
+      "macro_f1": 0.29651079741250164,
+      "confusion": [
+        [
+          18,
+          47,
+          5
+        ],
+        [
+          0,
+          22,
+          0
+        ],
+        [
+          21,
+          158,
+          57
+        ]
+      ],
+      "gained_over_majority": 40,
+      "lost_to_majority": 179,
+      "shuffled_accuracy": 0.20780041641879832,
+      "within_family_shuffled_accuracy": 0.27135188659578907
+    },
+    "local255": {
+      "eligible": 328,
+      "correct": 171,
+      "accuracy": 0.5213414634146342,
+      "family_accuracy": 0.44781329781329776,
+      "macro_f1": 0.3051992358078603,
+      "confusion": [
+        [
+          0,
+          11,
+          59
+        ],
+        [
+          0,
+          15,
+          7
+        ],
+        [
+          0,
+          80,
+          156
+        ]
+      ],
+      "gained_over_majority": 15,
+      "lost_to_majority": 80,
+      "shuffled_accuracy": 0.508662998215348,
+      "within_family_shuffled_accuracy": 0.5106148932368444
+    },
+    "paper_pwc": {
+      "eligible": 328,
+      "correct": 145,
+      "accuracy": 0.4420731707317073,
+      "family_accuracy": 0.35522033522033525,
+      "macro_f1": 0.32337141766422167,
+      "confusion": [
+        [
+          6,
+          18,
+          46
+        ],
+        [
+          0,
+          20,
+          2
+        ],
+        [
+          8,
+          109,
+          119
+        ]
+      ],
+      "gained_over_majority": 26,
+      "lost_to_majority": 117,
+      "shuffled_accuracy": 0.4055063950029744,
+      "within_family_shuffled_accuracy": 0.4270136875319802
+    },
+    "paper_ehm": {
+      "eligible": 328,
+      "correct": 69,
+      "accuracy": 0.21036585365853658,
+      "family_accuracy": 0.14925629925629927,
+      "macro_f1": 0.16286400334414022,
+      "confusion": [
+        [
+          38,
+          7,
+          25
+        ],
+        [
+          17,
+          1,
+          4
+        ],
+        [
+          192,
+          14,
+          30
+        ]
+      ],
+      "gained_over_majority": 39,
+      "lost_to_majority": 206,
+      "shuffled_accuracy": 0.2946348899464604,
+      "within_family_shuffled_accuracy": 0.25098610738854643
+    },
+    "majority": {
+      "eligible": 328,
+      "correct": 236,
+      "accuracy": 0.7195121951219512,
+      "family_accuracy": 0.5634299034299034,
+      "macro_f1": 0.2789598108747045,
+      "confusion": [
+        [
+          0,
+          0,
+          70
+        ],
+        [
+          0,
+          0,
+          22
+        ],
+        [
+          0,
+          0,
+          236
+        ]
+      ],
+      "gained_over_majority": 0,
+      "lost_to_majority": 0,
+      "shuffled_accuracy": 0.7195121951219512,
+      "within_family_shuffled_accuracy": 0.7195121951219512
+    },
+    "old_cost": {
+      "eligible": 328,
+      "correct": 98,
+      "accuracy": 0.29878048780487804,
+      "family_accuracy": 0.36535908535908534,
+      "macro_f1": 0.20954520781371314,
+      "confusion": [
+        [
+          43,
+          6,
+          21
+        ],
+        [
+          20,
+          0,
+          2
+        ],
+        [
+          176,
+          5,
+          55
+        ]
+      ],
+      "gained_over_majority": 43,
+      "lost_to_majority": 181,
+      "shuffled_accuracy": 0.32885930993456275,
+      "within_family_shuffled_accuracy": 0.2779517738359201
+    }
+  },
+  "family_results": {
+    "20170427-VeryMax": {
+      "cluster": {
+        "eligible": 180,
+        "correct": 66,
+        "accuracy": 0.36666666666666664,
+        "family_accuracy": 0.36666666666666664,
+        "macro_f1": 0.23499016568323497,
+        "confusion": [
+          [
+            0,
+            34,
+            25
+          ],
+          [
+            0,
+            5,
+            2
+          ],
+          [
+            0,
+            53,
+            61
+          ]
+        ]
+      },
+      "raw_direct": {
+        "eligible": 180,
+        "correct": 66,
+        "accuracy": 0.36666666666666664,
+        "family_accuracy": 0.36666666666666664,
+        "macro_f1": 0.23499016568323497,
+        "confusion": [
+          [
+            0,
+            34,
+            25
+          ],
+          [
+            0,
+            5,
+            2
+          ],
+          [
+            0,
+            53,
+            61
+          ]
+        ]
+      },
+      "small_tree": {
+        "eligible": 180,
+        "correct": 24,
+        "accuracy": 0.13333333333333333,
+        "family_accuracy": 0.13333333333333333,
+        "macro_f1": 0.14815839848704995,
+        "confusion": [
+          [
+            17,
+            42,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            21,
+            93,
+            0
+          ]
+        ]
+      },
+      "local255": {
+        "eligible": 180,
+        "correct": 95,
+        "accuracy": 0.5277777777777778,
+        "family_accuracy": 0.5277777777777778,
+        "macro_f1": 0.2553917553917554,
+        "confusion": [
+          [
+            0,
+            9,
+            50
+          ],
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            20,
+            94
+          ]
+        ]
+      },
+      "paper_pwc": {
+        "eligible": 180,
+        "correct": 82,
+        "accuracy": 0.45555555555555555,
+        "family_accuracy": 0.45555555555555555,
+        "macro_f1": 0.3188669630344846,
+        "confusion": [
+          [
+            6,
+            13,
+            40
+          ],
+          [
+            0,
+            5,
+            2
+          ],
+          [
+            8,
+            35,
+            71
+          ]
+        ]
+      },
+      "paper_ehm": {
+        "eligible": 180,
+        "correct": 55,
+        "accuracy": 0.3055555555555556,
+        "family_accuracy": 0.3055555555555556,
+        "macro_f1": 0.24080526519550913,
+        "confusion": [
+          [
+            28,
+            6,
+            25
+          ],
+          [
+            3,
+            1,
+            3
+          ],
+          [
+            74,
+            14,
+            26
+          ]
+        ]
+      },
+      "majority": {
+        "eligible": 180,
+        "correct": 114,
+        "accuracy": 0.6333333333333333,
+        "family_accuracy": 0.6333333333333333,
+        "macro_f1": 0.2585034013605442,
+        "confusion": [
+          [
+            0,
+            0,
+            59
+          ],
+          [
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            114
+          ]
+        ]
+      },
+      "old_cost": {
+        "eligible": 180,
+        "correct": 86,
+        "accuracy": 0.4777777777777778,
+        "family_accuracy": 0.4777777777777778,
+        "macro_f1": 0.3297620285935532,
+        "confusion": [
+          [
+            32,
+            6,
+            21
+          ],
+          [
+            5,
+            0,
+            2
+          ],
+          [
+            55,
+            5,
+            54
+          ]
+        ]
+      }
+    },
+    "20220315-MathProblems": {
+      "cluster": {
+        "eligible": 78,
+        "correct": 63,
+        "accuracy": 0.8076923076923077,
+        "family_accuracy": 0.8076923076923077,
+        "macro_f1": 0.2978723404255319,
+        "confusion": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            3,
+            63
+          ]
+        ]
+      },
+      "raw_direct": {
+        "eligible": 78,
+        "correct": 63,
+        "accuracy": 0.8076923076923077,
+        "family_accuracy": 0.8076923076923077,
+        "macro_f1": 0.2978723404255319,
+        "confusion": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            3,
+            63
+          ]
+        ]
+      },
+      "small_tree": {
+        "eligible": 78,
+        "correct": 17,
+        "accuracy": 0.21794871794871795,
+        "family_accuracy": 0.21794871794871795,
+        "macro_f1": 0.14623146738824058,
+        "confusion": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            59,
+            7
+          ]
+        ]
+      },
+      "local255": {
+        "eligible": 78,
+        "correct": 18,
+        "accuracy": 0.23076923076923078,
+        "family_accuracy": 0.23076923076923078,
+        "macro_f1": 0.1554054054054054,
+        "confusion": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            58,
+            8
+          ]
+        ]
+      },
+      "paper_pwc": {
+        "eligible": 78,
+        "correct": 17,
+        "accuracy": 0.21794871794871795,
+        "family_accuracy": 0.21794871794871795,
+        "macro_f1": 0.14623146738824058,
+        "confusion": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            59,
+            7
+          ]
+        ]
+      },
+      "paper_ehm": {
+        "eligible": 78,
+        "correct": 5,
+        "accuracy": 0.0641025641025641,
+        "family_accuracy": 0.0641025641025641,
+        "macro_f1": 0.046301524562394135,
+        "confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            63,
+            0,
+            3
+          ]
+        ]
+      },
+      "majority": {
+        "eligible": 78,
+        "correct": 66,
+        "accuracy": 0.8461538461538461,
+        "family_accuracy": 0.8461538461538461,
+        "macro_f1": 0.3055555555555555,
+        "confusion": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            0,
+            0,
+            66
+          ]
+        ]
+      },
+      "old_cost": {
+        "eligible": 78,
+        "correct": 2,
+        "accuracy": 0.02564102564102564,
+        "family_accuracy": 0.02564102564102564,
+        "macro_f1": 0.016666666666666666,
+        "confusion": [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            66,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "LCTES": {
+      "cluster": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "raw_direct": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "small_tree": {
+        "eligible": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "family_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "confusion": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "local255": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "paper_pwc": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "paper_ehm": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "majority": {
+        "eligible": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "family_accuracy": 0.0,
+        "macro_f1": 0.0,
+        "confusion": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "old_cost": {
+        "eligible": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "family_accuracy": 1.0,
+        "macro_f1": 0.3333333333333333,
+        "confusion": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "UltimateLassoRanker": {
+      "cluster": {
+        "eligible": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "family_accuracy": 0.35714285714285715,
+        "macro_f1": 0.17543859649122806,
+        "confusion": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ]
+        ]
+      },
+      "raw_direct": {
+        "eligible": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "family_accuracy": 0.35714285714285715,
+        "macro_f1": 0.17543859649122806,
+        "confusion": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ]
+        ]
+      },
+      "small_tree": {
+        "eligible": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "family_accuracy": 0.35714285714285715,
+        "macro_f1": 0.17543859649122806,
+        "confusion": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ]
+        ]
+      },
+      "local255": {
+        "eligible": 14,
+        "correct": 8,
+        "accuracy": 0.5714285714285714,
+        "family_accuracy": 0.5714285714285714,
+        "macro_f1": 0.4329004329004329,
+        "confusion": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ]
+      },
+      "paper_pwc": {
+        "eligible": 14,
+        "correct": 5,
+        "accuracy": 0.35714285714285715,
+        "family_accuracy": 0.35714285714285715,
+        "macro_f1": 0.17543859649122806,
+        "confusion": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            6,
+            0
+          ]
+        ]
+      },
+      "paper_ehm": {
+        "eligible": 14,
+        "correct": 4,
+        "accuracy": 0.2857142857142857,
+        "family_accuracy": 0.2857142857142857,
+        "macro_f1": 0.21666666666666667,
+        "confusion": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            1
+          ],
+          [
+            5,
+            0,
+            1
+          ]
+        ]
+      },
+      "majority": {
+        "eligible": 14,
+        "correct": 6,
+        "accuracy": 0.42857142857142855,
+        "family_accuracy": 0.42857142857142855,
+        "macro_f1": 0.19999999999999998,
+        "confusion": [
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "old_cost": {
+        "eligible": 14,
+        "correct": 3,
+        "accuracy": 0.21428571428571427,
+        "family_accuracy": 0.21428571428571427,
+        "macro_f1": 0.11764705882352942,
+        "confusion": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            6,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "leipzig": {
+      "cluster": {
+        "eligible": 55,
+        "correct": 4,
+        "accuracy": 0.07272727272727272,
+        "family_accuracy": 0.07272727272727272,
+        "macro_f1": 0.04938271604938271,
+        "confusion": [
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            46,
+            4
+          ]
+        ]
+      },
+      "raw_direct": {
+        "eligible": 55,
+        "correct": 4,
+        "accuracy": 0.07272727272727272,
+        "family_accuracy": 0.07272727272727272,
+        "macro_f1": 0.04938271604938271,
+        "confusion": [
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            46,
+            4
+          ]
+        ]
+      },
+      "small_tree": {
+        "eligible": 55,
+        "correct": 50,
+        "accuracy": 0.9090909090909091,
+        "family_accuracy": 0.9090909090909091,
+        "macro_f1": 0.31746031746031744,
+        "confusion": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            50
+          ]
+        ]
+      },
+      "local255": {
+        "eligible": 55,
+        "correct": 50,
+        "accuracy": 0.9090909090909091,
+        "family_accuracy": 0.9090909090909091,
+        "macro_f1": 0.31746031746031744,
+        "confusion": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            50
+          ]
+        ]
+      },
+      "paper_pwc": {
+        "eligible": 55,
+        "correct": 41,
+        "accuracy": 0.7454545454545455,
+        "family_accuracy": 0.7454545454545455,
+        "macro_f1": 0.2847222222222222,
+        "confusion": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            41
+          ]
+        ]
+      },
+      "paper_ehm": {
+        "eligible": 55,
+        "correct": 5,
+        "accuracy": 0.09090909090909091,
+        "family_accuracy": 0.09090909090909091,
+        "macro_f1": 0.05555555555555555,
+        "confusion": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            0
+          ]
+        ]
+      },
+      "majority": {
+        "eligible": 55,
+        "correct": 50,
+        "accuracy": 0.9090909090909091,
+        "family_accuracy": 0.9090909090909091,
+        "macro_f1": 0.31746031746031744,
+        "confusion": [
+          [
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            50
+          ]
+        ]
+      },
+      "old_cost": {
+        "eligible": 55,
+        "correct": 6,
+        "accuracy": 0.10909090909090909,
+        "family_accuracy": 0.10909090909090909,
+        "macro_f1": 0.06956907056607954,
+        "confusion": [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            49,
+            0,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "cluster_evidence": {
+    "cluster": {
+      "clusters": [
+        {
+          "cluster": 0,
+          "training_formulas": 176,
+          "unique_winner_counts": [
+            15,
+            130,
+            27
+          ],
+          "winner": "cvc5",
+          "estimated_probabilities": [
+            0.09141729551565617,
+            0.7364125249371152,
+            0.1721701795472287
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": "<=",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(raw.assertions/active_vars)",
+              "operator": "<=",
+              "threshold": 0.9909316003322601
+            },
+            {
+              "feature": "log1p(raw.mean_var_uses)",
+              "operator": "<=",
+              "threshold": 1.7108991146087646
+            }
+          ],
+          "test_instances": 205,
+          "test_winner_counts": [
+            43,
+            10,
+            105
+          ],
+          "test_predicted_counts": [
+            0,
+            158,
+            0
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 0.06329113924050633
+        },
+        {
+          "cluster": 1,
+          "training_formulas": 108,
+          "unique_winner_counts": [
+            10,
+            11,
+            18
+          ],
+          "winner": "yices2",
+          "estimated_probabilities": [
+            0.2437258126131513,
+            0.2883883933761855,
+            0.4678857940106632
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": "<=",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(raw.assertions/active_vars)",
+              "operator": "<=",
+              "threshold": 0.9909316003322601
+            },
+            {
+              "feature": "log1p(raw.mean_var_uses)",
+              "operator": ">",
+              "threshold": 1.7108991146087646
+            }
+          ],
+          "test_instances": 64,
+          "test_winner_counts": [
+            14,
+            0,
+            31
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            45
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 0.6888888888888889
+        },
+        {
+          "cluster": 2,
+          "training_formulas": 38,
+          "unique_winner_counts": [
+            8,
+            20,
+            10
+          ],
+          "winner": "cvc5",
+          "estimated_probabilities": [
+            0.20554593897430676,
+            0.4903098801887113,
+            0.30414418083698197
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": "<=",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(raw.assertions/active_vars)",
+              "operator": ">",
+              "threshold": 0.9909316003322601
+            },
+            {
+              "feature": "log1p(raw.equalities/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.022731187753379345
+            }
+          ],
+          "test_instances": 15,
+          "test_winner_counts": [
+            0,
+            0,
+            3
+          ],
+          "test_predicted_counts": [
+            0,
+            3,
+            0
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 0.0
+        },
+        {
+          "cluster": 3,
+          "training_formulas": 88,
+          "unique_winner_counts": [
+            0,
+            20,
+            68
+          ],
+          "winner": "yices2",
+          "estimated_probabilities": [
+            0.015157429091855322,
+            0.2349401509237575,
+            0.7499024199843872
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": "<=",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(raw.assertions/active_vars)",
+              "operator": ">",
+              "threshold": 0.9909316003322601
+            },
+            {
+              "feature": "log1p(raw.equalities/dag_nodes)",
+              "operator": ">",
+              "threshold": 0.022731187753379345
+            }
+          ],
+          "test_instances": 10,
+          "test_winner_counts": [
+            0,
+            0,
+            4
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            4
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 1.0
+        },
+        {
+          "cluster": 4,
+          "training_formulas": 32,
+          "unique_winner_counts": [
+            32,
+            0,
+            0
+          ],
+          "winner": "z3",
+          "estimated_probabilities": [
+            0.8363778298204527,
+            0.06385636221701796,
+            0.09976580796252928
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": ">",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(normalized.nonlinear_product_fraction)",
+              "operator": "<=",
+              "threshold": 0.025057582184672356
+            },
+            {
+              "feature": "log1p(normalized.assertions/active_vars)",
+              "operator": "<=",
+              "threshold": 0.7518851459026337
+            }
+          ],
+          "test_instances": 0,
+          "test_winner_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_winner": null,
+          "heldout_accuracy": null
+        },
+        {
+          "cluster": 5,
+          "training_formulas": 46,
+          "unique_winner_counts": [
+            29,
+            0,
+            3
+          ],
+          "winner": "z3",
+          "estimated_probabilities": [
+            0.7613778298204528,
+            0.06385636221701796,
+            0.17476580796252927
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": ">",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(normalized.nonlinear_product_fraction)",
+              "operator": "<=",
+              "threshold": 0.025057582184672356
+            },
+            {
+              "feature": "log1p(normalized.assertions/active_vars)",
+              "operator": ">",
+              "threshold": 0.7518851459026337
+            }
+          ],
+          "test_instances": 0,
+          "test_winner_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_winner": null,
+          "heldout_accuracy": null
+        },
+        {
+          "cluster": 6,
+          "training_formulas": 32,
+          "unique_winner_counts": [
+            21,
+            10,
+            1
+          ],
+          "winner": "z3",
+          "estimated_probabilities": [
+            0.5613778298204528,
+            0.31385636221701796,
+            0.12476580796252927
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": "<=",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.mean_depth)",
+              "operator": ">",
+              "threshold": 4.905912160873413
+            },
+            {
+              "feature": "log1p(normalized.nonlinear_product_fraction)",
+              "operator": ">",
+              "threshold": 0.025057582184672356
+            }
+          ],
+          "test_instances": 0,
+          "test_winner_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_winner": null,
+          "heldout_accuracy": null
+        },
+        {
+          "cluster": 7,
+          "training_formulas": 42,
+          "unique_winner_counts": [
+            0,
+            12,
+            20
+          ],
+          "winner": "yices2",
+          "estimated_probabilities": [
+            0.036377829820452776,
+            0.363856362217018,
+            0.5997658079625292
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": ">",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.formula_bytes)",
+              "operator": "<=",
+              "threshold": 7.231255292892456
+            }
+          ],
+          "test_instances": 231,
+          "test_winner_counts": [
+            2,
+            10,
+            59
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            71
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 0.8309859154929577
+        },
+        {
+          "cluster": 8,
+          "training_formulas": 34,
+          "unique_winner_counts": [
+            1,
+            1,
+            30
+          ],
+          "winner": "yices2",
+          "estimated_probabilities": [
+            0.06137782982045277,
+            0.08885636221701795,
+            0.8497658079625292
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": ">",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.formula_bytes)",
+              "operator": ">",
+              "threshold": 7.231255292892456
+            },
+            {
+              "feature": "log1p(raw.inequalities/active_vars)",
+              "operator": "<=",
+              "threshold": 1.090103268623352
+            }
+          ],
+          "test_instances": 89,
+          "test_winner_counts": [
+            11,
+            2,
+            34
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            47
+          ],
+          "test_winner": "yices2",
+          "heldout_accuracy": 0.723404255319149
+        },
+        {
+          "cluster": 9,
+          "training_formulas": 144,
+          "unique_winner_counts": [
+            0,
+            0,
+            142
+          ],
+          "winner": "yices2",
+          "estimated_probabilities": [
+            0.009700754618787406,
+            0.017028363257871455,
+            0.9732708821233412
+          ],
+          "conditions": [
+            {
+              "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+              "operator": ">",
+              "threshold": 0.17207513004541397
+            },
+            {
+              "feature": "log1p(raw.formula_bytes)",
+              "operator": ">",
+              "threshold": 7.231255292892456
+            },
+            {
+              "feature": "log1p(raw.inequalities/active_vars)",
+              "operator": ">",
+              "threshold": 1.090103268623352
+            }
+          ],
+          "test_instances": 0,
+          "test_winner_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_predicted_counts": [
+            0,
+            0,
+            0
+          ],
+          "test_winner": null,
+          "heldout_accuracy": null
+        }
+      ],
+      "adjusted_mutual_information": 0.04396614756035269
+    }
+  },
+  "all_case_performance": {
+    "cluster": {
+      "solved": 242,
+      "mean_elapsed_s": 3.3790399364333643,
+      "mean_par2_s": 6.408355897345417
+    },
+    "z3": {
+      "solved": 243,
+      "mean_elapsed_s": 3.2518193843176872,
+      "mean_par2_s": 6.302688215200938
+    },
+    "cvc5": {
+      "solved": 140,
+      "mean_elapsed_s": 4.086427881619028,
+      "mean_par2_s": 7.946362735039224
+    },
+    "yices2": {
+      "solved": 296,
+      "mean_elapsed_s": 2.928437914766056,
+      "mean_par2_s": 5.518014461997326
+    }
+  },
+  "solver_only_performance": {
+    "cluster": {
+      "solved": 242,
+      "mean_elapsed_s": 3.3379054885321215,
+      "mean_par2_s": 6.367221449444173
+    },
+    "raw_direct": {
+      "solved": 242,
+      "mean_elapsed_s": 3.3379054885321215,
+      "mean_par2_s": 6.367221449444173
+    },
+    "small_tree": {
+      "solved": 176,
+      "mean_elapsed_s": 3.7466393794730934,
+      "mean_par2_s": 7.325607032681958
+    },
+    "local255": {
+      "solved": 237,
+      "mean_elapsed_s": 3.30940419476455,
+      "mean_par2_s": 6.383397881775876
+    },
+    "paper_pwc": {
+      "solved": 226,
+      "mean_elapsed_s": 3.4173479233246526,
+      "mean_par2_s": 6.585093986886138
+    },
+    "paper_ehm": {
+      "solved": 237,
+      "mean_elapsed_s": 3.2620598386748654,
+      "mean_par2_s": 6.353385453057818
+    },
+    "majority": {
+      "solved": 296,
+      "mean_elapsed_s": 2.8976981231020553,
+      "mean_par2_s": 5.487274670333325
+    },
+    "old_cost": {
+      "solved": 255,
+      "mean_elapsed_s": 3.157917007221461,
+      "mean_par2_s": 6.093366083686
+    },
+    "z3": {
+      "solved": 243,
+      "mean_elapsed_s": 3.2288337835028815,
+      "mean_par2_s": 6.281783286005817
+    },
+    "cvc5": {
+      "solved": 140,
+      "mean_elapsed_s": 4.071244681542224,
+      "mean_par2_s": 7.931179534962419
+    },
+    "yices2": {
+      "solved": 296,
+      "mean_elapsed_s": 2.8976981231020553,
+      "mean_par2_s": 5.487274670333325
+    }
+  },
+  "mean_preprocessing_s": 0.1277280728013029,
+  "mean_fixed_preparation_s": 0.067244035143296,
+  "mean_inference_s": 9.044376277768263e-05,
+  "oracle": {
+    "solved": 328,
+    "mean_par2_s": 4.966143400068562
+  }
+}

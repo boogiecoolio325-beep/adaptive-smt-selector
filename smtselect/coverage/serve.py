@@ -13,6 +13,60 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "official" in bundle:
+        from smtselect.features import FEATURES, extract
+        from .official_model import transform
+
+        rule = bundle["official"]
+        if rule.model is None:
+            if not Path(path).is_file():
+                raise ValueError("input file not found")
+            parsed = perf_counter()
+            j = rule.anchor
+        else:
+            values, _ = extract(path)
+            z = transform(np.array([[values[n] for n in FEATURES]]))
+            parsed = perf_counter()
+            j = int(rule.predict(z)[0])
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            objective="solved_union_coverage",
+            profile=bundle["source"],
+            model=rule.key,
+            solver_input="original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=parsed - start,
+            inference_s=perf_counter() - parsed,
+        ), None
+    if bundle["source"] == "rewrite":
+        from .rewrite import prepare as rewrite
+
+        raw = Path(path).read_bytes()
+        action = bundle["action"]
+        if action.mode == "canonical_fixed":
+            j = action.constant
+            result = normalize(raw)
+            infer = 0.0
+        else:
+            result, vector, _ = rewrite(raw)
+            begin = perf_counter()
+            j = int(action.predict(vector[None, :])[0])
+            infer = perf_counter() - begin
+            if j < 3:
+                result = normalize(raw)
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j % 3],
+            objective="solved_union_coverage",
+            profile="rewrite",
+            model=bundle["name"],
+            representation="base" if j < 3 else "reduced",
+            solver_input="normalized",
+            total_budget_s=bundle["limit_s"],
+            feature_s=perf_counter() - start - infer,
+            inference_s=infer,
+        ), result
     rule = bundle["rule"]
     view = rule.config.view
     canonical = None

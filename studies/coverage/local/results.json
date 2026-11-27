@@ -1,0 +1,100 @@
+{
+  "total": 146,
+  "solvers": [
+    "z3",
+    "cvc5",
+    "yices2"
+  ],
+  "budget_s": 5.0,
+  "selector": {
+    "solved": 57,
+    "union": 76,
+    "missing": 19,
+    "coverage": 0.75
+  },
+  "solver_only_selector": {
+    "solved": 59,
+    "union": 76,
+    "missing": 17,
+    "coverage": 0.7763157894736842
+  },
+  "fixed": {
+    "z3": {
+      "solved": 57,
+      "union": 76,
+      "missing": 19,
+      "coverage": 0.75
+    },
+    "cvc5": {
+      "solved": 34,
+      "union": 76,
+      "missing": 42,
+      "coverage": 0.4473684210526316
+    },
+    "yices2": {
+      "solved": 63,
+      "union": 76,
+      "missing": 13,
+      "coverage": 0.8289473684210527
+    }
+  },
+  "best_fixed": "yices2",
+  "gained_over_best_fixed": 9,
+  "lost_to_best_fixed": 15,
+  "missing_due_to_overhead": 2,
+  "unique_solver": {
+    "z3": {
+      "solved": 4,
+      "union": 4,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "cvc5": {
+      "solved": 0,
+      "union": 0,
+      "missing": 0,
+      "coverage": null
+    },
+    "yices2": {
+      "solved": 0,
+      "union": 17,
+      "missing": 17,
+      "coverage": 0.0
+    }
+  },
+  "family": {
+    "20260619-elster": {
+      "selector": {
+        "solved": 57,
+        "union": 76,
+        "missing": 19,
+        "coverage": 0.75
+      },
+      "fixed": {
+        "z3": {
+          "solved": 57,
+          "union": 76,
+          "missing": 19,
+          "coverage": 0.75
+        },
+        "cvc5": {
+          "solved": 34,
+          "union": 76,
+          "missing": 42,
+          "coverage": 0.4473684210526316
+        },
+        "yices2": {
+          "solved": 63,
+          "union": 76,
+          "missing": 13,
+          "coverage": 0.8289473684210527
+        }
+      }
+    }
+  },
+  "choice_counts": {
+    "z3": 135,
+    "cvc5": 11,
+    "yices2": 0
+  }
+}

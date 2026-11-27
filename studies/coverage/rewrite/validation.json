@@ -1,0 +1,1010 @@
+{
+  "selected": "joint/groups/augment0/short0/arithmetic0",
+  "scores": {
+    "canonical_fixed/z3": {
+      "solved": 1335,
+      "family_coverage": 0.8728581161098459
+    },
+    "canonical_fixed/cvc5": {
+      "solved": 1120,
+      "family_coverage": 0.7164520368334025
+    },
+    "canonical_fixed/yices2": {
+      "solved": 1245,
+      "family_coverage": 0.6831892889415145
+    },
+    "reduced/fixed0/augment0/short0/anchor0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/fixed1/augment0/short0/anchor0": {
+      "solved": 1131,
+      "family_coverage": 0.7176514698287139
+    },
+    "reduced/fixed2/augment0/short0/anchor0": {
+      "solved": 1234,
+      "family_coverage": 0.6813679011573667
+    },
+    "reduced/arithmetic/augment0/short0/anchor0": {
+      "solved": 1239,
+      "family_coverage": 0.6856414054308709
+    },
+    "reduced/groups/augment0/short0/anchor0": {
+      "solved": 1324,
+      "family_coverage": 0.8724043446060253
+    },
+    "reduced/groups/augment0/short0/anchor0.2": {
+      "solved": 1216,
+      "family_coverage": 0.7792272841041883
+    },
+    "reduced/groups/augment0/short0/anchor0.5": {
+      "solved": 1216,
+      "family_coverage": 0.7792272841041883
+    },
+    "reduced/groups/augment0/short0/arithmetic0": {
+      "solved": 1329,
+      "family_coverage": 0.8766778488795296
+    },
+    "reduced/groups/augment0/short0/arithmetic0.2": {
+      "solved": 1262,
+      "family_coverage": 0.7873494474804706
+    },
+    "reduced/groups/augment0/short0/arithmetic0.5": {
+      "solved": 1266,
+      "family_coverage": 0.8985695979547919
+    },
+    "reduced/groups/augment0/short1/anchor0": {
+      "solved": 1153,
+      "family_coverage": 0.853758613497095
+    },
+    "reduced/groups/augment0/short1/anchor0.2": {
+      "solved": 1214,
+      "family_coverage": 0.7783872505889313
+    },
+    "reduced/groups/augment0/short1/anchor0.5": {
+      "solved": 1216,
+      "family_coverage": 0.7792272841041883
+    },
+    "reduced/groups/augment0/short1/arithmetic0": {
+      "solved": 1158,
+      "family_coverage": 0.8580321177705993
+    },
+    "reduced/groups/augment0/short1/arithmetic0.2": {
+      "solved": 1051,
+      "family_coverage": 0.8751261348646163
+    },
+    "reduced/groups/augment0/short1/arithmetic0.5": {
+      "solved": 1236,
+      "family_coverage": 0.8850469079112835
+    },
+    "reduced/groups/augment0.35/short0/anchor0": {
+      "solved": 1212,
+      "family_coverage": 0.7769252622848377
+    },
+    "reduced/groups/augment0.35/short0/anchor0.2": {
+      "solved": 1216,
+      "family_coverage": 0.7792272841041883
+    },
+    "reduced/groups/augment0.35/short0/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/groups/augment0.35/short0/arithmetic0": {
+      "solved": 1217,
+      "family_coverage": 0.781198766558342
+    },
+    "reduced/groups/augment0.35/short0/arithmetic0.2": {
+      "solved": 1257,
+      "family_coverage": 0.8873367345386959
+    },
+    "reduced/groups/augment0.35/short0/arithmetic0.5": {
+      "solved": 1252,
+      "family_coverage": 0.870826590616056
+    },
+    "reduced/groups/augment0.35/short1/anchor0": {
+      "solved": 1209,
+      "family_coverage": 0.8783745376471566
+    },
+    "reduced/groups/augment0.35/short1/anchor0.2": {
+      "solved": 1214,
+      "family_coverage": 0.7777652958000947
+    },
+    "reduced/groups/augment0.35/short1/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/groups/augment0.35/short1/arithmetic0": {
+      "solved": 1214,
+      "family_coverage": 0.8826480419206608
+    },
+    "reduced/groups/augment0.35/short1/arithmetic0.2": {
+      "solved": 1256,
+      "family_coverage": 0.8749910555263501
+    },
+    "reduced/groups/augment0.35/short1/arithmetic0.5": {
+      "solved": 1252,
+      "family_coverage": 0.870826590616056
+    },
+    "reduced/groups/augment1/short0/anchor0": {
+      "solved": 1217,
+      "family_coverage": 0.8888764069112057
+    },
+    "reduced/groups/augment1/short0/anchor0.2": {
+      "solved": 1214,
+      "family_coverage": 0.7777652958000947
+    },
+    "reduced/groups/augment1/short0/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/groups/augment1/short0/arithmetic0": {
+      "solved": 1222,
+      "family_coverage": 0.89314991118471
+    },
+    "reduced/groups/augment1/short0/arithmetic0.2": {
+      "solved": 1256,
+      "family_coverage": 0.8749910555263501
+    },
+    "reduced/groups/augment1/short0/arithmetic0.5": {
+      "solved": 1250,
+      "family_coverage": 0.8461352325913647
+    },
+    "reduced/groups/augment1/short1/anchor0": {
+      "solved": 1229,
+      "family_coverage": 0.8805553249113589
+    },
+    "reduced/groups/augment1/short1/anchor0.2": {
+      "solved": 1214,
+      "family_coverage": 0.7777652958000947
+    },
+    "reduced/groups/augment1/short1/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/groups/augment1/short1/arithmetic0": {
+      "solved": 1234,
+      "family_coverage": 0.8848288291848632
+    },
+    "reduced/groups/augment1/short1/arithmetic0.2": {
+      "solved": 1256,
+      "family_coverage": 0.8749910555263501
+    },
+    "reduced/groups/augment1/short1/arithmetic0.5": {
+      "solved": 1250,
+      "family_coverage": 0.8461352325913647
+    },
+    "reduced/neighbors/augment0/short0/anchor0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/neighbors/augment0/short0/anchor0.2": {
+      "solved": 1211,
+      "family_coverage": 0.759935464812369
+    },
+    "reduced/neighbors/augment0/short0/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment0/short0/arithmetic0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/neighbors/augment0/short0/arithmetic0.2": {
+      "solved": 1249,
+      "family_coverage": 0.8325091448047615
+    },
+    "reduced/neighbors/augment0/short0/arithmetic0.5": {
+      "solved": 1240,
+      "family_coverage": 0.685750444794081
+    },
+    "reduced/neighbors/augment0/short1/anchor0": {
+      "solved": 1280,
+      "family_coverage": 0.982740867892551
+    },
+    "reduced/neighbors/augment0/short1/anchor0.2": {
+      "solved": 1210,
+      "family_coverage": 0.7590807639576681
+    },
+    "reduced/neighbors/augment0/short1/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment0/short1/arithmetic0": {
+      "solved": 1280,
+      "family_coverage": 0.982740867892551
+    },
+    "reduced/neighbors/augment0/short1/arithmetic0.2": {
+      "solved": 1182,
+      "family_coverage": 0.8366944856273284
+    },
+    "reduced/neighbors/augment0/short1/arithmetic0.5": {
+      "solved": 1239,
+      "family_coverage": 0.6856414054308709
+    },
+    "reduced/neighbors/augment0.35/short0/anchor0": {
+      "solved": 1342,
+      "family_coverage": 0.9772646687624429
+    },
+    "reduced/neighbors/augment0.35/short0/anchor0.2": {
+      "solved": 1330,
+      "family_coverage": 0.8616448665217705
+    },
+    "reduced/neighbors/augment0.35/short0/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment0.35/short0/arithmetic0": {
+      "solved": 1342,
+      "family_coverage": 0.9772646687624429
+    },
+    "reduced/neighbors/augment0.35/short0/arithmetic0.2": {
+      "solved": 1363,
+      "family_coverage": 0.9162071359966014
+    },
+    "reduced/neighbors/augment0.35/short0/arithmetic0.5": {
+      "solved": 1239,
+      "family_coverage": 0.6856414054308709
+    },
+    "reduced/neighbors/augment0.35/short1/anchor0": {
+      "solved": 1333,
+      "family_coverage": 0.9226447082216449
+    },
+    "reduced/neighbors/augment0.35/short1/anchor0.2": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/neighbors/augment0.35/short1/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment0.35/short1/arithmetic0": {
+      "solved": 1333,
+      "family_coverage": 0.9226447082216449
+    },
+    "reduced/neighbors/augment0.35/short1/arithmetic0.2": {
+      "solved": 1248,
+      "family_coverage": 0.8214438745666732
+    },
+    "reduced/neighbors/augment0.35/short1/arithmetic0.5": {
+      "solved": 1239,
+      "family_coverage": 0.6856414054308709
+    },
+    "reduced/neighbors/augment1/short0/anchor0": {
+      "solved": 1342,
+      "family_coverage": 0.9772646687624429
+    },
+    "reduced/neighbors/augment1/short0/anchor0.2": {
+      "solved": 1330,
+      "family_coverage": 0.8616448665217705
+    },
+    "reduced/neighbors/augment1/short0/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment1/short0/arithmetic0": {
+      "solved": 1342,
+      "family_coverage": 0.9772646687624429
+    },
+    "reduced/neighbors/augment1/short0/arithmetic0.2": {
+      "solved": 1365,
+      "family_coverage": 0.9408984940212927
+    },
+    "reduced/neighbors/augment1/short0/arithmetic0.5": {
+      "solved": 1240,
+      "family_coverage": 0.6979870844432166
+    },
+    "reduced/neighbors/augment1/short1/anchor0": {
+      "solved": 1333,
+      "family_coverage": 0.9226447082216449
+    },
+    "reduced/neighbors/augment1/short1/anchor0.2": {
+      "solved": 1211,
+      "family_coverage": 0.7749537798306839
+    },
+    "reduced/neighbors/augment1/short1/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/neighbors/augment1/short1/arithmetic0": {
+      "solved": 1333,
+      "family_coverage": 0.9226447082216449
+    },
+    "reduced/neighbors/augment1/short1/arithmetic0.2": {
+      "solved": 1249,
+      "family_coverage": 0.8337895535790191
+    },
+    "reduced/neighbors/augment1/short1/arithmetic0.5": {
+      "solved": 1239,
+      "family_coverage": 0.6856414054308709
+    },
+    "reduced/tree/augment0/short0/anchor0": {
+      "solved": 1368,
+      "family_coverage": 0.8674498348179154
+    },
+    "reduced/tree/augment0/short0/anchor0.2": {
+      "solved": 1369,
+      "family_coverage": 0.879795513830261
+    },
+    "reduced/tree/augment0/short0/anchor0.5": {
+      "solved": 1372,
+      "family_coverage": 0.8819884962864014
+    },
+    "reduced/tree/augment0/short0/arithmetic0": {
+      "solved": 1368,
+      "family_coverage": 0.8674498348179154
+    },
+    "reduced/tree/augment0/short0/arithmetic0.2": {
+      "solved": 1368,
+      "family_coverage": 0.8674498348179154
+    },
+    "reduced/tree/augment0/short0/arithmetic0.5": {
+      "solved": 1372,
+      "family_coverage": 0.8678859922707558
+    },
+    "reduced/tree/augment0/short1/anchor0": {
+      "solved": 1305,
+      "family_coverage": 0.8242283102553151
+    },
+    "reduced/tree/augment0/short1/anchor0.2": {
+      "solved": 1309,
+      "family_coverage": 0.8736110263046979
+    },
+    "reduced/tree/augment0/short1/anchor0.5": {
+      "solved": 1313,
+      "family_coverage": 0.7722707903055891
+    },
+    "reduced/tree/augment0/short1/arithmetic0": {
+      "solved": 1304,
+      "family_coverage": 0.8234973161032683
+    },
+    "reduced/tree/augment0/short1/arithmetic0.2": {
+      "solved": 1309,
+      "family_coverage": 0.8277708203767725
+    },
+    "reduced/tree/augment0/short1/arithmetic0.5": {
+      "solved": 1309,
+      "family_coverage": 0.8277708203767725
+    },
+    "reduced/tree/augment0.35/short0/anchor0": {
+      "solved": 1340,
+      "family_coverage": 0.78093273163888
+    },
+    "reduced/tree/augment0.35/short0/anchor0.2": {
+      "solved": 1341,
+      "family_coverage": 0.7810417710020902
+    },
+    "reduced/tree/augment0.35/short0/anchor0.5": {
+      "solved": 1341,
+      "family_coverage": 0.7810417710020902
+    },
+    "reduced/tree/augment0.35/short0/arithmetic0": {
+      "solved": 1340,
+      "family_coverage": 0.78093273163888
+    },
+    "reduced/tree/augment0.35/short0/arithmetic0.2": {
+      "solved": 1332,
+      "family_coverage": 0.7698089075859942
+    },
+    "reduced/tree/augment0.35/short0/arithmetic0.5": {
+      "solved": 1332,
+      "family_coverage": 0.7698089075859942
+    },
+    "reduced/tree/augment0.35/short1/anchor0": {
+      "solved": 1302,
+      "family_coverage": 0.7095898622835338
+    },
+    "reduced/tree/augment0.35/short1/anchor0.2": {
+      "solved": 1307,
+      "family_coverage": 0.7480888876246643
+    },
+    "reduced/tree/augment0.35/short1/anchor0.5": {
+      "solved": 1314,
+      "family_coverage": 0.7578597627366668
+    },
+    "reduced/tree/augment0.35/short1/arithmetic0": {
+      "solved": 1301,
+      "family_coverage": 0.708858868131487
+    },
+    "reduced/tree/augment0.35/short1/arithmetic0.2": {
+      "solved": 1306,
+      "family_coverage": 0.7131323724049913
+    },
+    "reduced/tree/augment0.35/short1/arithmetic0.5": {
+      "solved": 1306,
+      "family_coverage": 0.7131323724049913
+    },
+    "reduced/tree/augment1/short0/anchor0": {
+      "solved": 1362,
+      "family_coverage": 0.7820876880518293
+    },
+    "reduced/tree/augment1/short0/anchor0.2": {
+      "solved": 1355,
+      "family_coverage": 0.7825683220870318
+    },
+    "reduced/tree/augment1/short0/anchor0.5": {
+      "solved": 1355,
+      "family_coverage": 0.7825683220870318
+    },
+    "reduced/tree/augment1/short0/arithmetic0": {
+      "solved": 1362,
+      "family_coverage": 0.7820876880518293
+    },
+    "reduced/tree/augment1/short0/arithmetic0.2": {
+      "solved": 1361,
+      "family_coverage": 0.7697420090394836
+    },
+    "reduced/tree/augment1/short0/arithmetic0.5": {
+      "solved": 1357,
+      "family_coverage": 0.8704602902497557
+    },
+    "reduced/tree/augment1/short1/anchor0": {
+      "solved": 1352,
+      "family_coverage": 0.7240494300135712
+    },
+    "reduced/tree/augment1/short1/anchor0.2": {
+      "solved": 1314,
+      "family_coverage": 0.7578597627366668
+    },
+    "reduced/tree/augment1/short1/anchor0.5": {
+      "solved": 1314,
+      "family_coverage": 0.7578597627366668
+    },
+    "reduced/tree/augment1/short1/arithmetic0": {
+      "solved": 1351,
+      "family_coverage": 0.7233184358615244
+    },
+    "reduced/tree/augment1/short1/arithmetic0.2": {
+      "solved": 1350,
+      "family_coverage": 0.7179301043862365
+    },
+    "reduced/tree/augment1/short1/arithmetic0.5": {
+      "solved": 1349,
+      "family_coverage": 0.7055844253738908
+    },
+    "reduced/extra/augment0/short0/anchor0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/extra/augment0/short0/anchor0.2": {
+      "solved": 1231,
+      "family_coverage": 0.7920477969247011
+    },
+    "reduced/extra/augment0/short0/anchor0.5": {
+      "solved": 1210,
+      "family_coverage": 0.7590807639576681
+    },
+    "reduced/extra/augment0/short0/arithmetic0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/extra/augment0/short0/arithmetic0.2": {
+      "solved": 1227,
+      "family_coverage": 0.7840953628853105
+    },
+    "reduced/extra/augment0/short0/arithmetic0.5": {
+      "solved": 1247,
+      "family_coverage": 0.8673760117281719
+    },
+    "reduced/extra/augment0/short1/anchor0": {
+      "solved": 1329,
+      "family_coverage": 0.8742972704785223
+    },
+    "reduced/extra/augment0/short1/anchor0.2": {
+      "solved": 1217,
+      "family_coverage": 0.7800819849588891
+    },
+    "reduced/extra/augment0/short1/anchor0.5": {
+      "solved": 1210,
+      "family_coverage": 0.7590807639576681
+    },
+    "reduced/extra/augment0/short1/arithmetic0": {
+      "solved": 1329,
+      "family_coverage": 0.8742972704785223
+    },
+    "reduced/extra/augment0/short1/arithmetic0.2": {
+      "solved": 1217,
+      "family_coverage": 0.8843427762906185
+    },
+    "reduced/extra/augment0/short1/arithmetic0.5": {
+      "solved": 1252,
+      "family_coverage": 0.8550626141062503
+    },
+    "reduced/extra/augment0.35/short0/anchor0": {
+      "solved": 1342,
+      "family_coverage": 0.9834962420318908
+    },
+    "reduced/extra/augment0.35/short0/anchor0.2": {
+      "solved": 1330,
+      "family_coverage": 0.8616448665217705
+    },
+    "reduced/extra/augment0.35/short0/anchor0.5": {
+      "solved": 1288,
+      "family_coverage": 0.7356375405144446
+    },
+    "reduced/extra/augment0.35/short0/arithmetic0": {
+      "solved": 1342,
+      "family_coverage": 0.9834962420318908
+    },
+    "reduced/extra/augment0.35/short0/arithmetic0.2": {
+      "solved": 1366,
+      "family_coverage": 0.9673466770492841
+    },
+    "reduced/extra/augment0.35/short0/arithmetic0.5": {
+      "solved": 1328,
+      "family_coverage": 0.8420229219001067
+    },
+    "reduced/extra/augment0.35/short1/anchor0": {
+      "solved": 1289,
+      "family_coverage": 0.939668532491846
+    },
+    "reduced/extra/augment0.35/short1/anchor0.2": {
+      "solved": 1212,
+      "family_coverage": 0.8331548380317422
+    },
+    "reduced/extra/augment0.35/short1/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/extra/augment0.35/short1/arithmetic0": {
+      "solved": 1289,
+      "family_coverage": 0.939668532491846
+    },
+    "reduced/extra/augment0.35/short1/arithmetic0.2": {
+      "solved": 1250,
+      "family_coverage": 0.8677031298178023
+    },
+    "reduced/extra/augment0.35/short1/arithmetic0.5": {
+      "solved": 1246,
+      "family_coverage": 0.7604464736569917
+    },
+    "reduced/extra/augment1/short0/anchor0": {
+      "solved": 1329,
+      "family_coverage": 0.9451507326363324
+    },
+    "reduced/extra/augment1/short0/anchor0.2": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "reduced/extra/augment1/short0/anchor0.5": {
+      "solved": 1268,
+      "family_coverage": 0.7185435234204275
+    },
+    "reduced/extra/augment1/short0/arithmetic0": {
+      "solved": 1329,
+      "family_coverage": 0.9451507326363324
+    },
+    "reduced/extra/augment1/short0/arithmetic0.2": {
+      "solved": 1360,
+      "family_coverage": 0.9824564173798289
+    },
+    "reduced/extra/augment1/short0/arithmetic0.5": {
+      "solved": 1306,
+      "family_coverage": 0.8232195030966878
+    },
+    "reduced/extra/augment1/short1/anchor0": {
+      "solved": 1216,
+      "family_coverage": 0.8862630824443343
+    },
+    "reduced/extra/augment1/short1/anchor0.2": {
+      "solved": 1210,
+      "family_coverage": 0.7590807639576681
+    },
+    "reduced/extra/augment1/short1/anchor0.5": {
+      "solved": 1204,
+      "family_coverage": 0.6638426687195728
+    },
+    "reduced/extra/augment1/short1/arithmetic0": {
+      "solved": 1216,
+      "family_coverage": 0.8862630824443343
+    },
+    "reduced/extra/augment1/short1/arithmetic0.2": {
+      "solved": 1235,
+      "family_coverage": 0.8660675393696505
+    },
+    "reduced/extra/augment1/short1/arithmetic0.5": {
+      "solved": 1243,
+      "family_coverage": 0.7234094366199547
+    },
+    "reduced/boost/augment0/short0/anchor0": {
+      "solved": 1328,
+      "family_coverage": 0.9289709918189103
+    },
+    "reduced/boost/augment0/short0/anchor0.2": {
+      "solved": 1329,
+      "family_coverage": 0.8457718506487547
+    },
+    "reduced/boost/augment0/short0/anchor0.5": {
+      "solved": 1328,
+      "family_coverage": 0.8298988347757388
+    },
+    "reduced/boost/augment0/short0/arithmetic0": {
+      "solved": 1328,
+      "family_coverage": 0.9289709918189103
+    },
+    "reduced/boost/augment0/short0/arithmetic0.2": {
+      "solved": 1322,
+      "family_coverage": 0.911833673222997
+    },
+    "reduced/boost/augment0/short0/arithmetic0.5": {
+      "solved": 1360,
+      "family_coverage": 0.8965887045364952
+    },
+    "reduced/boost/augment0/short1/anchor0": {
+      "solved": 1321,
+      "family_coverage": 0.963990890359453
+    },
+    "reduced/boost/augment0/short1/anchor0.2": {
+      "solved": 1320,
+      "family_coverage": 0.853097857974762
+    },
+    "reduced/boost/augment0/short1/anchor0.5": {
+      "solved": 1226,
+      "family_coverage": 0.6976644025413066
+    },
+    "reduced/boost/augment0/short1/arithmetic0": {
+      "solved": 1321,
+      "family_coverage": 0.963990890359453
+    },
+    "reduced/boost/augment0/short1/arithmetic0.2": {
+      "solved": 1317,
+      "family_coverage": 0.9585526850356642
+    },
+    "reduced/boost/augment0/short1/arithmetic0.5": {
+      "solved": 1235,
+      "family_coverage": 0.790047953703955
+    },
+    "reduced/boost/augment0.35/short0/anchor0": {
+      "solved": 1336,
+      "family_coverage": 0.984343272447552
+    },
+    "reduced/boost/augment0.35/short0/anchor0.2": {
+      "solved": 1332,
+      "family_coverage": 0.8618629452481907
+    },
+    "reduced/boost/augment0.35/short0/anchor0.5": {
+      "solved": 1301,
+      "family_coverage": 0.8368585417354458
+    },
+    "reduced/boost/augment0.35/short0/arithmetic0": {
+      "solved": 1336,
+      "family_coverage": 0.984343272447552
+    },
+    "reduced/boost/augment0.35/short0/arithmetic0.2": {
+      "solved": 1356,
+      "family_coverage": 0.9665136404344314
+    },
+    "reduced/boost/augment0.35/short0/arithmetic0.5": {
+      "solved": 1338,
+      "family_coverage": 0.9291888423993604
+    },
+    "reduced/boost/augment0.35/short1/anchor0": {
+      "solved": 1361,
+      "family_coverage": 0.9683027468281554
+    },
+    "reduced/boost/augment0.35/short1/anchor0.2": {
+      "solved": 1335,
+      "family_coverage": 0.9872367662741858
+    },
+    "reduced/boost/augment0.35/short1/anchor0.5": {
+      "solved": 1330,
+      "family_coverage": 0.8616448665217705
+    },
+    "reduced/boost/augment0.35/short1/arithmetic0": {
+      "solved": 1361,
+      "family_coverage": 0.9683027468281554
+    },
+    "reduced/boost/augment0.35/short1/arithmetic0.2": {
+      "solved": 1363,
+      "family_coverage": 0.9815396258917861
+    },
+    "reduced/boost/augment0.35/short1/arithmetic0.5": {
+      "solved": 1365,
+      "family_coverage": 0.9408984940212927
+    },
+    "reduced/boost/augment1/short0/anchor0": {
+      "solved": 1327,
+      "family_coverage": 0.9781323441262855
+    },
+    "reduced/boost/augment1/short0/anchor0.2": {
+      "solved": 1296,
+      "family_coverage": 0.8325850374619416
+    },
+    "reduced/boost/augment1/short0/anchor0.5": {
+      "solved": 1210,
+      "family_coverage": 0.7590807639576681
+    },
+    "reduced/boost/augment1/short0/arithmetic0": {
+      "solved": 1327,
+      "family_coverage": 0.9781323441262855
+    },
+    "reduced/boost/augment1/short0/arithmetic0.2": {
+      "solved": 1303,
+      "family_coverage": 0.9391103709310639
+    },
+    "reduced/boost/augment1/short0/arithmetic0.5": {
+      "solved": 1243,
+      "family_coverage": 0.8663178994864948
+    },
+    "reduced/boost/augment1/short1/anchor0": {
+      "solved": 1328,
+      "family_coverage": 0.9682317847028917
+    },
+    "reduced/boost/augment1/short1/anchor0.2": {
+      "solved": 1327,
+      "family_coverage": 0.8568139486473745
+    },
+    "reduced/boost/augment1/short1/anchor0.5": {
+      "solved": 1301,
+      "family_coverage": 0.7467486516255557
+    },
+    "reduced/boost/augment1/short1/arithmetic0": {
+      "solved": 1328,
+      "family_coverage": 0.9682317847028917
+    },
+    "reduced/boost/augment1/short1/arithmetic0.2": {
+      "solved": 1327,
+      "family_coverage": 0.9496135926572806
+    },
+    "reduced/boost/augment1/short1/arithmetic0.5": {
+      "solved": 1334,
+      "family_coverage": 0.8135475607495221
+    },
+    "joint/arithmetic/augment0/short0/anchor0": {
+      "solved": 1250,
+      "family_coverage": 0.6874627932150188
+    },
+    "joint/groups/augment0/short0/anchor0": {
+      "solved": 1320,
+      "family_coverage": 0.8689855411872218
+    },
+    "joint/groups/augment0/short0/anchor0.2": {
+      "solved": 1211,
+      "family_coverage": 0.775077486533338
+    },
+    "joint/groups/augment0/short0/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.775077486533338
+    },
+    "joint/groups/augment0/short0/arithmetic0": {
+      "solved": 1380,
+      "family_coverage": 0.8798781652261193
+    },
+    "joint/groups/augment0/short0/arithmetic0.2": {
+      "solved": 1270,
+      "family_coverage": 0.7858610712090253
+    },
+    "joint/groups/augment0/short0/arithmetic0.5": {
+      "solved": 1273,
+      "family_coverage": 0.8969721823201363
+    },
+    "joint/groups/augment0/short1/anchor0": {
+      "solved": 1137,
+      "family_coverage": 0.84903133771977
+    },
+    "joint/groups/augment0/short1/anchor0.2": {
+      "solved": 1210,
+      "family_coverage": 0.7749684471701278
+    },
+    "joint/groups/augment0/short1/anchor0.5": {
+      "solved": 1211,
+      "family_coverage": 0.775077486533338
+    },
+    "joint/groups/augment0/short1/arithmetic0": {
+      "solved": 1380,
+      "family_coverage": 0.8798781652261193
+    },
+    "joint/groups/augment0/short1/arithmetic0.2": {
+      "solved": 1273,
+      "family_coverage": 0.8969721823201363
+    },
+    "joint/groups/augment0/short1/arithmetic0.5": {
+      "solved": 1265,
+      "family_coverage": 0.8858483582672506
+    },
+    "joint/neighbors/augment0/short0/anchor0": {
+      "solved": 1323,
+      "family_coverage": 0.8708039822598337
+    },
+    "joint/neighbors/augment0/short0/anchor0.2": {
+      "solved": 1260,
+      "family_coverage": 0.8019395133953648
+    },
+    "joint/neighbors/augment0/short0/anchor0.5": {
+      "solved": 1203,
+      "family_coverage": 0.663111674567526
+    },
+    "joint/neighbors/augment0/short0/arithmetic0": {
+      "solved": 1332,
+      "family_coverage": 0.8746442757920336
+    },
+    "joint/neighbors/augment0/short0/arithmetic0.2": {
+      "solved": 1276,
+      "family_coverage": 0.8718569703798863
+    },
+    "joint/neighbors/augment0/short0/arithmetic0.5": {
+      "solved": 1251,
+      "family_coverage": 0.687571832578229
+    },
+    "joint/neighbors/augment0/short1/anchor0": {
+      "solved": 1295,
+      "family_coverage": 0.9770336065165092
+    },
+    "joint/neighbors/augment0/short1/anchor0.2": {
+      "solved": 1210,
+      "family_coverage": 0.7592044706603222
+    },
+    "joint/neighbors/augment0/short1/anchor0.5": {
+      "solved": 1205,
+      "family_coverage": 0.6948577063135577
+    },
+    "joint/neighbors/augment0/short1/arithmetic0": {
+      "solved": 1284,
+      "family_coverage": 0.97807115799567
+    },
+    "joint/neighbors/augment0/short1/arithmetic0.2": {
+      "solved": 1235,
+      "family_coverage": 0.8423399215628701
+    },
+    "joint/neighbors/augment0/short1/arithmetic0.5": {
+      "solved": 1252,
+      "family_coverage": 0.7192088249610507
+    },
+    "joint/tree/augment0/short0/anchor0": {
+      "solved": 1365,
+      "family_coverage": 0.9649233893174723
+    },
+    "joint/tree/augment0/short0/anchor0.2": {
+      "solved": 1368,
+      "family_coverage": 0.8599467770944833
+    },
+    "joint/tree/augment0/short0/anchor0.5": {
+      "solved": 1367,
+      "family_coverage": 0.8590920762397825
+    },
+    "joint/tree/augment0/short0/arithmetic0": {
+      "solved": 1373,
+      "family_coverage": 0.9680326886976255
+    },
+    "joint/tree/augment0/short0/arithmetic0.2": {
+      "solved": 1372,
+      "family_coverage": 0.9521596728246097
+    },
+    "joint/tree/augment0/short0/arithmetic0.5": {
+      "solved": 1371,
+      "family_coverage": 0.9513049719699088
+    },
+    "joint/tree/augment0/short1/anchor0": {
+      "solved": 1314,
+      "family_coverage": 0.9214085532686762
+    },
+    "joint/tree/augment0/short1/anchor0.2": {
+      "solved": 1320,
+      "family_coverage": 0.8684872931010391
+    },
+    "joint/tree/augment0/short1/anchor0.5": {
+      "solved": 1313,
+      "family_coverage": 0.7573761819899281
+    },
+    "joint/tree/augment0/short1/arithmetic0": {
+      "solved": 1327,
+      "family_coverage": 0.9249393427622259
+    },
+    "joint/tree/augment0/short1/arithmetic0.2": {
+      "solved": 1327,
+      "family_coverage": 0.9249393427622259
+    },
+    "joint/tree/augment0/short1/arithmetic0.5": {
+      "solved": 1320,
+      "family_coverage": 0.8138282316511147
+    },
+    "joint/extra/augment0/short0/anchor0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "joint/extra/augment0/short0/anchor0.2": {
+      "solved": 1271,
+      "family_coverage": 0.8263595378153892
+    },
+    "joint/extra/augment0/short0/anchor0.5": {
+      "solved": 1208,
+      "family_coverage": 0.7424767539326054
+    },
+    "joint/extra/augment0/short0/arithmetic0": {
+      "solved": 1331,
+      "family_coverage": 0.8775178823947865
+    },
+    "joint/extra/augment0/short0/arithmetic0.2": {
+      "solved": 1271,
+      "family_coverage": 0.821969501121337
+    },
+    "joint/extra/augment0/short0/arithmetic0.5": {
+      "solved": 1259,
+      "family_coverage": 0.8529205075768876
+    },
+    "joint/extra/augment0/short1/anchor0": {
+      "solved": 1324,
+      "family_coverage": 0.8700436534288989
+    },
+    "joint/extra/augment0/short1/anchor0.2": {
+      "solved": 1215,
+      "family_coverage": 0.7784962899521415
+    },
+    "joint/extra/augment0/short1/anchor0.5": {
+      "solved": 1210,
+      "family_coverage": 0.7742227856786371
+    },
+    "joint/extra/augment0/short1/arithmetic0": {
+      "solved": 1324,
+      "family_coverage": 0.8700436534288989
+    },
+    "joint/extra/augment0/short1/arithmetic0.2": {
+      "solved": 1259,
+      "family_coverage": 0.8527500369750478
+    },
+    "joint/extra/augment0/short1/arithmetic0.5": {
+      "solved": 1265,
+      "family_coverage": 0.8851026967757599
+    },
+    "joint/boost/augment0/short0/anchor0": {
+      "solved": 1325,
+      "family_coverage": 0.8558800392652848
+    },
+    "joint/boost/augment0/short0/anchor0.2": {
+      "solved": 1212,
+      "family_coverage": 0.7594225493867423
+    },
+    "joint/boost/augment0/short0/anchor0.5": {
+      "solved": 1203,
+      "family_coverage": 0.663111674567526
+    },
+    "joint/boost/augment0/short0/arithmetic0": {
+      "solved": 1325,
+      "family_coverage": 0.8558800392652848
+    },
+    "joint/boost/augment0/short0/arithmetic0.2": {
+      "solved": 1227,
+      "family_coverage": 0.7519278528543755
+    },
+    "joint/boost/augment0/short0/arithmetic0.5": {
+      "solved": 1258,
+      "family_coverage": 0.659978552563564
+    },
+    "joint/boost/augment0/short1/anchor0": {
+      "solved": 1307,
+      "family_coverage": 0.9617186777830204
+    },
+    "joint/boost/augment0/short1/anchor0.2": {
+      "solved": 1294,
+      "family_coverage": 0.8731469705694558
+    },
+    "joint/boost/augment0/short1/anchor0.5": {
+      "solved": 1209,
+      "family_coverage": 0.7583497698056213
+    },
+    "joint/boost/augment0/short1/arithmetic0": {
+      "solved": 1307,
+      "family_coverage": 0.9617186777830204
+    },
+    "joint/boost/augment0/short1/arithmetic0.2": {
+      "solved": 1304,
+      "family_coverage": 0.9422119998721773
+    },
+    "joint/boost/augment0/short1/arithmetic0.5": {
+      "solved": 1237,
+      "family_coverage": 0.8540489784469352
+    }
+  },
+  "development": 1508,
+  "union": 1404,
+  "folds": {
+    "AProVE": 0,
+    "2019-ezsmt": 1,
+    "calypto": 1,
+    "20210219-Dartagnan": 2,
+    "20230328-sqrtmodinv-hoenicke": 2,
+    "UltimateAutomizer": 2,
+    "20230321-UltimateAutomizerSvcomp2023": 3,
+    "LassoRanker": 3,
+    "mcm": 3
+  }
+}
