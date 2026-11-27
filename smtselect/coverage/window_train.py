@@ -250,6 +250,9 @@ def train(profile, cache, workers):
         dict(
             winner=list(winner),
             covered=scores[winner],
+            validation_instances=len(long),
+            validation_union=int((local.t[long] <= 1200.0).any(axis=1).sum()),
+            training_selected_fixed_covered=fixed,
             criterion="chosen solver belongs to the full-budget success set",
             columns=["method", "window", "use_archive", "anchor_bias", "covered"],
             rows=[[*k, v] for k, v in scores.items()],

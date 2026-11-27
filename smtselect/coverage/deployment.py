@@ -24,6 +24,9 @@ def select():
             validation = json.loads((p / "validation.json").read_text())
             options[n] = dict(
                 training_covered=validation["covered"],
+                validation_instances=validation["validation_instances"],
+                validation_union=validation["validation_union"],
+                training_selected_fixed_covered=validation["training_selected_fixed_covered"],
                 estimator=validation["winner"],
                 model_sha256=digest(p / "model.joblib"),
                 predictions_sha256=digest(p / "predictions.csv.gz"),

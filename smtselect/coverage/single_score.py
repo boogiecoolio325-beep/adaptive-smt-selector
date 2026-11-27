@@ -200,7 +200,7 @@ def score(source):
     put_json(path / "results.json", res)
     with writer(path / "outcomes.csv.gz", list(rows[0])) as out:
         out.writerows(rows)
-    print(source, {k: v["selector"] for k, v in res.items()}, flush=True)
+    print(source, {k: v["prediction"] for k, v in res.items()}, flush=True)
 
 
 if __name__ == "__main__":

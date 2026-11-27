@@ -27,10 +27,11 @@ def plot():
             (item["unseen_program"]["profile"], 1200, "2026 · held-out source programs"),
         ]
         panels = [a for a in additions if (DIR / a[0] / "results.json").exists()] + panels
+    rows = (len(panels) + 1) // 2
     fig, group = plt.subplots(
-        len(panels) // 2,
+        rows,
         2,
-        figsize=(12.2, len(panels) // 2 * 4.4 + 0.65),
+        figsize=(12.2, rows * 4.4 + 0.65),
         layout="constrained",
         squeeze=False,
     )
@@ -71,6 +72,8 @@ def plot():
             fontsize=8,
             color="#465650",
         )
+    for ax in list(group.flat)[len(panels):]:
+        ax.set_visible(False)
     fig.suptitle("Did the selected solver belong to the successful set?", fontsize=15, weight="bold")
     fig.legend(
         handles=[

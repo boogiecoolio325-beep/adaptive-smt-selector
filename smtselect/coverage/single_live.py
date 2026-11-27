@@ -175,12 +175,18 @@ def score(profile):
     solved = np.array(solved)
     fixed = t <= LIMIT
     union = fixed.any(axis=1)
+    member = fixed[np.arange(len(live)), [SOLVERS.index(r["solver"]) for r in live]]
     best = int(fixed.sum(axis=0).argmax())
     summary = dict(
         total=len(live),
         budget_s=LIMIT,
+        prediction=outcome(member, union),
+        outside_union=int((~union).sum()),
         selector=outcome(solved & union, union),
         successes_outside_reference=int((solved & ~union).sum()),
+        reference_hits_solved_again=int((member & solved).sum()),
+        reference_hits_missing_in_live=int((member & ~solved).sum()),
+        reference_misses_solved_in_live_union=int((union & ~member & solved).sum()),
         best_fixed=SOLVERS[best],
         fixed={s: outcome(fixed[:, j], union) for j, s in enumerate(SOLVERS)},
         rescued_over_best_fixed=int((solved & union & ~fixed[:, best]).sum()),

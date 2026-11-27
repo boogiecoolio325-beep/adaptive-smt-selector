@@ -214,7 +214,7 @@ def score():
     put_json(DIR / "results.json", result)
     with writer(DIR / "outcomes.csv.gz", list(rows[0])) as out:
         out.writerows(rows)
-    print({k: r["selector"] for k, r in result.items()}, flush=True)
+    print({k: r["prediction"] for k, r in result.items()}, flush=True)
 
 
 if __name__ == "__main__":
