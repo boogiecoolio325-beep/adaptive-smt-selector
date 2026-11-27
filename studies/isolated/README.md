@@ -63,9 +63,9 @@ PAR-2 为全测试集平均秒数，越低越好。成功取实际累计用时�
 从仓库根目录运行。以下命令依次输出开发选定的调度、联合策略树的逐题调度、固定末段策略，并用 CAV 对应版本执行一次单选求解。输出中的 `solver` 是单选排名第一的求解器，`plan_main` 是实际调度的末段，按 `stages` 依次执行。命令表可填本机绝对路径。上述历史比赛数据来自官方包装器。当前示例命令直接执行单引擎版本，因此不能逐字复现包装器的历史时间。[CAV 命令表](../../examples/commands-cav25.json) · [比赛命令表](../../examples/commands-comp24.json) · [比赛配置归档](https://github.com/SMT-COMP/smt-comp.github.io/tree/15f8f5497f350a0e04ec8a4cce54af8bade45fec/submissions)
 
 ```bash
-.venv/bin/python -m smtselect --model studies/isolated/comp24/model.joblib --plan examples/product.smt2
-.venv/bin/python -m smtselect --model studies/isolated/comp24/model.joblib --joint-plan examples/product.smt2
-.venv/bin/python -m smtselect --fixed-plan studies/isolated/comp24/fixed_plan.json examples/product.smt2
+.venv/bin/python -m smtselect.study.legacy_plan --model studies/isolated/comp24/model.joblib --plan examples/product.smt2
+.venv/bin/python -m smtselect.study.legacy_plan --model studies/isolated/comp24/model.joblib --joint-plan examples/product.smt2
+.venv/bin/python -m smtselect.study.legacy_plan --fixed-plan studies/isolated/comp24/fixed_plan.json examples/product.smt2
 .venv/bin/python -m smtselect --model studies/isolated/cav25/model.joblib --run examples/commands-cav25.json examples/product.smt2
 ```
 

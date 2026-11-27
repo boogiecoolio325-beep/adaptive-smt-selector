@@ -48,7 +48,7 @@
 单选在这组未见家族上落后于 Yices2。可选的两步策略由开发集折外成绩从无探测以及三种求解器的 1、5、20、60 秒探测中选出。若树本来就选 Yices2，直接给它剩余预算。否则先给 Yices2 至多 5 秒，获答就停止，其余情况把未用时间交给树选出的求解器。两次尝试和选择开销共用 1,200 秒。该回放比最佳固定 PAR-2 低 2.09%，解出数比固定 cvc5 少 43 例。短探测回放假设重启求解器的运行时间与竞赛记录一致。[探测验证](../results/probe_validation.csv) · [逐家族成绩](../results/by_family.csv) · [模型对比](../results/performance.csv) · [Cactus 图](../results/cactus.png) · [混淆矩阵](../results/confusion.png)
 
 ```bash
-.venv/bin/python -m smtselect examples/product.smt2 --model artifacts/family_holdout.joblib --plan
+.venv/bin/python -m smtselect.study.legacy_plan examples/product.smt2 --model artifacts/family_holdout.joblib --plan
 ```
 
 ### 三个求解器的解集并集

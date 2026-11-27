@@ -139,6 +139,8 @@ def grade(predictions, runs, cutoffs, official=False):
                 "in_both_reference_unions": int((union & same).sum()),
                 "only_strict": int((union & ~same).sum()),
                 "only_archival": int((same & ~union).sum()),
+                "correct_choices_in_historical_union": int((member & same).sum()),
+                "correct_choices_outside_historical_union": int((member & ~same).sum()),
                 "strict_selector_in_historical_union": int((answered & same).sum()),
             }
         if predictions and "cluster" in predictions[0]:

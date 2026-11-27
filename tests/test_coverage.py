@@ -322,21 +322,15 @@ class SingleChoiceCoverage(unittest.TestCase):
             self.assertEqual(summary["union"], int((ans & (w <= 1200.0)).any(axis=1).sum()))
 
     def test_live_execution_rejects_a_schedule(self):
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "smtselect",
-                "--plan",
-                "--run",
-                "examples/commands.json",
-                "examples/product.smt2",
-            ],
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("exactly one solver", result.stderr)
+        for args in (["--plan", "--run", "examples/commands.json"], ["--plan"], ["--fixed-plan", "unused.json"]):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, "-m", "smtselect", *args, "examples/product.smt2"],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("exactly one solver", result.stderr)
 
     def test_actual_choices_and_candidate_union(self):
         for source, (limit, names) in SOURCES.items():
