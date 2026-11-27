@@ -10,7 +10,7 @@
 
 随后从原文件重做预处理并实际求解，1,329 题各启动一个求解器。实际解出参考并集中的 **1,064/1,108（96.03%）**，比固定 Z3 多 **42** 道。另有 2 道参考运行三者均超时的题本次给出正确答案，实际共解出 1,066 道。全部测试题平均 PAR-2 为 **487.73 秒**，三个固定候选中最低为 Yices2 的 **578.54 秒**。[线上逐题记录](studies/coverage/single/window_temporal/live.csv.gz) · [实求统计](studies/coverage/single/window_temporal/live_results.json) · [Cactus 图](studies/coverage/single/window_temporal/cactus.png)
 
-使用三个单引擎的 CAV 2025 真实记录，按源程序做四折嵌套验证，25,358 题每题都由未见过该源程序的模型选一次。三方并集有 20,320 题。选择器命中 **19,522/20,320（96.07%）**，最强固定 Z3 命中 **18,861（92.82%）**。模型净增 **661** 题，距并集还有 798 题。只看一到两个候选能解、选错会失败的题，命中 7,099/7,897。另留出五个完整家族的 22,091 题，单选命中 **15,513/17,266（89.85%）**，固定 Z3 为 **15,914**。[四折逐组命中与漏解](studies/coverage/single/FOLDS.md) · [严格单选实验与聚类实例](studies/coverage/single/README.md)
+在全部 25,358 道 CAV 公式上按源程序做四折嵌套验证。加入有向公式图特征后，单选命中 **19,539/20,320（96.16%）**，比固定 Z3 的 18,861 道多 **678** 道，比原单选方法的 19,522 道多 **17** 道。在只有一到两个候选能解的 7,897 道题中，策略命中 7,116 道。另将五个完整家族的 22,091 道题一起留出时，单选命中 **15,513/17,266（89.85%）**，固定 Z3 解出 **15,914** 道。[有向图模型、分折成绩与配对区间](studies/coverage/transfer/README.md) · [原方法的四折明细](studies/coverage/single/FOLDS.md) · [聚类实例](studies/coverage/single/README.md)
 
 2026 年官方 cvc5 单查询启动脚本启用了 `--use-portfolio`。本项目实测显式关闭该选项，并指定 Z3 预处理后只调用一次 SMT 搜索。原竞赛条目的解集并集为 1,127 道，和本次单引擎并集共有 1,094 道。[竞赛回放与单引擎实测](studies/coverage/README.md) · [官方 cvc5 运行包](https://zenodo.org/records/20571963) · [实求命令](examples/commands.json)
 

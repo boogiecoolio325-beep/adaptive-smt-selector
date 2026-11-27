@@ -1,0 +1,182 @@
+{
+  "single_family": {
+    "formula": {
+      "distinct_inputs": 22091,
+      "cells_with_conflicting_choices": 0,
+      "union": 17266,
+      "best_possible_hits": 17266,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 19308,
+      "cells_with_conflicting_choices": 12,
+      "union": 17266,
+      "best_possible_hits": 17223,
+      "unavoidable_misses": 43
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 21054,
+      "cells_with_conflicting_choices": 1,
+      "union": 17266,
+      "best_possible_hits": 17265,
+      "unavoidable_misses": 1
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 21122,
+      "cells_with_conflicting_choices": 1,
+      "union": 17266,
+      "best_possible_hits": 17265,
+      "unavoidable_misses": 1
+    }
+  },
+  "cav_fold0": {
+    "formula": {
+      "distinct_inputs": 4679,
+      "cells_with_conflicting_choices": 0,
+      "union": 3612,
+      "best_possible_hits": 3612,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 4599,
+      "cells_with_conflicting_choices": 0,
+      "union": 3612,
+      "best_possible_hits": 3612,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 4626,
+      "cells_with_conflicting_choices": 0,
+      "union": 3612,
+      "best_possible_hits": 3612,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 4635,
+      "cells_with_conflicting_choices": 0,
+      "union": 3612,
+      "best_possible_hits": 3612,
+      "unavoidable_misses": 0
+    }
+  },
+  "cav_fold1": {
+    "formula": {
+      "distinct_inputs": 4842,
+      "cells_with_conflicting_choices": 0,
+      "union": 3517,
+      "best_possible_hits": 3517,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 3780,
+      "cells_with_conflicting_choices": 11,
+      "union": 3517,
+      "best_possible_hits": 3475,
+      "unavoidable_misses": 42
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 4768,
+      "cells_with_conflicting_choices": 0,
+      "union": 3517,
+      "best_possible_hits": 3517,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 4781,
+      "cells_with_conflicting_choices": 0,
+      "union": 3517,
+      "best_possible_hits": 3517,
+      "unavoidable_misses": 0
+    }
+  },
+  "cav_fold2": {
+    "formula": {
+      "distinct_inputs": 9841,
+      "cells_with_conflicting_choices": 0,
+      "union": 8537,
+      "best_possible_hits": 8537,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 9340,
+      "cells_with_conflicting_choices": 0,
+      "union": 8537,
+      "best_possible_hits": 8537,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 9561,
+      "cells_with_conflicting_choices": 0,
+      "union": 8537,
+      "best_possible_hits": 8537,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 9600,
+      "cells_with_conflicting_choices": 0,
+      "union": 8537,
+      "best_possible_hits": 8537,
+      "unavoidable_misses": 0
+    }
+  },
+  "cav_fold3": {
+    "formula": {
+      "distinct_inputs": 5991,
+      "cells_with_conflicting_choices": 0,
+      "union": 4654,
+      "best_possible_hits": 4654,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 5850,
+      "cells_with_conflicting_choices": 0,
+      "union": 4654,
+      "best_possible_hits": 4654,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 5895,
+      "cells_with_conflicting_choices": 0,
+      "union": 4654,
+      "best_possible_hits": 4654,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 5909,
+      "cells_with_conflicting_choices": 0,
+      "union": 4654,
+      "best_possible_hits": 4654,
+      "unavoidable_misses": 0
+    }
+  },
+  "combined": {
+    "formula": {
+      "distinct_inputs": 25353,
+      "cells_with_conflicting_choices": 0,
+      "union": 20320,
+      "best_possible_hits": 20320,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 23569,
+      "cells_with_conflicting_choices": 11,
+      "union": 20320,
+      "best_possible_hits": 20278,
+      "unavoidable_misses": 42
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 24850,
+      "cells_with_conflicting_choices": 0,
+      "union": 20320,
+      "best_possible_hits": 20320,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 24925,
+      "cells_with_conflicting_choices": 0,
+      "union": 20320,
+      "best_possible_hits": 20320,
+      "unavoidable_misses": 0
+    }
+  }
+}
