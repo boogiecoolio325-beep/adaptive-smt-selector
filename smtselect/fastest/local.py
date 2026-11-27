@@ -36,12 +36,10 @@ def development_keys():
     )
 
 
-def first_query(raw):
-    """Replay SMT-LIB assertion scopes through the first ordinary check-sat."""
+def commands(raw):
+    """Yield complete top-level SMT-LIB commands, respecting strings and quoted symbols."""
     clean = _COMMENTS.sub(lambda m: b" " if m[0].startswith(b";") else m[0], raw)
     depth = 0
-    scopes = [[]]
-    logic = False
     for m in _DELIMITERS.finditer(clean):
         if m[0] == b"(":
             if depth == 0:
@@ -49,30 +47,51 @@ def first_query(raw):
             depth += 1
         elif m[0] == b")":
             depth -= 1
-            if depth != 0:
-                continue
-            command = clean[start : m.end()]
-            head = _HEAD.match(command)[1]
-            if head in _FORMULA:
-                scopes[-1].append(command)
-            elif head == b"set-logic":
-                logic = command.split()[-1].rstrip(b")") == b"QF_NIA"
-            elif head in (b"push", b"pop"):
-                count = int(command.rstrip(b")").split()[-1])
-                if count < 0 or (head == b"pop" and count >= len(scopes)):
-                    raise ValueError("invalid scope count")
-                if head == b"push":
-                    scopes.extend([] for _ in range(count))
-                elif count:
-                    del scopes[-count:]
-            elif head == b"check-sat" and logic:
+            if depth < 0:
+                raise ValueError("unbalanced commands")
+            if depth == 0:
+                command = clean[start : m.end()]
+                yield _HEAD.match(command)[1], command
+    if depth:
+        raise ValueError("incomplete command")
+
+
+def query_snapshots(raw, wanted):
+    """Emit the registered query positions with exactly their active declarations and assertions."""
+    scopes = [[]]
+    logic = False
+    position = 0
+    for head, command in commands(raw):
+        if head in _FORMULA:
+            scopes[-1].append(command)
+        elif head == b"set-logic":
+            logic = command.split()[-1].rstrip(b")") == b"QF_NIA"
+        elif head in (b"push", b"pop"):
+            count = int(command.rstrip(b")").split()[-1])
+            if count < 0 or (head == b"pop" and count >= len(scopes)):
+                raise ValueError("invalid scope count")
+            if head == b"push":
+                scopes.extend([] for _ in range(count))
+            elif count:
+                del scopes[-count:]
+        elif head == b"check-sat" and logic:
+            position += 1
+            if position in wanted:
                 out = b"\n".join(
                     [b"(set-logic QF_NIA)", *(c for scope in scopes for c in scope), b"(check-sat)", b""]
                 )
                 formula_input(out)
-                return out
-            elif head not in (b"set-info", b"get-info"):
-                raise ValueError(f"unsupported snapshot command {head!r}")
+                yield position, out
+        elif head == b"exit":
+            break
+        elif head not in (b"set-info", b"get-info"):
+            raise ValueError(f"unsupported snapshot command {head!r}")
+
+
+def first_query(raw):
+    """Replay SMT-LIB assertion scopes through the first ordinary check-sat."""
+    for _, snapshot in query_snapshots(raw, {1}):
+        return snapshot
     raise ValueError("no ordinary QF_NIA check-sat")
 
 
