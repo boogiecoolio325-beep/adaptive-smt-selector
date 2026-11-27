@@ -1,0 +1,45 @@
+"""Select one solver from structural information before starting any solver process."""
+
+from pathlib import Path
+from time import perf_counter
+
+import numpy as np
+
+from smtselect.fastest.models import inputs
+from smtselect.fastest.preprocess import FEATURE_COLUMNS, normalize, prepare
+from .data import surface_design
+from .features import surface
+
+
+def decide(bundle, path):
+    start = perf_counter()
+    rule = bundle["rule"]
+    view = rule.config.view
+    canonical = None
+    if view == "full":
+        item = prepare(path)
+        canonical = item.normalized
+        z = inputs(np.array([[item.values[n] for n in FEATURE_COLUMNS]]), "normalized")
+    elif view == "surface":
+        raw = Path(path).read_bytes()
+        z = surface_design(surface(raw)[0][None, :])
+        if bundle["normalized_solver_input"]:
+            canonical = normalize(raw)
+    else:
+        if not Path(path).is_file():
+            raise ValueError("input file not found")
+        if bundle["normalized_solver_input"]:
+            canonical = normalize(Path(path).read_bytes())
+    encoded = perf_counter()
+    choice = rule.anchor if view == "fixed" else int(rule.predict(z)[0])
+    return dict(
+        input=str(path),
+        solver=bundle["solvers"][choice],
+        objective="solved_union_coverage",
+        profile=bundle["source"],
+        model=rule.config.key,
+        solver_input="normalized" if bundle["normalized_solver_input"] else "original",
+        total_budget_s=bundle["limit_s"],
+        feature_s=encoded - start,
+        inference_s=perf_counter() - encoded,
+    ), canonical

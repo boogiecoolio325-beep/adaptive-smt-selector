@@ -1,0 +1,13 @@
+{
+  "PROTOCOL.md": "02cf5d853fb393c64767a938360145446f4f3118c4e946b6d7a410cef782e9e1",
+  "development_features.csv.gz": "ef30473898dbbaff9dad8e353d8945fb2d1d24de8ce00e0d21d2045cdf5c31f2",
+  "test_features.csv.gz": "1d955e398556533b48d1b45d1dd67e3c0c69ac115586f73a02f5cba7c512c589",
+  "normalization.csv.gz": "3c2a579ed453fdbe8aeed8bbc08f8a16f51681442540d0a3a44f82028786ee8d",
+  "development_labels.csv.gz": "24d14bde8e21ccf3ea3af627964404dd8d4ae75efaa5dacf07d5d3e04ee99827",
+  "development_runs.csv.gz": "d757b16c2b01f516fb3db60af038384dbce3da172b4e2ca34f58e3054f0836b5",
+  "development_runs_machine.json": "c8fca2834cc3ec04987b63709b51cc7f794c8811f9b831725c288e25965cfff4",
+  "validation.json": "af12089e857ac6117f1a46471338d6d3120870ed1d9e33367a3f8b4547d68f77",
+  "clusters.json": "f6cc2f97027612efc7ff9e115544169f0c63daeb402c64584f6fbc07c332ca6f",
+  "model.joblib": "f438d10902e7e336243484ebf3b5f2c554ed7c34eb2e47ca2f9a8a0cfe06aa05",
+  "test_predictions.csv.gz": "5ec8c9733452c847c422111d48c212d4b8078c95713fe5c9e98a16c1d433c4c3"
+}

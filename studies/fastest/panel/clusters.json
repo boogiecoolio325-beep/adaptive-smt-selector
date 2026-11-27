@@ -1,0 +1,347 @@
+[
+  {
+    "cluster": 0,
+    "training_formulas": 176,
+    "unique_winner_counts": [
+      15,
+      130,
+      27
+    ],
+    "winner": "cvc5",
+    "estimated_probabilities": [
+      0.09141729551565617,
+      0.7364125249371152,
+      0.1721701795472287
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": "<=",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(raw.assertions/active_vars)",
+        "operator": "<=",
+        "threshold": 0.9909316003322601
+      },
+      {
+        "feature": "log1p(raw.mean_var_uses)",
+        "operator": "<=",
+        "threshold": 1.7108991146087646
+      }
+    ]
+  },
+  {
+    "cluster": 1,
+    "training_formulas": 108,
+    "unique_winner_counts": [
+      10,
+      11,
+      18
+    ],
+    "winner": "yices2",
+    "estimated_probabilities": [
+      0.2437258126131513,
+      0.2883883933761855,
+      0.4678857940106632
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": "<=",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(raw.assertions/active_vars)",
+        "operator": "<=",
+        "threshold": 0.9909316003322601
+      },
+      {
+        "feature": "log1p(raw.mean_var_uses)",
+        "operator": ">",
+        "threshold": 1.7108991146087646
+      }
+    ]
+  },
+  {
+    "cluster": 2,
+    "training_formulas": 38,
+    "unique_winner_counts": [
+      8,
+      20,
+      10
+    ],
+    "winner": "cvc5",
+    "estimated_probabilities": [
+      0.20554593897430676,
+      0.4903098801887113,
+      0.30414418083698197
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": "<=",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(raw.assertions/active_vars)",
+        "operator": ">",
+        "threshold": 0.9909316003322601
+      },
+      {
+        "feature": "log1p(raw.equalities/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.022731187753379345
+      }
+    ]
+  },
+  {
+    "cluster": 3,
+    "training_formulas": 88,
+    "unique_winner_counts": [
+      0,
+      20,
+      68
+    ],
+    "winner": "yices2",
+    "estimated_probabilities": [
+      0.015157429091855322,
+      0.2349401509237575,
+      0.7499024199843872
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": "<=",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(raw.assertions/active_vars)",
+        "operator": ">",
+        "threshold": 0.9909316003322601
+      },
+      {
+        "feature": "log1p(raw.equalities/dag_nodes)",
+        "operator": ">",
+        "threshold": 0.022731187753379345
+      }
+    ]
+  },
+  {
+    "cluster": 4,
+    "training_formulas": 32,
+    "unique_winner_counts": [
+      32,
+      0,
+      0
+    ],
+    "winner": "z3",
+    "estimated_probabilities": [
+      0.8363778298204527,
+      0.06385636221701796,
+      0.09976580796252928
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": ">",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(normalized.nonlinear_product_fraction)",
+        "operator": "<=",
+        "threshold": 0.025057582184672356
+      },
+      {
+        "feature": "log1p(normalized.assertions/active_vars)",
+        "operator": "<=",
+        "threshold": 0.7518851459026337
+      }
+    ]
+  },
+  {
+    "cluster": 5,
+    "training_formulas": 46,
+    "unique_winner_counts": [
+      29,
+      0,
+      3
+    ],
+    "winner": "z3",
+    "estimated_probabilities": [
+      0.7613778298204528,
+      0.06385636221701796,
+      0.17476580796252927
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": ">",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(normalized.nonlinear_product_fraction)",
+        "operator": "<=",
+        "threshold": 0.025057582184672356
+      },
+      {
+        "feature": "log1p(normalized.assertions/active_vars)",
+        "operator": ">",
+        "threshold": 0.7518851459026337
+      }
+    ]
+  },
+  {
+    "cluster": 6,
+    "training_formulas": 32,
+    "unique_winner_counts": [
+      21,
+      10,
+      1
+    ],
+    "winner": "z3",
+    "estimated_probabilities": [
+      0.5613778298204528,
+      0.31385636221701796,
+      0.12476580796252927
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": "<=",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.mean_depth)",
+        "operator": ">",
+        "threshold": 4.905912160873413
+      },
+      {
+        "feature": "log1p(normalized.nonlinear_product_fraction)",
+        "operator": ">",
+        "threshold": 0.025057582184672356
+      }
+    ]
+  },
+  {
+    "cluster": 7,
+    "training_formulas": 42,
+    "unique_winner_counts": [
+      0,
+      12,
+      20
+    ],
+    "winner": "yices2",
+    "estimated_probabilities": [
+      0.036377829820452776,
+      0.363856362217018,
+      0.5997658079625292
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": ">",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.formula_bytes)",
+        "operator": "<=",
+        "threshold": 7.231255292892456
+      }
+    ]
+  },
+  {
+    "cluster": 8,
+    "training_formulas": 34,
+    "unique_winner_counts": [
+      1,
+      1,
+      30
+    ],
+    "winner": "yices2",
+    "estimated_probabilities": [
+      0.06137782982045277,
+      0.08885636221701795,
+      0.8497658079625292
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": ">",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.formula_bytes)",
+        "operator": ">",
+        "threshold": 7.231255292892456
+      },
+      {
+        "feature": "log1p(raw.inequalities/active_vars)",
+        "operator": "<=",
+        "threshold": 1.090103268623352
+      }
+    ]
+  },
+  {
+    "cluster": 9,
+    "training_formulas": 144,
+    "unique_winner_counts": [
+      0,
+      0,
+      142
+    ],
+    "winner": "yices2",
+    "estimated_probabilities": [
+      0.009700754618787406,
+      0.017028363257871455,
+      0.9732708821233412
+    ],
+    "conditions": [
+      {
+        "feature": "log1p(raw.nonlinear_products/dag_nodes)",
+        "operator": ">",
+        "threshold": 0.17207513004541397
+      },
+      {
+        "feature": "log1p(raw.formula_bytes)",
+        "operator": ">",
+        "threshold": 7.231255292892456
+      },
+      {
+        "feature": "log1p(raw.inequalities/active_vars)",
+        "operator": ">",
+        "threshold": 1.090103268623352
+      }
+    ]
+  }
+]

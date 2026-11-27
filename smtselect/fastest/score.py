@@ -38,7 +38,10 @@ def base_accuracy(y, p, groups, major):
         return stats
     correct = p[keep] == y[keep]
     base = major[keep] == y[keep]
-    freq = lambda z: np.bincount(z, minlength=3) / len(z)
+
+    def freq(z):
+        return np.bincount(z, minlength=3) / len(z)
+
     shuffled = float(freq(y[keep]) @ freq(p[keep]))
     within = 0.0
     for g in np.unique(groups[keep]):
@@ -58,7 +61,7 @@ def case_metrics(wall, ans, choices, overhead, limit):
     return dict(solved=int(ok.sum()), mean_elapsed_s=float(elapsed.mean()), mean_par2_s=float(par.mean()))
 
 
-def cluster_evidence(cl, y, p, groups, names, training):
+def cluster_evidence(cl, y, p, names, training):
     out = []
     for desc in training:
         k = desc["cluster"]
@@ -125,8 +128,7 @@ def score(source, cache=None):
     scores = {role: base_accuracy(y, selected, groups, majority) for role, selected in choices.items()}
     families = {
         g: {
-            r: classification(y[groups == g], p[groups == g], groups[groups == g])
-            for r, p in choices.items()
+            r: classification(y[groups == g], p[groups == g], groups[groups == g]) for r, p in choices.items()
         }
         for g in np.unique(groups)
     }
@@ -151,7 +153,16 @@ def score(source, cache=None):
     evidence = {}
     for role, training in cluster_desc.items():
         cl = np.array([int(r[role + "_cluster"]) for r in preds])
-        evidence[role] = cluster_evidence(cl, y, choices[role], groups, names, training)
+        evidence[role] = cluster_evidence(cl, y, choices[role], names, training)
+    ordered = np.sort(times, axis=1)
+    multiple = good & np.isfinite(ordered[:, 1])
+    narrow = multiple & (ordered[:, 1] <= 1.10 * ordered[:, 0])
+    margins = {
+        "only_one_solved": good & ~multiple,
+        "runner_up_within_10_percent": narrow,
+        "runner_up_more_than_10_percent_slower": multiple & ~narrow,
+    }
+    oracle_solved = np.isfinite(ordered[:, 0])
     stats = dict(
         source=source,
         limit_s=limit,
@@ -167,6 +178,17 @@ def score(source, cache=None):
         scores=scores,
         all_case_performance=costs,
         solver_only_performance=solver_only,
+        oracle=dict(
+            solved=int(oracle_solved.sum()),
+            mean_par2_s=float(np.where(oracle_solved, ordered[:, 0], 2 * limit).mean()),
+        ),
+        by_winning_margin={
+            label: {
+                role: classification(y[mask], choices[role][mask], groups[mask])
+                for role in ("cluster", "majority")
+            }
+            for label, mask in margins.items()
+        },
         mean_preprocessing_s=float(overhead.mean()),
         mean_fixed_preparation_s=float(fixed_preparation.mean()),
         family_results=families,
@@ -184,11 +206,13 @@ def score(source, cache=None):
             decisions.append(winners(*runtimes(trial, names), limit)[0])
         stable = good & np.all(np.stack(decisions) == y, axis=0)
         stats["same_winner_in_all_three_repeats"] = int(stable.sum())
+        stats["stable_winner_scores"] = {
+            role: classification(y[stable], choices[role][stable], groups[stable])
+            for role in ("cluster", "majority", "old_cost")
+        }
         stats["scored_on_canonical_solver_input"] = True
     put_json(dest / "results.json", stats)
-    print(
-        source, stats["eligible"], {r: round(s["accuracy"] or 0, 4) for r, s in scores.items()}, flush=True
-    )
+    print(source, stats["eligible"], {r: round(s["accuracy"] or 0, 4) for r, s in scores.items()}, flush=True)
 
 
 if __name__ == "__main__":

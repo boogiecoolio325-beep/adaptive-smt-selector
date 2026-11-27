@@ -1,0 +1,822 @@
+{
+  "selected": "full/neighbors/transfer0/short0/anchor0",
+  "development": 740,
+  "folds": {
+    "AProVE": 0,
+    "2019-ezsmt": 1,
+    "calypto": 1,
+    "20210219-Dartagnan": 2,
+    "20230328-sqrtmodinv-hoenicke": 2,
+    "UltimateAutomizer": 2,
+    "20230321-UltimateAutomizerSvcomp2023": 3,
+    "LassoRanker": 3,
+    "mcm": 3
+  },
+  "scores": {
+    "fixed/constant/transfer0/short0/anchor0": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/tree/transfer0/short0/anchor0": {
+      "solved": 601,
+      "union": 639,
+      "mean_family_coverage": 0.8603150763887895
+    },
+    "surface/tree/transfer0/short0/anchor0.15": {
+      "solved": 601,
+      "union": 639,
+      "mean_family_coverage": 0.8603150763887895
+    },
+    "surface/tree/transfer0/short0/anchor0.35": {
+      "solved": 607,
+      "union": 639,
+      "mean_family_coverage": 0.8629397483047999
+    },
+    "surface/tree/transfer0/short0/anchor0.65": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8637944491595008
+    },
+    "surface/tree/transfer0/short1/anchor0": {
+      "solved": 554,
+      "union": 639,
+      "mean_family_coverage": 0.7925394671433639
+    },
+    "surface/tree/transfer0/short1/anchor0.15": {
+      "solved": 556,
+      "union": 639,
+      "mean_family_coverage": 0.8172308251680553
+    },
+    "surface/tree/transfer0/short1/anchor0.35": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8611106058959473
+    },
+    "surface/tree/transfer0/short1/anchor0.65": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8611106058959473
+    },
+    "surface/tree/transfer1/short0/anchor0": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8378812361753495
+    },
+    "surface/tree/transfer1/short0/anchor0.15": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/tree/transfer1/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/tree/transfer1/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/tree/transfer1/short1/anchor0": {
+      "solved": 609,
+      "union": 639,
+      "mean_family_coverage": 0.8198152378461933
+    },
+    "surface/tree/transfer1/short1/anchor0.15": {
+      "solved": 610,
+      "union": 639,
+      "mean_family_coverage": 0.8205462319982401
+    },
+    "surface/tree/transfer1/short1/anchor0.35": {
+      "solved": 611,
+      "union": 639,
+      "mean_family_coverage": 0.8328919110105858
+    },
+    "surface/tree/transfer1/short1/anchor0.65": {
+      "solved": 611,
+      "union": 639,
+      "mean_family_coverage": 0.8328919110105858
+    },
+    "surface/forest/transfer0/short0/anchor0": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.873456284908293
+    },
+    "surface/forest/transfer0/short0/anchor0.15": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer0/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer0/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer0/short1/anchor0": {
+      "solved": 607,
+      "union": 639,
+      "mean_family_coverage": 0.8633570038401657
+    },
+    "surface/forest/transfer0/short1/anchor0.15": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8637944491595008
+    },
+    "surface/forest/transfer0/short1/anchor0.35": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.871845978950161
+    },
+    "surface/forest/transfer0/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer1/short0/anchor0": {
+      "solved": 609,
+      "union": 639,
+      "mean_family_coverage": 0.8541644656164737
+    },
+    "surface/forest/transfer1/short0/anchor0.15": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer1/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer1/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer1/short1/anchor0": {
+      "solved": 605,
+      "union": 639,
+      "mean_family_coverage": 0.8540837064805965
+    },
+    "surface/forest/transfer1/short1/anchor0.15": {
+      "solved": 611,
+      "union": 639,
+      "mean_family_coverage": 0.8572954760620305
+    },
+    "surface/forest/transfer1/short1/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/forest/transfer1/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short0/anchor0": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short0/anchor0.15": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short1/anchor0": {
+      "solved": 490,
+      "union": 639,
+      "mean_family_coverage": 0.7651958681116864
+    },
+    "surface/extra/transfer0/short1/anchor0.15": {
+      "solved": 528,
+      "union": 639,
+      "mean_family_coverage": 0.7989489928952802
+    },
+    "surface/extra/transfer0/short1/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer0/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer1/short0/anchor0": {
+      "solved": 559,
+      "union": 639,
+      "mean_family_coverage": 0.8424505646748389
+    },
+    "surface/extra/transfer1/short0/anchor0.15": {
+      "solved": 612,
+      "union": 639,
+      "mean_family_coverage": 0.8714994697935832
+    },
+    "surface/extra/transfer1/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer1/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer1/short1/anchor0": {
+      "solved": 602,
+      "union": 639,
+      "mean_family_coverage": 0.8350810148540737
+    },
+    "surface/extra/transfer1/short1/anchor0.15": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8573358556299691
+    },
+    "surface/extra/transfer1/short1/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/extra/transfer1/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/boost/transfer0/short0/anchor0": {
+      "solved": 611,
+      "union": 639,
+      "mean_family_coverage": 0.8567083783966071
+    },
+    "surface/boost/transfer0/short0/anchor0.15": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.858314263187324
+    },
+    "surface/boost/transfer0/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/boost/transfer0/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/boost/transfer0/short1/anchor0": {
+      "solved": 605,
+      "union": 639,
+      "mean_family_coverage": 0.8267574121224637
+    },
+    "surface/boost/transfer0/short1/anchor0.15": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8637944491595008
+    },
+    "surface/boost/transfer0/short1/anchor0.35": {
+      "solved": 610,
+      "union": 639,
+      "mean_family_coverage": 0.8652564374635944
+    },
+    "surface/boost/transfer0/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8716976612961225
+    },
+    "surface/boost/transfer1/short0/anchor0": {
+      "solved": 560,
+      "union": 639,
+      "mean_family_coverage": 0.7423723414538563
+    },
+    "surface/boost/transfer1/short0/anchor0.15": {
+      "solved": 588,
+      "union": 639,
+      "mean_family_coverage": 0.8472342337173235
+    },
+    "surface/boost/transfer1/short0/anchor0.35": {
+      "solved": 597,
+      "union": 639,
+      "mean_family_coverage": 0.8511712415913393
+    },
+    "surface/boost/transfer1/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/boost/transfer1/short1/anchor0": {
+      "solved": 587,
+      "union": 639,
+      "mean_family_coverage": 0.8088159675120701
+    },
+    "surface/boost/transfer1/short1/anchor0.15": {
+      "solved": 612,
+      "union": 639,
+      "mean_family_coverage": 0.8731684919350463
+    },
+    "surface/boost/transfer1/short1/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/boost/transfer1/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer0/short0/anchor0": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer0/short0/anchor0.15": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer0/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer0/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer0/short1/anchor0": {
+      "solved": 596,
+      "union": 639,
+      "mean_family_coverage": 0.9689309781460091
+    },
+    "surface/neighbors/transfer0/short1/anchor0.15": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.9763675485747056
+    },
+    "surface/neighbors/transfer0/short1/anchor0.35": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.9763675485747056
+    },
+    "surface/neighbors/transfer0/short1/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer1/short0/anchor0": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8237857758856636
+    },
+    "surface/neighbors/transfer1/short0/anchor0.15": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8378812361753495
+    },
+    "surface/neighbors/transfer1/short0/anchor0.35": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer1/short0/anchor0.65": {
+      "solved": 616,
+      "union": 639,
+      "mean_family_coverage": 0.8749182732123866
+    },
+    "surface/neighbors/transfer1/short1/anchor0": {
+      "solved": 598,
+      "union": 639,
+      "mean_family_coverage": 0.8007507190549528
+    },
+    "surface/neighbors/transfer1/short1/anchor0.15": {
+      "solved": 599,
+      "union": 639,
+      "mean_family_coverage": 0.8011881643742877
+    },
+    "surface/neighbors/transfer1/short1/anchor0.35": {
+      "solved": 602,
+      "union": 639,
+      "mean_family_coverage": 0.853367223132294
+    },
+    "surface/neighbors/transfer1/short1/anchor0.65": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8700873553379904
+    },
+    "full/tree/transfer0/short0/anchor0": {
+      "solved": 484,
+      "union": 639,
+      "mean_family_coverage": 0.6565817950170221
+    },
+    "full/tree/transfer0/short0/anchor0.15": {
+      "solved": 497,
+      "union": 639,
+      "mean_family_coverage": 0.7738274050162552
+    },
+    "full/tree/transfer0/short0/anchor0.35": {
+      "solved": 502,
+      "union": 639,
+      "mean_family_coverage": 0.7774823757764892
+    },
+    "full/tree/transfer0/short0/anchor0.65": {
+      "solved": 502,
+      "union": 639,
+      "mean_family_coverage": 0.7774823757764892
+    },
+    "full/tree/transfer0/short1/anchor0": {
+      "solved": 577,
+      "union": 639,
+      "mean_family_coverage": 0.7730365715595179
+    },
+    "full/tree/transfer0/short1/anchor0.15": {
+      "solved": 577,
+      "union": 639,
+      "mean_family_coverage": 0.7730365715595179
+    },
+    "full/tree/transfer0/short1/anchor0.35": {
+      "solved": 586,
+      "union": 639,
+      "mean_family_coverage": 0.8197354443453473
+    },
+    "full/tree/transfer0/short1/anchor0.65": {
+      "solved": 588,
+      "union": 639,
+      "mean_family_coverage": 0.8514814760913789
+    },
+    "full/tree/transfer1/short0/anchor0": {
+      "solved": 557,
+      "union": 639,
+      "mean_family_coverage": 0.8208473569194783
+    },
+    "full/tree/transfer1/short0/anchor0.15": {
+      "solved": 561,
+      "union": 639,
+      "mean_family_coverage": 0.8490660518048398
+    },
+    "full/tree/transfer1/short0/anchor0.35": {
+      "solved": 561,
+      "union": 639,
+      "mean_family_coverage": 0.8490660518048398
+    },
+    "full/tree/transfer1/short0/anchor0.65": {
+      "solved": 560,
+      "union": 639,
+      "mean_family_coverage": 0.848335057652793
+    },
+    "full/tree/transfer1/short1/anchor0": {
+      "solved": 596,
+      "union": 639,
+      "mean_family_coverage": 0.6907075295813532
+    },
+    "full/tree/transfer1/short1/anchor0.15": {
+      "solved": 615,
+      "union": 639,
+      "mean_family_coverage": 0.8739398656550317
+    },
+    "full/tree/transfer1/short1/anchor0.35": {
+      "solved": 615,
+      "union": 639,
+      "mean_family_coverage": 0.8739398656550317
+    },
+    "full/tree/transfer1/short1/anchor0.65": {
+      "solved": 615,
+      "union": 639,
+      "mean_family_coverage": 0.8739398656550317
+    },
+    "full/forest/transfer0/short0/anchor0": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer0/short0/anchor0.15": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer0/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer0/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer0/short1/anchor0": {
+      "solved": 584,
+      "union": 639,
+      "mean_family_coverage": 0.8430342152413721
+    },
+    "full/forest/transfer0/short1/anchor0.15": {
+      "solved": 592,
+      "union": 639,
+      "mean_family_coverage": 0.8544054526995661
+    },
+    "full/forest/transfer0/short1/anchor0.35": {
+      "solved": 592,
+      "union": 639,
+      "mean_family_coverage": 0.8544054526995661
+    },
+    "full/forest/transfer0/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer1/short0/anchor0": {
+      "solved": 557,
+      "union": 639,
+      "mean_family_coverage": 0.8345273903363538
+    },
+    "full/forest/transfer1/short0/anchor0.15": {
+      "solved": 574,
+      "union": 639,
+      "mean_family_coverage": 0.8548765476588501
+    },
+    "full/forest/transfer1/short0/anchor0.35": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8727714261836498
+    },
+    "full/forest/transfer1/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer1/short1/anchor0": {
+      "solved": 565,
+      "union": 639,
+      "mean_family_coverage": 0.8497666791460373
+    },
+    "full/forest/transfer1/short1/anchor0.15": {
+      "solved": 605,
+      "union": 639,
+      "mean_family_coverage": 0.8680990029901721
+    },
+    "full/forest/transfer1/short1/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/forest/transfer1/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer0/short0/anchor0": {
+      "solved": 502,
+      "union": 639,
+      "mean_family_coverage": 0.7774823757764892
+    },
+    "full/extra/transfer0/short0/anchor0.15": {
+      "solved": 599,
+      "union": 639,
+      "mean_family_coverage": 0.8603883586824721
+    },
+    "full/extra/transfer0/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer0/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer0/short1/anchor0": {
+      "solved": 504,
+      "union": 639,
+      "mean_family_coverage": 0.7783572664151593
+    },
+    "full/extra/transfer0/short1/anchor0.15": {
+      "solved": 508,
+      "union": 639,
+      "mean_family_coverage": 0.7826105809046943
+    },
+    "full/extra/transfer0/short1/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer0/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer1/short0/anchor0": {
+      "solved": 588,
+      "union": 639,
+      "mean_family_coverage": 0.8547192234001906
+    },
+    "full/extra/transfer1/short0/anchor0.15": {
+      "solved": 609,
+      "union": 639,
+      "mean_family_coverage": 0.8685970176614153
+    },
+    "full/extra/transfer1/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer1/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer1/short1/anchor0": {
+      "solved": 589,
+      "union": 639,
+      "mean_family_coverage": 0.8545816012495592
+    },
+    "full/extra/transfer1/short1/anchor0.15": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8658138510644862
+    },
+    "full/extra/transfer1/short1/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/extra/transfer1/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer0/short0/anchor0": {
+      "solved": 527,
+      "union": 639,
+      "mean_family_coverage": 0.7950718716268546
+    },
+    "full/boost/transfer0/short0/anchor0.15": {
+      "solved": 584,
+      "union": 639,
+      "mean_family_coverage": 0.8475678458619593
+    },
+    "full/boost/transfer0/short0/anchor0.35": {
+      "solved": 605,
+      "union": 639,
+      "mean_family_coverage": 0.8655165638106772
+    },
+    "full/boost/transfer0/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer0/short1/anchor0": {
+      "solved": 493,
+      "union": 639,
+      "mean_family_coverage": 0.7423981878509588
+    },
+    "full/boost/transfer0/short1/anchor0.15": {
+      "solved": 494,
+      "union": 639,
+      "mean_family_coverage": 0.7431291820030056
+    },
+    "full/boost/transfer0/short1/anchor0.35": {
+      "solved": 502,
+      "union": 639,
+      "mean_family_coverage": 0.7545004194611995
+    },
+    "full/boost/transfer0/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer1/short0/anchor0": {
+      "solved": 555,
+      "union": 639,
+      "mean_family_coverage": 0.7291516278223246
+    },
+    "full/boost/transfer1/short0/anchor0.15": {
+      "solved": 608,
+      "union": 639,
+      "mean_family_coverage": 0.8336077319018452
+    },
+    "full/boost/transfer1/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer1/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer1/short1/anchor0": {
+      "solved": 552,
+      "union": 639,
+      "mean_family_coverage": 0.832216197370975
+    },
+    "full/boost/transfer1/short1/anchor0.15": {
+      "solved": 593,
+      "union": 639,
+      "mean_family_coverage": 0.855260153554267
+    },
+    "full/boost/transfer1/short1/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/boost/transfer1/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer0/short0/anchor0": {
+      "solved": 617,
+      "union": 639,
+      "mean_family_coverage": 0.984319982614096
+    },
+    "full/neighbors/transfer0/short0/anchor0.15": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer0/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer0/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer0/short1/anchor0": {
+      "solved": 501,
+      "union": 639,
+      "mean_family_coverage": 0.8536268432253045
+    },
+    "full/neighbors/transfer0/short1/anchor0.15": {
+      "solved": 600,
+      "union": 639,
+      "mean_family_coverage": 0.9389978329441201
+    },
+    "full/neighbors/transfer0/short1/anchor0.35": {
+      "solved": 599,
+      "union": 639,
+      "mean_family_coverage": 0.9019607959070832
+    },
+    "full/neighbors/transfer0/short1/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer1/short0/anchor0": {
+      "solved": 610,
+      "union": 639,
+      "mean_family_coverage": 0.9036607882208705
+    },
+    "full/neighbors/transfer1/short0/anchor0.15": {
+      "solved": 615,
+      "union": 639,
+      "mean_family_coverage": 0.8739398656550317
+    },
+    "full/neighbors/transfer1/short0/anchor0.35": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer1/short0/anchor0.65": {
+      "solved": 614,
+      "union": 639,
+      "mean_family_coverage": 0.8732088715029849
+    },
+    "full/neighbors/transfer1/short1/anchor0": {
+      "solved": 485,
+      "union": 639,
+      "mean_family_coverage": 0.7668207722641136
+    },
+    "full/neighbors/transfer1/short1/anchor0.15": {
+      "solved": 485,
+      "union": 639,
+      "mean_family_coverage": 0.7668207722641136
+    },
+    "full/neighbors/transfer1/short1/anchor0.35": {
+      "solved": 611,
+      "union": 639,
+      "mean_family_coverage": 0.8686715024613005
+    },
+    "full/neighbors/transfer1/short1/anchor0.65": {
+      "solved": 613,
+      "union": 639,
+      "mean_family_coverage": 0.8715985655448528
+    }
+  }
+}

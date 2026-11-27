@@ -38,5 +38,7 @@ def decide(bundle, path, role="cluster"):
             train_formulas=int(g.sizes[k]),
             train_unique_winners=dict(zip(names, g.counts[k].tolist())),
         )
+        if hasattr(g, "paths"):
+            result["cluster"]["conditions"] = g.paths[k]
     result["inference_s"] = round(perf_counter() - start, 7)
     return result, item.normalized

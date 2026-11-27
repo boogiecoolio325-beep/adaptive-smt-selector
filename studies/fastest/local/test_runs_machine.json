@@ -1,0 +1,44 @@
+{
+  "limit_s": 5.0,
+  "repeats": 3,
+  "linux": "6.8.0-124-generic",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "solver_sha256": {
+    "z3": "fc83cb9a52879dbd6e31ef2a9414ec3fe20a8ff2b2ac088323f4a5d084d1dc41",
+    "cvc5": "fae0038f9cbd1be5f5b32ff74a016b202fb6a2253374fc2e84451f9aa1af6261",
+    "yices2": "a643da127cec5e392a271a0cbad84d54e4158816da6be96761f9c8763d484811"
+  },
+  "solver_versions": {
+    "z3": "Z3 version 4.16.0 - 64 bit",
+    "cvc5": "This is cvc5 version 1.2.0 [git tag 1.2.0 branch HEAD]",
+    "yices2": "Yices 2.7.0"
+  },
+  "solver_options": {
+    "z3": [],
+    "cvc5": [],
+    "yices2": [
+      "--mcsat-l2o"
+    ]
+  }
+}
