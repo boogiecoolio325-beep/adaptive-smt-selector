@@ -2,9 +2,27 @@
 
 ## 2026 跨年部署策略
 
+在同一服务器上，Z3 4.16.0、cvc5 1.3.5.dev、Yices2 2.7 各自对每个原始输入运行一次，每次限一个物理核、4 GiB 地址空间和 1200 秒。1,329 个实例中，1,108 个至少有一个候选及时给出正确答案，其余 221 个单列。下面按冻结选择是否属于成功集合计分。[三方的 3,987 次实测](../standalone/reference.csv.gz) · [实际运行参数](../standalone/commands.json)
+
+| 1200 秒实验 | 命中 / 并集 | 命中率 | 距并集 | 相对固定 Z3 |
+|---|---:|---:|---:|---:|
+| 默认 XGBoost 单选 | **1,066 / 1,108** | **96.21%** | 42 | **+44** |
+| 排除所有测试源程序的单选 | **1,036 / 1,108** | **93.50%** | 72 | **+14** |
+| 固定 Z3 | 1,022 / 1,108 | 92.24% | 86 | 0 |
+| 固定 Yices2 | 1,013 / 1,108 | 91.43% | 95 | −9 |
+| 固定 cvc5 | 731 / 1,108 | 65.97% | 377 | −291 |
+
+默认模型在 Z3 漏解的题上补回 64 道，同时丢失 20 道 Z3 可解题，填补了固定 Z3 到并集之间 86 道差距的 51.16%。排除同源程序后分别为补回 52 道、丢失 38 道。仅看一到两方可解、选错会改变成败的 439 题，默认模型命中 397 道（90.43%），固定 Z3 命中 353 道，等概率随机单选期望为 253 道。仅 cvc5 能解的 5 题命中 1 题。VeryMax 占三方并集的 940 题，贡献了相对 Z3 的 32 个净增命中。MathProblems 的 23 道有解题中，默认模型命中 14 道，固定 Yices2 命中 22 道。[逐家族、逐成功集合统计](window_temporal/results.json) · [源程序隔离的逐项统计](window_cold/results.json)
+
+为估计题目来自不同源程序时的波动，将同一源程序的所有公式一起有放回抽取，重复 10,000 次。每次按该次抽样的三方并集计分，并重新取三个固定求解器中的最高分。默认模型比最强固定策略高 **3.97 个百分点**，配对自助法的 95% 百分位区间为 **+1.82 至 +5.36**。源程序完全隔离时，观察到的增量为 **1.26 个百分点**，区间为 **−1.57 至 +2.60**。区间反映这 379 个源程序的样本构成变化，各模型和逐题选择在抽样中保持冻结。[配对区间与三项固定对照](paired_intervals.json) · [重采样实现](../../../smtselect/coverage/paired_intervals.py)
+
+同一清单在官方比赛配置下的三方并集是 1,127，和本次单引擎并集相交 1,094。两批记录各有 33 道仅比赛配置能解、14 道仅本次单配置能解。默认模型的 1,066 次命中里，1,053 道也属于比赛并集，13 道来自后者的 14 道。原竞赛模型改在这三个单引擎上计分命中 1,026/1,108。[原竞赛模型的单引擎成绩](../standalone/results.json) · [两个解集与默认模型的交集](window_temporal/results.json)
+
 在读取本次三个独立引擎的测试结果前，已经冻结两个模型和各自全部 1,329 次单选。默认模型对每个输入提取公式 DAG、算术界与匿名子表达式特征，用 XGBoost 分别估计三方成功分数，把原始公式交给最高分的一方。它从 4,096 个同版本历史实例学习 300 秒内的成功集合，辅以较低权重的 16,621 个旧版本 CAV 样本。用其中有完整 1200 秒测量的 768 个历史实例按源程序做四折验证，选型命中 507/559，逐折在训练集选择固定求解器命中 448/559。[完整验证比较](window_temporal/validation.json) · [模型及测试预测的冻结提交](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/49561af)
 
 另一个模型把测试清单中的所有源程序都从训练中剔除。在剩余的 851 个同版本历史实例中，253 个有完整的 1200 秒记录。该条件下，开发验证选择用这 253 题的成功集合直接训练极端随机树，命中 189/195，对应的逐折固定策略命中 180/195。两个模型测试的都是同一批 12 个家族、379 个源程序的 1,329 道新公式。两个方案的训练与测试在路径、公式内容、规范形式、结构指纹和匿名图指纹上均无交叉。默认方案的同版本历史数据与测试共享 277 个源程序，完全隔离方案共享 0 个。[默认方案训练清单核查](window_temporal/isolation.json) · [源程序隔离核查](window_cold/isolation.json) · [分时限训练方法](../matched/WINDOWS.md)
+
+同时冻结的研究对照里，成对模型在默认历史条件下覆盖 1,072/1,108，加入变量关联特征的模型在源程序隔离条件下覆盖 1,050/1,108。两者在各自历史开发验证中的命中数均低于已部署模型，正式成绩沿用事先的开发集选择。[候选比较与选择记录](deployment.json) · [成对模型的测试成绩](pair_gate_temporal/results.json) · [变量关联特征的测试成绩](incidence_cold/results.json)
 
 ## CAV 2025 的 300 秒实验
 
@@ -52,6 +70,7 @@
 .venv/bin/python -m smtselect examples/product.smt2
 .venv/bin/python -m smtselect.coverage.single_score score --source primary unseen_program
 .venv/bin/python -m smtselect.coverage.single_live score --source primary
+.venv/bin/python -m smtselect.coverage.paired_intervals
 .venv/bin/python -m smtselect --coverage single_program examples/product.smt2
 .venv/bin/python -m smtselect --coverage single_program --run examples/commands-cav25.json examples/product.smt2
 .venv/bin/python -m smtselect.coverage.single_score score --source single_family single_program

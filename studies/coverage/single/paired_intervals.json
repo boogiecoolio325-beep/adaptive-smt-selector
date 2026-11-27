@@ -1,0 +1,104 @@
+{
+  "primary": {
+    "instances": 1329,
+    "source_programs": 379,
+    "repetitions": 10000,
+    "repetitions_with_solvable_inputs": 10000,
+    "seed": 2026,
+    "estimates": {
+      "coverage_pct": {
+        "observed": 96.20938628158845,
+        "lower": 93.92313332247122,
+        "upper": 97.78397803719825
+      },
+      "advantage_over_best_fixed_pp": {
+        "observed": 3.9711191335740073,
+        "lower": 1.8181818181818181,
+        "upper": 5.3616255103566
+      },
+      "advantage_over_z3_pp": {
+        "observed": 3.9711191335740073,
+        "lower": 1.964884647761351,
+        "upper": 6.492530558969521
+      },
+      "advantage_over_cvc5_pp": {
+        "observed": 30.23465703971119,
+        "lower": 24.48971832078839,
+        "upper": 37.58670947511346
+      },
+      "advantage_over_yices2_pp": {
+        "observed": 4.783393501805054,
+        "lower": 2.2960943888477865,
+        "upper": 7.856610981610977
+      }
+    }
+  },
+  "unseen_program": {
+    "instances": 1329,
+    "source_programs": 379,
+    "repetitions": 10000,
+    "repetitions_with_solvable_inputs": 10000,
+    "seed": 2026,
+    "estimates": {
+      "coverage_pct": {
+        "observed": 93.50180505415162,
+        "lower": 89.43707105902227,
+        "upper": 96.07227616093488
+      },
+      "advantage_over_best_fixed_pp": {
+        "observed": 1.263537906137184,
+        "lower": -1.5749312121300822,
+        "upper": 2.5963421001109444
+      },
+      "advantage_over_z3_pp": {
+        "observed": 1.263537906137184,
+        "lower": -0.674406342758944,
+        "upper": 3.066141178417741
+      },
+      "advantage_over_cvc5_pp": {
+        "observed": 27.52707581227437,
+        "lower": 21.903145827166625,
+        "upper": 34.62966757741348
+      },
+      "advantage_over_yices2_pp": {
+        "observed": 2.0758122743682312,
+        "lower": -1.4520261517191613,
+        "upper": 5.09096251446888
+      }
+    }
+  },
+  "cav_source_folds": {
+    "instances": 25358,
+    "source_programs": 1621,
+    "repetitions": 10000,
+    "repetitions_with_solvable_inputs": 10000,
+    "seed": 2026,
+    "estimates": {
+      "coverage_pct": {
+        "observed": 96.07283464566929,
+        "lower": 94.37826942962296,
+        "upper": 97.26258045488613
+      },
+      "advantage_over_best_fixed_pp": {
+        "observed": 3.252952755905512,
+        "lower": 2.038517127055785,
+        "upper": 4.851244106246164
+      },
+      "advantage_over_z3_pp": {
+        "observed": 3.252952755905512,
+        "lower": 2.038517127055785,
+        "upper": 4.860895987237935
+      },
+      "advantage_over_cvc5_pp": {
+        "observed": 29.71456692913386,
+        "lower": 23.732695869436295,
+        "upper": 37.5325238735737
+      },
+      "advantage_over_yices2_pp": {
+        "observed": 5.585629921259843,
+        "lower": 3.554947622762563,
+        "upper": 8.30096200435791
+      }
+    }
+  }
+}

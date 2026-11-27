@@ -14,6 +14,16 @@ from smtselect.coverage.standalone import SOLVERS
 
 
 class SingleEngineTests(unittest.TestCase):
+    def test_each_resample_compares_against_its_own_strongest_fixed_solver(self):
+        from smtselect.coverage.paired_intervals import coverage_stats
+
+        # Columns give union, selected hits, then Z3, cvc5 and Yices2 hits.
+        counts = np.array([[5, 4, 5, 0, 0], [5, 4, 0, 5, 1], [10, 8, 5, 5, 1]])
+        metrics = coverage_stats(counts)
+        np.testing.assert_equal(metrics[:, 0], [80, 80, 80])
+        np.testing.assert_equal(metrics[:, 1], [-20, -20, 30])
+        np.testing.assert_equal(metrics[:, 2], [-20, 80, 30])
+
     def test_any_successful_solver_in_literal_union_with_one_shared_deadline(self):
         times = [[2, 4, 12], [20, 20, 9.8], [20, 20, 20], [3, 20, 20]]
         choices = [1, 2, 0, 2]

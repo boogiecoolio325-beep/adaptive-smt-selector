@@ -1,0 +1,8 @@
+{
+  "instances": 1329,
+  "union": 1108,
+  "different_feature_vectors": 1327,
+  "same_features_best_possible_solved": 1108,
+  "unavoidable_from_exact_feature_collisions": 0,
+  "conflicting_identical_vectors": []
+}

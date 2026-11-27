@@ -4,7 +4,9 @@
 
 ## 独立单引擎测量
 
-CAV 2025 原始日志中有关闭 Z3 顺序策略的独立条目。在五家族留出（22,091 题）和源程序留出（4,679 题）上，预测分别命中 15,513/17,266 与 3,461/3,612。后者比固定 Z3 多命中 145 题，前者少命中 401 题。每行各有一例预测命中但计入开销后超时。[严格配置、训练协议和逐题成绩](single/README.md)
+2026 年的 1,329 道新公式共做了 3,987 次参考测量，至少一方能解 1,108 道。默认单选命中 **1,066/1,108（96.21%）**。固定 Z3、Yices2、cvc5 分别为 **1,022、1,013、731** 道，默认模型净增 44、53、335 道。若进一步从训练中剔除全部测试源程序，命中 **1,036/1,108（93.50%）**。三者均未解的 221 题保留在原始数据中。[默认策略成绩](single/window_temporal/results.json) · [源程序隔离成绩](single/window_cold/results.json) · [参考实测](standalone/reference.csv.gz)
+
+CAV 2025 的源程序嵌套四折覆盖全部 25,358 个公式，预测命中 **19,522/20,320**，最强固定 Z3 为 **18,861**，净增 661 道。在另外留出五个完整家族的 22,091 题上，单选命中 **15,513/17,266**，固定 Z3 为 **15,914**，少 401 道。[三种划分与逐题成绩](single/README.md) · [四折各求解器成绩](single/FOLDS.md)
 
 用于本机 2026 实验的二进制分别来自 Z3-alpha2-base、cvc5 的单查询包及 Yices2。项目直接执行其中的三个程序，并覆盖 Z3 的默认 QF_NIA tactic、关闭 cvc5 内部的配置调度。各个可执行文件的版本、散列和实际参数均已封存。[Z3 包](https://zenodo.org/records/20595207) · [cvc5 包](https://zenodo.org/records/20571963) · [Yices2 包](https://zenodo.org/records/20639538) · [实际命令](standalone/commands.json) · [Z3 原始默认 tactic](https://github.com/Z3Prover/z3/blob/z3-4.16.0/src/tactic/smtlogics/qfnia_tactic.cpp#L105)
 
