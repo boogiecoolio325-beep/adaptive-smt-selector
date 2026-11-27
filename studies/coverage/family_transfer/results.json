@@ -1,0 +1,3853 @@
+{
+  "family00": {
+    "total": 20790,
+    "prediction": {
+      "solved": 15165,
+      "union": 16866,
+      "missing": 1701,
+      "coverage": 0.8991462113127001
+    },
+    "selector": {
+      "solved": 15165,
+      "union": 16866,
+      "missing": 1701,
+      "coverage": 0.8991462113127001
+    },
+    "outside_union": 3924,
+    "membership_gained_over_best_fixed": 1130,
+    "membership_lost_to_best_fixed": 1668,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 15703,
+        "union": 16866,
+        "missing": 1163,
+        "coverage": 0.9310447053243212
+      },
+      "cvc5": {
+        "solved": 10587,
+        "union": 16866,
+        "missing": 6279,
+        "coverage": 0.627712557808609
+      },
+      "yices2": {
+        "solved": 15165,
+        "union": 16866,
+        "missing": 1701,
+        "coverage": 0.8991462113127001
+      }
+    },
+    "gained_over_best_fixed": 1130,
+    "lost_to_best_fixed": 1668,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 13818.333333333334,
+    "chosen": {
+      "yices2": 20790
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 1180,
+        "missing": 1180,
+        "coverage": 0.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 33,
+        "missing": 33,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 842,
+        "union": 842,
+        "missing": 0,
+        "coverage": 1.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 7088,
+        "correct_choice": 5387,
+        "fixed": {
+          "z3": 5925,
+          "cvc5": 809,
+          "yices2": 5387
+        },
+        "expected_uniform_random_hits": 4040.3333333333335
+      },
+      "one": {
+        "eligible": 2055,
+        "correct_choice": 842,
+        "fixed": {
+          "z3": 1180,
+          "cvc5": 33,
+          "yices2": 842
+        },
+        "expected_uniform_random_hits": 685.0
+      },
+      "two": {
+        "eligible": 5033,
+        "correct_choice": 4545,
+        "fixed": {
+          "z3": 4745,
+          "cvc5": 776,
+          "yices2": 4545
+        },
+        "expected_uniform_random_hits": 3355.3333333333335
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 3924,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 3924
+        }
+      },
+      "z3": {
+        "instances": 1180,
+        "eligible": 1180,
+        "correct_choice": 0,
+        "wrong_choice": 1180,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 1180
+        }
+      },
+      "cvc5": {
+        "instances": 33,
+        "eligible": 33,
+        "correct_choice": 0,
+        "wrong_choice": 33,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 33
+        }
+      },
+      "z3|cvc5": {
+        "instances": 488,
+        "eligible": 488,
+        "correct_choice": 0,
+        "wrong_choice": 488,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 488
+        }
+      },
+      "yices2": {
+        "instances": 842,
+        "eligible": 842,
+        "correct_choice": 842,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 842,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 842
+        }
+      },
+      "z3|yices2": {
+        "instances": 4257,
+        "eligible": 4257,
+        "correct_choice": 4257,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 4257,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 4257
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 288,
+        "eligible": 288,
+        "correct_choice": 288,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 288,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 288
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 9778,
+        "eligible": 9778,
+        "correct_choice": 9778,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 9778,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 9778
+        }
+      }
+    },
+    "families": {
+      "20170427-VeryMax": {
+        "total": 20790,
+        "prediction": {
+          "solved": 15165,
+          "union": 16866,
+          "missing": 1701,
+          "coverage": 0.8991462113127001
+        },
+        "selector": {
+          "solved": 15165,
+          "union": 16866,
+          "missing": 1701,
+          "coverage": 0.8991462113127001
+        },
+        "fixed": [
+          15703,
+          10587,
+          15165
+        ]
+      }
+    },
+    "control": {
+      "solved": 15203,
+      "union": 16866,
+      "missing": 1663,
+      "coverage": 0.9013992647930749
+    },
+    "gained_over_control": 1517,
+    "lost_to_control": 1555,
+    "net_over_control": -38,
+    "fraction_of_control_gap_closed": -0.022850270595309682,
+    "winner": [
+      "prior",
+      "",
+      32,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "extra",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 3191,
+    "held_families": [
+      "20170427-VeryMax"
+    ],
+    "different_decisions": 20472
+  },
+  "family01": {
+    "total": 8,
+    "prediction": {
+      "solved": 8,
+      "union": 8,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "selector": {
+      "solved": 8,
+      "union": 8,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "outside_union": 0,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 8,
+        "union": 8,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 8,
+        "union": 8,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "yices2": {
+        "solved": 8,
+        "union": 8,
+        "missing": 0,
+        "coverage": 1.0
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 8.0,
+    "chosen": {
+      "z3": 8
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "one": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 8,
+        "eligible": 8,
+        "correct_choice": 8,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 8,
+        "choices": {
+          "z3": 8,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "2019-ezsmt": {
+        "total": 8,
+        "prediction": {
+          "solved": 8,
+          "union": 8,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 8,
+          "union": 8,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          8,
+          8,
+          8
+        ]
+      }
+    },
+    "control": {
+      "solved": 8,
+      "union": 8,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": null,
+    "winner": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21931,
+    "held_families": [
+      "2019-ezsmt"
+    ],
+    "different_decisions": 0
+  },
+  "family02": {
+    "total": 374,
+    "prediction": {
+      "solved": 320,
+      "union": 354,
+      "missing": 34,
+      "coverage": 0.903954802259887
+    },
+    "selector": {
+      "solved": 320,
+      "union": 354,
+      "missing": 34,
+      "coverage": 0.903954802259887
+    },
+    "outside_union": 20,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 33,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 353,
+        "union": 354,
+        "missing": 1,
+        "coverage": 0.9971751412429378
+      },
+      "cvc5": {
+        "solved": 339,
+        "union": 354,
+        "missing": 15,
+        "coverage": 0.9576271186440678
+      },
+      "yices2": {
+        "solved": 313,
+        "union": 354,
+        "missing": 41,
+        "coverage": 0.884180790960452
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 33,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 335.0,
+    "chosen": {
+      "yices2": 278,
+      "z3": 96
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 12,
+        "missing": 12,
+        "coverage": 0.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 45,
+        "correct_choice": 11,
+        "fixed": {
+          "z3": 44,
+          "cvc5": 30,
+          "yices2": 4
+        },
+        "expected_uniform_random_hits": 26.0
+      },
+      "one": {
+        "eligible": 12,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 12,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 4.0
+      },
+      "two": {
+        "eligible": 33,
+        "correct_choice": 11,
+        "fixed": {
+          "z3": 32,
+          "cvc5": 30,
+          "yices2": 4
+        },
+        "expected_uniform_random_hits": 22.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 20,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 19
+        }
+      },
+      "z3": {
+        "instances": 12,
+        "eligible": 12,
+        "correct_choice": 0,
+        "wrong_choice": 12,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 12
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 29,
+        "eligible": 29,
+        "correct_choice": 8,
+        "wrong_choice": 21,
+        "solved_within_shared_budget": 8,
+        "choices": {
+          "z3": 8,
+          "cvc5": 0,
+          "yices2": 21
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 3,
+        "eligible": 3,
+        "correct_choice": 3,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 3,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 3
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 0,
+        "wrong_choice": 1,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 309,
+        "eligible": 309,
+        "correct_choice": 309,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 309,
+        "choices": {
+          "z3": 86,
+          "cvc5": 0,
+          "yices2": 223
+        }
+      }
+    },
+    "families": {
+      "20210219-Dartagnan": {
+        "total": 374,
+        "prediction": {
+          "solved": 320,
+          "union": 354,
+          "missing": 34,
+          "coverage": 0.903954802259887
+        },
+        "selector": {
+          "solved": 320,
+          "union": 354,
+          "missing": 34,
+          "coverage": 0.903954802259887
+        },
+        "fixed": [
+          353,
+          339,
+          313
+        ]
+      }
+    },
+    "control": {
+      "solved": 353,
+      "union": 354,
+      "missing": 1,
+      "coverage": 0.9971751412429378
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 33,
+    "net_over_control": -33,
+    "fraction_of_control_gap_closed": -33.0,
+    "winner": [
+      "local",
+      "",
+      128,
+      1.5,
+      null,
+      12
+    ],
+    "control_model": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21604,
+    "held_families": [
+      "20210219-Dartagnan"
+    ],
+    "different_decisions": 278
+  },
+  "family03": {
+    "total": 1100,
+    "prediction": {
+      "solved": 75,
+      "union": 245,
+      "missing": 170,
+      "coverage": 0.30612244897959184
+    },
+    "selector": {
+      "solved": 75,
+      "union": 245,
+      "missing": 170,
+      "coverage": 0.30612244897959184
+    },
+    "outside_union": 855,
+    "membership_gained_over_best_fixed": 22,
+    "membership_lost_to_best_fixed": 139,
+    "best_fixed": "cvc5",
+    "fixed": {
+      "z3": {
+        "solved": 75,
+        "union": 245,
+        "missing": 170,
+        "coverage": 0.30612244897959184
+      },
+      "cvc5": {
+        "solved": 192,
+        "union": 245,
+        "missing": 53,
+        "coverage": 0.7836734693877551
+      },
+      "yices2": {
+        "solved": 123,
+        "union": 245,
+        "missing": 122,
+        "coverage": 0.5020408163265306
+      }
+    },
+    "gained_over_best_fixed": 22,
+    "lost_to_best_fixed": 139,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 130.0,
+    "chosen": {
+      "z3": 1100
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 122,
+        "missing": 122,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 31,
+        "missing": 31,
+        "coverage": 0.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 192,
+        "correct_choice": 22,
+        "fixed": {
+          "z3": 22,
+          "cvc5": 139,
+          "yices2": 70
+        },
+        "expected_uniform_random_hits": 77.0
+      },
+      "one": {
+        "eligible": 153,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 122,
+          "yices2": 31
+        },
+        "expected_uniform_random_hits": 51.0
+      },
+      "two": {
+        "eligible": 39,
+        "correct_choice": 22,
+        "fixed": {
+          "z3": 22,
+          "cvc5": 17,
+          "yices2": 39
+        },
+        "expected_uniform_random_hits": 26.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 855,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 855,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 122,
+        "eligible": 122,
+        "correct_choice": 0,
+        "wrong_choice": 122,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 122,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 31,
+        "eligible": 31,
+        "correct_choice": 0,
+        "wrong_choice": 31,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 31,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 22,
+        "eligible": 22,
+        "correct_choice": 22,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 22,
+        "choices": {
+          "z3": 22,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 17,
+        "eligible": 17,
+        "correct_choice": 0,
+        "wrong_choice": 17,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 17,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 53,
+        "eligible": 53,
+        "correct_choice": 53,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 53,
+        "choices": {
+          "z3": 53,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "20220315-MathProblems": {
+        "total": 1100,
+        "prediction": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "selector": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "fixed": [
+          75,
+          192,
+          123
+        ]
+      }
+    },
+    "control": {
+      "solved": 75,
+      "union": 245,
+      "missing": 170,
+      "coverage": 0.30612244897959184
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": 0.0,
+    "winner": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21811,
+    "held_families": [
+      "20220315-MathProblems"
+    ],
+    "different_decisions": 0
+  },
+  "family04": {
+    "total": 2409,
+    "prediction": {
+      "solved": 2288,
+      "union": 2386,
+      "missing": 98,
+      "coverage": 0.9589270746018441
+    },
+    "selector": {
+      "solved": 2288,
+      "union": 2386,
+      "missing": 98,
+      "coverage": 0.9589270746018441
+    },
+    "outside_union": 23,
+    "membership_gained_over_best_fixed": 34,
+    "membership_lost_to_best_fixed": 96,
+    "best_fixed": "yices2",
+    "fixed": {
+      "z3": {
+        "solved": 2288,
+        "union": 2386,
+        "missing": 98,
+        "coverage": 0.9589270746018441
+      },
+      "cvc5": {
+        "solved": 1943,
+        "union": 2386,
+        "missing": 443,
+        "coverage": 0.8143336127409891
+      },
+      "yices2": {
+        "solved": 2350,
+        "union": 2386,
+        "missing": 36,
+        "coverage": 0.9849119865884325
+      }
+    },
+    "gained_over_best_fixed": 34,
+    "lost_to_best_fixed": 96,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 2193.6666666666665,
+    "chosen": {
+      "z3": 2409
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 21,
+        "union": 21,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 2,
+        "missing": 2,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 62,
+        "missing": 62,
+        "coverage": 0.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 492,
+        "correct_choice": 394,
+        "fixed": {
+          "z3": 394,
+          "cvc5": 49,
+          "yices2": 456
+        },
+        "expected_uniform_random_hits": 299.6666666666667
+      },
+      "one": {
+        "eligible": 85,
+        "correct_choice": 21,
+        "fixed": {
+          "z3": 21,
+          "cvc5": 2,
+          "yices2": 62
+        },
+        "expected_uniform_random_hits": 28.333333333333332
+      },
+      "two": {
+        "eligible": 407,
+        "correct_choice": 373,
+        "fixed": {
+          "z3": 373,
+          "cvc5": 47,
+          "yices2": 394
+        },
+        "expected_uniform_random_hits": 271.3333333333333
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 23,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 23,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 21,
+        "eligible": 21,
+        "correct_choice": 21,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 21,
+        "choices": {
+          "z3": 21,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 2,
+        "eligible": 2,
+        "correct_choice": 0,
+        "wrong_choice": 2,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 2,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 13,
+        "eligible": 13,
+        "correct_choice": 13,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 13,
+        "choices": {
+          "z3": 13,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 62,
+        "eligible": 62,
+        "correct_choice": 0,
+        "wrong_choice": 62,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 62,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 360,
+        "eligible": 360,
+        "correct_choice": 360,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 360,
+        "choices": {
+          "z3": 360,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 34,
+        "eligible": 34,
+        "correct_choice": 0,
+        "wrong_choice": 34,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 34,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 1894,
+        "eligible": 1894,
+        "correct_choice": 1894,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1894,
+        "choices": {
+          "z3": 1894,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "AProVE": {
+        "total": 2409,
+        "prediction": {
+          "solved": 2288,
+          "union": 2386,
+          "missing": 98,
+          "coverage": 0.9589270746018441
+        },
+        "selector": {
+          "solved": 2288,
+          "union": 2386,
+          "missing": 98,
+          "coverage": 0.9589270746018441
+        },
+        "fixed": [
+          2288,
+          1943,
+          2350
+        ]
+      }
+    },
+    "control": {
+      "solved": 2288,
+      "union": 2386,
+      "missing": 98,
+      "coverage": 0.9589270746018441
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": 0.0,
+    "winner": [
+      "baseline",
+      "fixed",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "fixed",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 19823,
+    "held_families": [
+      "AProVE"
+    ],
+    "different_decisions": 0
+  },
+  "family05": {
+    "total": 2,
+    "prediction": {
+      "solved": 2,
+      "union": 2,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "selector": {
+      "solved": 2,
+      "union": 2,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "outside_union": 0,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 2,
+        "union": 2,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 1,
+        "union": 2,
+        "missing": 1,
+        "coverage": 0.5
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 2,
+        "missing": 2,
+        "coverage": 0.0
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 1.0,
+    "chosen": {
+      "z3": 2
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 1,
+        "union": 1,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 2,
+        "correct_choice": 2,
+        "fixed": {
+          "z3": 2,
+          "cvc5": 1,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 1.0
+      },
+      "one": {
+        "eligible": 1,
+        "correct_choice": 1,
+        "fixed": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.3333333333333333
+      },
+      "two": {
+        "eligible": 1,
+        "correct_choice": 1,
+        "fixed": {
+          "z3": 1,
+          "cvc5": 1,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.6666666666666666
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "LCTES": {
+        "total": 2,
+        "prediction": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          2,
+          1,
+          0
+        ]
+      }
+    },
+    "control": {
+      "solved": 2,
+      "union": 2,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": null,
+    "winner": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21937,
+    "held_families": [
+      "LCTES"
+    ],
+    "different_decisions": 0
+  },
+  "family06": {
+    "total": 106,
+    "prediction": {
+      "solved": 104,
+      "union": 105,
+      "missing": 1,
+      "coverage": 0.9904761904761905
+    },
+    "selector": {
+      "solved": 104,
+      "union": 105,
+      "missing": 1,
+      "coverage": 0.9904761904761905
+    },
+    "outside_union": 1,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 104,
+        "union": 105,
+        "missing": 1,
+        "coverage": 0.9904761904761905
+      },
+      "cvc5": {
+        "solved": 97,
+        "union": 105,
+        "missing": 8,
+        "coverage": 0.9238095238095239
+      },
+      "yices2": {
+        "solved": 92,
+        "union": 105,
+        "missing": 13,
+        "coverage": 0.8761904761904762
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 97.66666666666667,
+    "chosen": {
+      "z3": 106
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 7,
+        "union": 7,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 1,
+        "missing": 1,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 14,
+        "correct_choice": 13,
+        "fixed": {
+          "z3": 13,
+          "cvc5": 6,
+          "yices2": 1
+        },
+        "expected_uniform_random_hits": 6.666666666666667
+      },
+      "one": {
+        "eligible": 8,
+        "correct_choice": 7,
+        "fixed": {
+          "z3": 7,
+          "cvc5": 1,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 2.6666666666666665
+      },
+      "two": {
+        "eligible": 6,
+        "correct_choice": 6,
+        "fixed": {
+          "z3": 6,
+          "cvc5": 5,
+          "yices2": 1
+        },
+        "expected_uniform_random_hits": 4.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 1,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 7,
+        "eligible": 7,
+        "correct_choice": 7,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 7,
+        "choices": {
+          "z3": 7,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 0,
+        "wrong_choice": 1,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 5,
+        "eligible": 5,
+        "correct_choice": 5,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 5,
+        "choices": {
+          "z3": 5,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 91,
+        "eligible": 91,
+        "correct_choice": 91,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 91,
+        "choices": {
+          "z3": 91,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "LassoRanker": {
+        "total": 106,
+        "prediction": {
+          "solved": 104,
+          "union": 105,
+          "missing": 1,
+          "coverage": 0.9904761904761905
+        },
+        "selector": {
+          "solved": 104,
+          "union": 105,
+          "missing": 1,
+          "coverage": 0.9904761904761905
+        },
+        "fixed": [
+          104,
+          97,
+          92
+        ]
+      }
+    },
+    "control": {
+      "solved": 104,
+      "union": 105,
+      "missing": 1,
+      "coverage": 0.9904761904761905
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": 0.0,
+    "winner": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21863,
+    "held_families": [
+      "LassoRanker"
+    ],
+    "different_decisions": 0
+  },
+  "family07": {
+    "total": 7,
+    "prediction": {
+      "solved": 7,
+      "union": 7,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "selector": {
+      "solved": 7,
+      "union": 7,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "outside_union": 0,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 7,
+        "union": 7,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 7,
+        "union": 7,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "yices2": {
+        "solved": 7,
+        "union": 7,
+        "missing": 0,
+        "coverage": 1.0
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 7.0,
+    "chosen": {
+      "z3": 7
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "one": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 7,
+        "eligible": 7,
+        "correct_choice": 7,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 7,
+        "choices": {
+          "z3": 7,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "UltimateAutomizer": {
+        "total": 7,
+        "prediction": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          7,
+          7,
+          7
+        ]
+      }
+    },
+    "control": {
+      "solved": 7,
+      "union": 7,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": null,
+    "winner": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21932,
+    "held_families": [
+      "UltimateAutomizer"
+    ],
+    "different_decisions": 0
+  },
+  "family08": {
+    "total": 32,
+    "prediction": {
+      "solved": 32,
+      "union": 32,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "selector": {
+      "solved": 32,
+      "union": 32,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "outside_union": 0,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 32,
+        "union": 32,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 32,
+        "union": 32,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "yices2": {
+        "solved": 32,
+        "union": 32,
+        "missing": 0,
+        "coverage": 1.0
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 32.0,
+    "chosen": {
+      "z3": 32
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "one": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      },
+      "two": {
+        "eligible": 0,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.0
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 32,
+        "eligible": 32,
+        "correct_choice": 32,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 32,
+        "choices": {
+          "z3": 32,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "UltimateLassoRanker": {
+        "total": 32,
+        "prediction": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          32,
+          32,
+          32
+        ]
+      }
+    },
+    "control": {
+      "solved": 32,
+      "union": 32,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": null,
+    "winner": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21908,
+    "held_families": [
+      "UltimateLassoRanker"
+    ],
+    "different_decisions": 0
+  },
+  "family09": {
+    "total": 177,
+    "prediction": {
+      "solved": 177,
+      "union": 177,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "selector": {
+      "solved": 177,
+      "union": 177,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "outside_union": 0,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 177,
+        "union": 177,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 173,
+        "union": 177,
+        "missing": 4,
+        "coverage": 0.9774011299435028
+      },
+      "yices2": {
+        "solved": 174,
+        "union": 177,
+        "missing": 3,
+        "coverage": 0.9830508474576272
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 174.66666666666666,
+    "chosen": {
+      "z3": 177
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 1,
+        "union": 1,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 6,
+        "correct_choice": 6,
+        "fixed": {
+          "z3": 6,
+          "cvc5": 2,
+          "yices2": 3
+        },
+        "expected_uniform_random_hits": 3.6666666666666665
+      },
+      "one": {
+        "eligible": 1,
+        "correct_choice": 1,
+        "fixed": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        },
+        "expected_uniform_random_hits": 0.3333333333333333
+      },
+      "two": {
+        "eligible": 5,
+        "correct_choice": 5,
+        "fixed": {
+          "z3": 5,
+          "cvc5": 2,
+          "yices2": 3
+        },
+        "expected_uniform_random_hits": 3.3333333333333335
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 1,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 2,
+        "eligible": 2,
+        "correct_choice": 2,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 2,
+        "choices": {
+          "z3": 2,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 3,
+        "eligible": 3,
+        "correct_choice": 3,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 3,
+        "choices": {
+          "z3": 3,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 171,
+        "eligible": 171,
+        "correct_choice": 171,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 171,
+        "choices": {
+          "z3": 171,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "calypto": {
+        "total": 177,
+        "prediction": {
+          "solved": 177,
+          "union": 177,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 177,
+          "union": 177,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          177,
+          173,
+          174
+        ]
+      }
+    },
+    "control": {
+      "solved": 177,
+      "union": 177,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": null,
+    "winner": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster24",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21801,
+    "held_families": [
+      "calypto"
+    ],
+    "different_decisions": 0
+  },
+  "family10": {
+    "total": 167,
+    "prediction": {
+      "solved": 102,
+      "union": 121,
+      "missing": 19,
+      "coverage": 0.8429752066115702
+    },
+    "selector": {
+      "solved": 102,
+      "union": 121,
+      "missing": 19,
+      "coverage": 0.8429752066115702
+    },
+    "outside_union": 46,
+    "membership_gained_over_best_fixed": 4,
+    "membership_lost_to_best_fixed": 15,
+    "best_fixed": "yices2",
+    "fixed": {
+      "z3": {
+        "solved": 102,
+        "union": 121,
+        "missing": 19,
+        "coverage": 0.8429752066115702
+      },
+      "cvc5": {
+        "solved": 89,
+        "union": 121,
+        "missing": 32,
+        "coverage": 0.7355371900826446
+      },
+      "yices2": {
+        "solved": 113,
+        "union": 121,
+        "missing": 8,
+        "coverage": 0.9338842975206612
+      }
+    },
+    "gained_over_best_fixed": 4,
+    "lost_to_best_fixed": 15,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 101.33333333333333,
+    "chosen": {
+      "z3": 167
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 4,
+        "missing": 4,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 8,
+        "missing": 8,
+        "coverage": 0.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 47,
+        "correct_choice": 28,
+        "fixed": {
+          "z3": 28,
+          "cvc5": 15,
+          "yices2": 39
+        },
+        "expected_uniform_random_hits": 27.333333333333332
+      },
+      "one": {
+        "eligible": 12,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 4,
+          "yices2": 8
+        },
+        "expected_uniform_random_hits": 4.0
+      },
+      "two": {
+        "eligible": 35,
+        "correct_choice": 28,
+        "fixed": {
+          "z3": 28,
+          "cvc5": 11,
+          "yices2": 31
+        },
+        "expected_uniform_random_hits": 23.333333333333332
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 46,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 46,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 4,
+        "eligible": 4,
+        "correct_choice": 0,
+        "wrong_choice": 4,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 4,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 4,
+        "eligible": 4,
+        "correct_choice": 4,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 4,
+        "choices": {
+          "z3": 4,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 8,
+        "eligible": 8,
+        "correct_choice": 0,
+        "wrong_choice": 8,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 8,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 24,
+        "eligible": 24,
+        "correct_choice": 24,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 24,
+        "choices": {
+          "z3": 24,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 7,
+        "eligible": 7,
+        "correct_choice": 0,
+        "wrong_choice": 7,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 7,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 74,
+        "eligible": 74,
+        "correct_choice": 74,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 74,
+        "choices": {
+          "z3": 74,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "leipzig": {
+        "total": 167,
+        "prediction": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "selector": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "fixed": [
+          102,
+          89,
+          113
+        ]
+      }
+    },
+    "control": {
+      "solved": 102,
+      "union": 121,
+      "missing": 19,
+      "coverage": 0.8429752066115702
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": 0.0,
+    "winner": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "cluster64",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21775,
+    "held_families": [
+      "leipzig"
+    ],
+    "different_decisions": 0
+  },
+  "family11": {
+    "total": 186,
+    "prediction": {
+      "solved": 10,
+      "union": 17,
+      "missing": 7,
+      "coverage": 0.5882352941176471
+    },
+    "selector": {
+      "solved": 10,
+      "union": 17,
+      "missing": 7,
+      "coverage": 0.5882352941176471
+    },
+    "outside_union": 169,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 6,
+    "best_fixed": "cvc5",
+    "fixed": {
+      "z3": {
+        "solved": 10,
+        "union": 17,
+        "missing": 7,
+        "coverage": 0.5882352941176471
+      },
+      "cvc5": {
+        "solved": 16,
+        "union": 17,
+        "missing": 1,
+        "coverage": 0.9411764705882353
+      },
+      "yices2": {
+        "solved": 10,
+        "union": 17,
+        "missing": 7,
+        "coverage": 0.5882352941176471
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 6,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 12.0,
+    "chosen": {
+      "z3": 184,
+      "yices2": 2
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 0,
+        "union": 0,
+        "missing": 0,
+        "coverage": null
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 3,
+        "missing": 3,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 1,
+        "missing": 1,
+        "coverage": 0.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 11,
+        "correct_choice": 4,
+        "fixed": {
+          "z3": 4,
+          "cvc5": 10,
+          "yices2": 4
+        },
+        "expected_uniform_random_hits": 6.0
+      },
+      "one": {
+        "eligible": 4,
+        "correct_choice": 0,
+        "fixed": {
+          "z3": 0,
+          "cvc5": 3,
+          "yices2": 1
+        },
+        "expected_uniform_random_hits": 1.3333333333333333
+      },
+      "two": {
+        "eligible": 7,
+        "correct_choice": 4,
+        "fixed": {
+          "z3": 4,
+          "cvc5": 7,
+          "yices2": 3
+        },
+        "expected_uniform_random_hits": 4.666666666666667
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 169,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 167,
+          "cvc5": 0,
+          "yices2": 2
+        }
+      },
+      "z3": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 3,
+        "eligible": 3,
+        "correct_choice": 0,
+        "wrong_choice": 3,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 3,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 4,
+        "eligible": 4,
+        "correct_choice": 4,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 4,
+        "choices": {
+          "z3": 4,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 1,
+        "eligible": 1,
+        "correct_choice": 0,
+        "wrong_choice": 1,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 0,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 0,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 3,
+        "eligible": 3,
+        "correct_choice": 0,
+        "wrong_choice": 3,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 3,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 6,
+        "eligible": 6,
+        "correct_choice": 6,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 6,
+        "choices": {
+          "z3": 6,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "mcm": {
+        "total": 186,
+        "prediction": {
+          "solved": 10,
+          "union": 17,
+          "missing": 7,
+          "coverage": 0.5882352941176471
+        },
+        "selector": {
+          "solved": 10,
+          "union": 17,
+          "missing": 7,
+          "coverage": 0.5882352941176471
+        },
+        "fixed": [
+          10,
+          16,
+          10
+        ]
+      }
+    },
+    "control": {
+      "solved": 10,
+      "union": 17,
+      "missing": 7,
+      "coverage": 0.5882352941176471
+    },
+    "gained_over_control": 0,
+    "lost_to_control": 0,
+    "net_over_control": 0,
+    "fraction_of_control_gap_closed": 0.0,
+    "winner": [
+      "local",
+      "",
+      32,
+      1.5,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "extra",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 21753,
+    "held_families": [
+      "mcm"
+    ],
+    "different_decisions": 86
+  },
+  "five_families": {
+    "total": 22091,
+    "prediction": {
+      "solved": 15914,
+      "union": 17266,
+      "missing": 1352,
+      "coverage": 0.9216958183713657
+    },
+    "selector": {
+      "solved": 15914,
+      "union": 17266,
+      "missing": 1352,
+      "coverage": 0.9216958183713657
+    },
+    "outside_union": 4825,
+    "membership_gained_over_best_fixed": 0,
+    "membership_lost_to_best_fixed": 0,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 15914,
+        "union": 17266,
+        "missing": 1352,
+        "coverage": 0.9216958183713657
+      },
+      "cvc5": {
+        "solved": 10901,
+        "union": 17266,
+        "missing": 6365,
+        "coverage": 0.6313564230279162
+      },
+      "yices2": {
+        "solved": 15433,
+        "union": 17266,
+        "missing": 1833,
+        "coverage": 0.8938375999073324
+      }
+    },
+    "gained_over_best_fixed": 0,
+    "lost_to_best_fixed": 0,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 14082.666666666666,
+    "chosen": {
+      "z3": 22091
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 1181,
+        "union": 1181,
+        "missing": 0,
+        "coverage": 1.0
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 159,
+        "missing": 159,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 0,
+        "union": 881,
+        "missing": 881,
+        "coverage": 0.0
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 7329,
+        "correct_choice": 5977,
+        "fixed": {
+          "z3": 5977,
+          "cvc5": 964,
+          "yices2": 5496
+        },
+        "expected_uniform_random_hits": 4145.666666666667
+      },
+      "one": {
+        "eligible": 2221,
+        "correct_choice": 1181,
+        "fixed": {
+          "z3": 1181,
+          "cvc5": 159,
+          "yices2": 881
+        },
+        "expected_uniform_random_hits": 740.3333333333334
+      },
+      "two": {
+        "eligible": 5108,
+        "correct_choice": 4796,
+        "fixed": {
+          "z3": 4796,
+          "cvc5": 805,
+          "yices2": 4615
+        },
+        "expected_uniform_random_hits": 3405.3333333333335
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 4825,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 4825,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3": {
+        "instances": 1181,
+        "eligible": 1181,
+        "correct_choice": 1181,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 1181,
+        "choices": {
+          "z3": 1181,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5": {
+        "instances": 159,
+        "eligible": 159,
+        "correct_choice": 0,
+        "wrong_choice": 159,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 159,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5": {
+        "instances": 493,
+        "eligible": 493,
+        "correct_choice": 493,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 493,
+        "choices": {
+          "z3": 493,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "yices2": {
+        "instances": 881,
+        "eligible": 881,
+        "correct_choice": 0,
+        "wrong_choice": 881,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 881,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|yices2": {
+        "instances": 4303,
+        "eligible": 4303,
+        "correct_choice": 4303,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 4303,
+        "choices": {
+          "z3": 4303,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 312,
+        "eligible": 312,
+        "correct_choice": 0,
+        "wrong_choice": 312,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 312,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 9937,
+        "eligible": 9937,
+        "correct_choice": 9937,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 9937,
+        "choices": {
+          "z3": 9937,
+          "cvc5": 0,
+          "yices2": 0
+        }
+      }
+    },
+    "families": {
+      "20170427-VeryMax": {
+        "total": 20790,
+        "prediction": {
+          "solved": 15703,
+          "union": 16866,
+          "missing": 1163,
+          "coverage": 0.9310447053243212
+        },
+        "selector": {
+          "solved": 15703,
+          "union": 16866,
+          "missing": 1163,
+          "coverage": 0.9310447053243212
+        },
+        "fixed": [
+          15703,
+          10587,
+          15165
+        ]
+      },
+      "20220315-MathProblems": {
+        "total": 1100,
+        "prediction": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "selector": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "fixed": [
+          75,
+          192,
+          123
+        ]
+      },
+      "LCTES": {
+        "total": 2,
+        "prediction": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          2,
+          1,
+          0
+        ]
+      },
+      "UltimateLassoRanker": {
+        "total": 32,
+        "prediction": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          32,
+          32,
+          32
+        ]
+      },
+      "leipzig": {
+        "total": 167,
+        "prediction": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "selector": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "fixed": [
+          102,
+          89,
+          113
+        ]
+      }
+    },
+    "control": {
+      "solved": 15085,
+      "union": 17266,
+      "missing": 2181,
+      "coverage": 0.8736823815591336
+    },
+    "gained_over_control": 1546,
+    "lost_to_control": 717,
+    "net_over_control": 829,
+    "fraction_of_control_gap_closed": 0.38010087116001834,
+    "winner": [
+      "prior",
+      "",
+      128,
+      0.0,
+      null,
+      0
+    ],
+    "control_model": [
+      "baseline",
+      "extra",
+      0,
+      0.0,
+      null,
+      0
+    ],
+    "training_formulas": 2866,
+    "held_families": [
+      "20170427-VeryMax",
+      "20220315-MathProblems",
+      "LCTES",
+      "UltimateLassoRanker",
+      "leipzig"
+    ],
+    "different_decisions": 12074
+  },
+  "combined": {
+    "total": 25358,
+    "prediction": {
+      "solved": 18290,
+      "union": 20320,
+      "missing": 2030,
+      "coverage": 0.9000984251968503
+    },
+    "selector": {
+      "solved": 18290,
+      "union": 20320,
+      "missing": 2030,
+      "coverage": 0.9000984251968503
+    },
+    "outside_union": 5038,
+    "membership_gained_over_best_fixed": 1130,
+    "membership_lost_to_best_fixed": 1701,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 18861,
+        "union": 20320,
+        "missing": 1459,
+        "coverage": 0.9281988188976378
+      },
+      "cvc5": {
+        "solved": 13484,
+        "union": 20320,
+        "missing": 6836,
+        "coverage": 0.6635826771653544
+      },
+      "yices2": {
+        "solved": 18387,
+        "union": 20320,
+        "missing": 1933,
+        "coverage": 0.9048720472440945
+      }
+    },
+    "gained_over_best_fixed": 1130,
+    "lost_to_best_fixed": 1701,
+    "lost_to_overhead": 0,
+    "expected_uniform_random_solved": 16910.666666666668,
+    "chosen": {
+      "yices2": 21070,
+      "z3": 4288
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 30,
+        "union": 1222,
+        "missing": 1192,
+        "coverage": 0.024549918166939442
+      },
+      "cvc5": {
+        "solved": 0,
+        "union": 165,
+        "missing": 165,
+        "coverage": 0.0
+      },
+      "yices2": {
+        "solved": 842,
+        "union": 944,
+        "missing": 102,
+        "coverage": 0.8919491525423728
+      }
+    },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 7897,
+        "correct_choice": 5867,
+        "fixed": {
+          "z3": 6438,
+          "cvc5": 1061,
+          "yices2": 5964
+        },
+        "expected_uniform_random_hits": 4487.666666666667
+      },
+      "one": {
+        "eligible": 2331,
+        "correct_choice": 872,
+        "fixed": {
+          "z3": 1222,
+          "cvc5": 165,
+          "yices2": 944
+        },
+        "expected_uniform_random_hits": 777.0
+      },
+      "two": {
+        "eligible": 5566,
+        "correct_choice": 4995,
+        "fixed": {
+          "z3": 5216,
+          "cvc5": 896,
+          "yices2": 5020
+        },
+        "expected_uniform_random_hits": 3710.6666666666665
+      }
+    },
+    "by_solvable_set": {
+      "none": {
+        "instances": 5038,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 1093,
+          "cvc5": 0,
+          "yices2": 3945
+        }
+      },
+      "z3": {
+        "instances": 1222,
+        "eligible": 1222,
+        "correct_choice": 30,
+        "wrong_choice": 1192,
+        "solved_within_shared_budget": 30,
+        "choices": {
+          "z3": 30,
+          "cvc5": 0,
+          "yices2": 1192
+        }
+      },
+      "cvc5": {
+        "instances": 165,
+        "eligible": 165,
+        "correct_choice": 0,
+        "wrong_choice": 165,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 132,
+          "cvc5": 0,
+          "yices2": 33
+        }
+      },
+      "z3|cvc5": {
+        "instances": 546,
+        "eligible": 546,
+        "correct_choice": 37,
+        "wrong_choice": 509,
+        "solved_within_shared_budget": 37,
+        "choices": {
+          "z3": 37,
+          "cvc5": 0,
+          "yices2": 509
+        }
+      },
+      "yices2": {
+        "instances": 944,
+        "eligible": 944,
+        "correct_choice": 842,
+        "wrong_choice": 102,
+        "solved_within_shared_budget": 842,
+        "choices": {
+          "z3": 102,
+          "cvc5": 0,
+          "yices2": 842
+        }
+      },
+      "z3|yices2": {
+        "instances": 4670,
+        "eligible": 4670,
+        "correct_choice": 4670,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 4670,
+        "choices": {
+          "z3": 410,
+          "cvc5": 0,
+          "yices2": 4260
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 350,
+        "eligible": 350,
+        "correct_choice": 288,
+        "wrong_choice": 62,
+        "solved_within_shared_budget": 288,
+        "choices": {
+          "z3": 62,
+          "cvc5": 0,
+          "yices2": 288
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 12423,
+        "eligible": 12423,
+        "correct_choice": 12423,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 12423,
+        "choices": {
+          "z3": 2422,
+          "cvc5": 0,
+          "yices2": 10001
+        }
+      }
+    },
+    "families": {
+      "20170427-VeryMax": {
+        "total": 20790,
+        "prediction": {
+          "solved": 15165,
+          "union": 16866,
+          "missing": 1701,
+          "coverage": 0.8991462113127001
+        },
+        "selector": {
+          "solved": 15165,
+          "union": 16866,
+          "missing": 1701,
+          "coverage": 0.8991462113127001
+        },
+        "fixed": [
+          15703,
+          10587,
+          15165
+        ]
+      },
+      "2019-ezsmt": {
+        "total": 8,
+        "prediction": {
+          "solved": 8,
+          "union": 8,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 8,
+          "union": 8,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          8,
+          8,
+          8
+        ]
+      },
+      "20210219-Dartagnan": {
+        "total": 374,
+        "prediction": {
+          "solved": 320,
+          "union": 354,
+          "missing": 34,
+          "coverage": 0.903954802259887
+        },
+        "selector": {
+          "solved": 320,
+          "union": 354,
+          "missing": 34,
+          "coverage": 0.903954802259887
+        },
+        "fixed": [
+          353,
+          339,
+          313
+        ]
+      },
+      "20220315-MathProblems": {
+        "total": 1100,
+        "prediction": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "selector": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "fixed": [
+          75,
+          192,
+          123
+        ]
+      },
+      "AProVE": {
+        "total": 2409,
+        "prediction": {
+          "solved": 2288,
+          "union": 2386,
+          "missing": 98,
+          "coverage": 0.9589270746018441
+        },
+        "selector": {
+          "solved": 2288,
+          "union": 2386,
+          "missing": 98,
+          "coverage": 0.9589270746018441
+        },
+        "fixed": [
+          2288,
+          1943,
+          2350
+        ]
+      },
+      "LCTES": {
+        "total": 2,
+        "prediction": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 2,
+          "union": 2,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          2,
+          1,
+          0
+        ]
+      },
+      "LassoRanker": {
+        "total": 106,
+        "prediction": {
+          "solved": 104,
+          "union": 105,
+          "missing": 1,
+          "coverage": 0.9904761904761905
+        },
+        "selector": {
+          "solved": 104,
+          "union": 105,
+          "missing": 1,
+          "coverage": 0.9904761904761905
+        },
+        "fixed": [
+          104,
+          97,
+          92
+        ]
+      },
+      "UltimateAutomizer": {
+        "total": 7,
+        "prediction": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 7,
+          "union": 7,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          7,
+          7,
+          7
+        ]
+      },
+      "UltimateLassoRanker": {
+        "total": 32,
+        "prediction": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          32,
+          32,
+          32
+        ]
+      },
+      "calypto": {
+        "total": 177,
+        "prediction": {
+          "solved": 177,
+          "union": 177,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "selector": {
+          "solved": 177,
+          "union": 177,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          177,
+          173,
+          174
+        ]
+      },
+      "leipzig": {
+        "total": 167,
+        "prediction": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "selector": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "fixed": [
+          102,
+          89,
+          113
+        ]
+      },
+      "mcm": {
+        "total": 186,
+        "prediction": {
+          "solved": 10,
+          "union": 17,
+          "missing": 7,
+          "coverage": 0.5882352941176471
+        },
+        "selector": {
+          "solved": 10,
+          "union": 17,
+          "missing": 7,
+          "coverage": 0.5882352941176471
+        },
+        "fixed": [
+          10,
+          16,
+          10
+        ]
+      }
+    },
+    "control": {
+      "solved": 18361,
+      "union": 20320,
+      "missing": 1959,
+      "coverage": 0.9035925196850394
+    },
+    "gained_over_control": 1517,
+    "lost_to_control": 1588,
+    "net_over_control": -71,
+    "fraction_of_control_gap_closed": -0.03624298111281266,
+    "program_intervals_at_observed_family_mix": {
+      "programs": 1621,
+      "repetitions": 10000,
+      "used": 10000,
+      "seed": 2027,
+      "stratified_by": "cohort",
+      "estimates": {
+        "coverage_pct": {
+          "observed": 90.00984251968504,
+          "lower": 87.29503824611791,
+          "upper": 92.25067954644908
+        },
+        "net_over_best_fixed_pp": {
+          "observed": -2.8100393700787403,
+          "lower": -4.718877982705439,
+          "upper": -1.1835135840527589
+        },
+        "net_over_z3_pp": {
+          "observed": -2.8100393700787403,
+          "lower": -4.718877982705439,
+          "upper": -1.1794114845785604
+        },
+        "net_over_cvc5_pp": {
+          "observed": 23.651574803149607,
+          "lower": 18.73906428838007,
+          "upper": 28.84660137702145
+        },
+        "net_over_yices2_pp": {
+          "observed": -0.47736220472440943,
+          "lower": -0.9081670945523806,
+          "upper": -0.21438946671131193
+        },
+        "net_over_control_pp": {
+          "observed": -0.3494094488188976,
+          "lower": -2.309479861742528,
+          "upper": 1.4587507199007959
+        }
+      }
+    },
+    "whole_family_intervals": {
+      "programs": 12,
+      "repetitions": 10000,
+      "used": 10000,
+      "seed": 2027,
+      "stratified_by": "cohort",
+      "estimates": {
+        "coverage_pct": {
+          "observed": 90.00984251968504,
+          "lower": 69.41327415644864,
+          "upper": 95.62932389917505
+        },
+        "net_over_best_fixed_pp": {
+          "observed": -2.8100393700787403,
+          "lower": -17.738746892879455,
+          "upper": -1.6073061678919722
+        },
+        "net_over_z3_pp": {
+          "observed": -2.8100393700787403,
+          "lower": -4.567870530565167,
+          "upper": 0.0
+        },
+        "net_over_cvc5_pp": {
+          "observed": 23.651574803149607,
+          "lower": -17.738746892879455,
+          "upper": 26.575057553024596
+        },
+        "net_over_yices2_pp": {
+          "observed": -0.47736220472440943,
+          "lower": -6.8025624749720786,
+          "upper": 0.34003290632585365
+        },
+        "net_over_control_pp": {
+          "observed": -0.3494094488188976,
+          "lower": -4.567870530565167,
+          "upper": 0.0
+        }
+      }
+    },
+    "different_decisions": 20836
+  }
+}

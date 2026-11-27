@@ -1,0 +1,7 @@
+{
+  "instances": 32,
+  "choices": {
+    "z3": 32
+  },
+  "freeze_sha256": "10513f74ba1566cdd229159fe654f069d934228c14fccd174dc78745acacf17b"
+}
