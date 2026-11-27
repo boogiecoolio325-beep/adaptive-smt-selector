@@ -1,0 +1,50 @@
+{
+  "new_query": {
+    "formulas": 1024,
+    "programs": 260,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 260
+  },
+  "new_session": {
+    "formulas": 1436,
+    "programs": 181,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 0
+  },
+  "published_2026": {
+    "formulas": 1329,
+    "programs": 379,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 319
+  },
+  "unseen_program": {
+    "formulas": 1024,
+    "programs": 635,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 0
+  }
+}
