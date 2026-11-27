@@ -1,0 +1,69 @@
+{
+  "dataset_sha256": "54d45f13e59890fbe662b3a1cc0ef2376fae9fdd83bfd55aaa1cd726d3175b43",
+  "model_sha256": "6be2a60ebb66d998304a772b537ef02f136371c27fcae60fdf94326161eebb08",
+  "seed": 2025,
+  "instances": 12278,
+  "features": 38,
+  "solvers": [
+    "Z3-alpha-base",
+    "cvc5",
+    "Yices2"
+  ],
+  "limit_s": 1200.0,
+  "development_families": [
+    "20170427-VeryMax",
+    "2019-ezsmt",
+    "20230321-UltimateAutomizerSvcomp2023",
+    "20230328-sqrtmodinv-hoenicke",
+    "20250331-elster",
+    "LassoRanker",
+    "UltimateAutomizer",
+    "UltimateLassoRanker",
+    "calypto",
+    "leipzig"
+  ],
+  "development_n": 10689,
+  "test_families": [
+    "20210219-Dartagnan",
+    "20220315-MathProblems",
+    "AProVE",
+    "mcm"
+  ],
+  "test_n": 1589,
+  "excluded_development_duplicates": 0,
+  "model": "DecisionTree",
+  "configs": {
+    "DecisionTree": {
+      "model": "DecisionTree",
+      "weight_power": 1.0,
+      "shrink": 0.25,
+      "macro_family_par2_s": 632.0085693892031,
+      "pooled_par2_s": 474.99537053647873
+    },
+    "RandomForest": {
+      "model": "RandomForest",
+      "weight_power": 0.5,
+      "shrink": 0.5,
+      "macro_family_par2_s": 644.226252392675,
+      "pooled_par2_s": 593.926039122057
+    },
+    "XGBoost": {
+      "model": "XGBoost",
+      "weight_power": 0.0,
+      "shrink": 0.5,
+      "macro_family_par2_s": 651.454137588322,
+      "pooled_par2_s": 580.4918250353818
+    },
+    "MLP": {
+      "model": "MLP",
+      "weight_power": 0.5,
+      "shrink": 0.5,
+      "macro_family_par2_s": 675.2974623905403,
+      "pooled_par2_s": 836.4210200564353
+    }
+  },
+  "probe": [
+    "Yices2",
+    5
+  ]
+}

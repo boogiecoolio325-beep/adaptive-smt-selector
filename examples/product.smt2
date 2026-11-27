@@ -1,0 +1,5 @@
+(set-logic QF_NIA)
+(declare-const x Int)
+(declare-const y Int)
+(assert (and (> x 1) (> y 1) (= (* x y) 35)))
+(check-sat)

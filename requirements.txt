@@ -1,0 +1,9 @@
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+xgboost-cpu==3.0.5
+matplotlib==3.10.3
+joblib==1.5.2
+threadpoolctl==3.6.0
+z3-solver==4.15.3.0
+ijson==3.4.0.post0
