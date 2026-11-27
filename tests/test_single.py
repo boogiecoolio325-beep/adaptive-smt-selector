@@ -14,6 +14,44 @@ from smtselect.coverage.standalone import SOLVERS
 
 
 class SingleEngineTests(unittest.TestCase):
+    def test_released_2026_hits_and_live_launches_match_the_per_instance_records(self):
+        from smtselect.coverage.single_features import DIR
+        from smtselect.coverage.standalone import DIR as reference_dir, LIMIT
+        from smtselect.study.data import read_table
+
+        trials = read_table(reference_dir / "reference.csv.gz")
+        candidates = {r["instance"]: {} for r in trials}
+        for r in trials:
+            observed = candidates[r["instance"]]
+            self.assertNotIn(r["solver"], observed)
+            observed[r["solver"]] = r["status"] in ("sat", "unsat") and float(r["seconds"]) <= LIMIT
+        self.assertTrue(all(set(s) == set(SOLVERS) for s in candidates.values()))
+        union = {k for k, results in candidates.items() if any(results.values())}
+        deployment = json.loads((DIR / "deployment.json").read_text())
+        for role in ("primary", "unseen_program"):
+            path = DIR / deployment[role]["profile"]
+            selected = read_table(path / "predictions.csv.gz")
+            choices = {r["instance"]: r["solver"] for r in selected}
+            self.assertEqual(len(choices), len(selected))
+            self.assertEqual(choices.keys(), candidates.keys())
+            correct = sum(candidates[k][s] for k, s in choices.items())
+            result = json.loads((path / "results.json").read_text())["1200"]
+            prediction = result["prediction"]
+            self.assertEqual((correct, len(union)), (prediction["solved"], prediction["union"]))
+            if role == "primary":
+                live = read_table(path / "live.csv.gz")
+                self.assertEqual(len(live), len(choices))
+                self.assertEqual({r["instance"]: r["solver"] for r in live}, choices)
+                self.assertTrue(all(int(r["launched"]) in (0, 1) for r in live))
+                actual = {
+                    r["instance"] for r in live
+                    if r["answer"] in ("sat", "unsat") and float(r["elapsed_s"]) <= LIMIT
+                }
+                report = json.loads((path / "live_results.json").read_text())
+                self.assertEqual(sum(int(r["launched"]) for r in live), report["launches"])
+                self.assertEqual(len(actual & union), report["selector"]["solved"])
+                self.assertEqual(len(actual - union), report["successes_outside_reference"])
+
     def test_each_resample_compares_against_its_own_strongest_fixed_solver(self):
         from smtselect.coverage.paired_intervals import coverage_stats
 

@@ -22,7 +22,24 @@
 
 另一个模型把测试清单中的所有源程序都从训练中剔除。在剩余的 851 个同版本历史实例中，253 个有完整的 1200 秒记录。该条件下，开发验证选择用这 253 题的成功集合直接训练极端随机树，命中 189/195，对应的逐折固定策略命中 180/195。两个模型测试的都是同一批 12 个家族、379 个源程序的 1,329 道新公式。两个方案的训练与测试在路径、公式内容、规范形式、结构指纹和匿名图指纹上均无交叉。默认方案的同版本历史数据与测试共享 277 个源程序，完全隔离方案共享 0 个。[默认方案训练清单核查](window_temporal/isolation.json) · [源程序隔离核查](window_cold/isolation.json) · [分时限训练方法](../matched/WINDOWS.md)
 
+源程序组依据各数据集的文件命名规则辨认。例如，同一 VeryMax 程序产生的多个证明义务归为一组。缺少可辨认源程序编号的家族整体归入一组。组名用于划分与审计，预测只读取公式结构。[源程序分组规则](../../../smtselect/coverage/temporal.py)
+
 同时冻结的研究对照里，成对模型在默认历史条件下覆盖 1,072/1,108，加入变量关联特征的模型在源程序隔离条件下覆盖 1,050/1,108。两者在各自历史开发验证中的命中数均低于已部署模型，正式成绩沿用事先的开发集选择。[候选比较与选择记录](deployment.json) · [成对模型的测试成绩](pair_gate_temporal/results.json) · [变量关联特征的测试成绩](incidence_cold/results.json)
+
+### 默认策略从原始输入实际求解
+
+独立于建立参考并集的三方运行，在同一服务器上让默认模型重新读取每个原始文件，做预处理、选型并执行。每题的特征提取、预测和所选求解器共用 1200 秒，进程启动前已加载模型与可复用的特征模块。1,329 个输入产生 1,329 次求解器启动，每个输入恰好一次，全部选择与冻结记录一致。预处理和预测用时的中位数为 0.177 秒，95% 分位数为 1.142 秒。[逐题选择、启动数量与运行耗时](window_temporal/live.csv.gz) · [运行机器和资源](window_temporal/live_machine.json)
+
+| 实际运行 | 参考并集内解出 | 全部 1,329 题中解出 | 已解题平均耗时（秒） | 全部题平均 PAR-2（秒） |
+|---|---:|---:|---:|---:|
+| 默认单选 | **1,064 / 1,108** | **1,066** | 15.94 | **487.73** |
+| 固定 Z3 | 1,022 / 1,108 | 1,022 | 34.57 | 580.99 |
+| 固定 Yices2 | 1,013 / 1,108 | 1,013 | 10.35 | 578.54 |
+| 固定 cvc5 | 731 / 1,108 | 731 | 64.82 | 1,115.56 |
+
+实际覆盖参考并集的 **96.03%**。相对固定 Z3，补回 64 题，丢失 22 题，净增 42 题。冻结预测命中的 1,066 题有 2 题在重跑时超时。另外 2 题在三路参考测量中均超时，单选实跑分别由 Z3、cvc5 给出 UNSAT、SAT，均与官方记录一致。表中 PAR-2 对未解题计 2,400 秒，已解题按实际墙钟时间计入。[逐项实求统计](window_temporal/live_results.json) · [三方参考运行](../standalone/reference.csv.gz)
+
+![2026 年实求累计解出数和耗时](window_temporal/cactus.png)
 
 ## CAV 2025 的 300 秒实验
 
@@ -83,6 +100,15 @@
 .venv/bin/python -m smtselect --coverage single_program --run examples/commands-cav25.json examples/product.smt2
 .venv/bin/python -m smtselect.coverage.single_score score --source single_family single_program
 .venv/bin/python -m smtselect.coverage.single_audit --source single_family single_program
+```
+
+若要在自己的 Linux 机器重新实跑 2026 测试，可在独立工作副本中执行以下命令。第一条按竞赛清单从带散列校验的原始归档提取公式。实求命令从中核对全部 1,329 个测试输入，`--workers` 控制可同时处理多少道独立题，每道题各用一个核。逐题记录会写入该工作副本，缓存支持续跑。[归档与下载散列](../../../smtselect/data.py) · [单选实跑与计分实现](../../../smtselect/coverage/single_live.py)
+
+```bash
+.venv/bin/python -m smtselect.data --year 2026 --cache .cache/nia-source --output .cache/nia-source/table.csv.gz
+.venv/bin/python -m smtselect.coverage.install_solvers
+.venv/bin/python -m smtselect.coverage.single_live measure --source primary --formulas .cache/nia-source/QF_NIA --bins .cache/solvers-2026/z3 .cache/solvers-2026/cvc5 .cache/solvers-2026/yices2 --cache .cache/actual-runs --workers 4
+.venv/bin/python -m smtselect.coverage.single_live score --source primary
 ```
 
 严格复现 CAV 实求需要将命令表中的程序名指向 Figure 6 对应版本。单选成绩的复算使用随仓提供的逐实例数据。重新提取和训练可先解开 CAV 归档中的三份 logs/nia/*.json.zst 与原始 QF_NIA，按下列命令指定当前及历史公式目录。新的机器实测开销会影响贴近截止时间的题。[CAV 二进制构建说明](https://zenodo.org/records/15518230) · [2024 历史公式](https://zenodo.org/records/11061097)
