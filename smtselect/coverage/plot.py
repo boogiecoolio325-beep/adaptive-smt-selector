@@ -61,6 +61,12 @@ def points():
         if (ROOT / filename / "results.json").exists():
             d = load(filename + "/results.json")[str(cap)]
             add(name, d["selector"]["solved"], d["fixed"][d["best_fixed"]]["solved"], d["selector"]["union"])
+    if (ROOT / "single/program_folds.json").exists():
+        d = load("single/program_folds.json")["combined"]
+        add(
+            "Single engine · all CAV programs, four outer folds",
+            d["selector"]["solved"], d["fixed"][d["best_fixed"]]["solved"], d["selector"]["union"],
+        )
     deployed = ROOT / "single/deployment.json"
     if deployed.exists():
         name = json.loads(deployed.read_text())["primary"]["profile"]

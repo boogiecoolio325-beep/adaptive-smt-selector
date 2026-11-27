@@ -20,6 +20,8 @@ def plot():
         ("single_program", 300, "CAV · held-out source programs"),
         ("single_family", 300, "CAV · held-out benchmark families"),
     ]
+    if (DIR / "program_folds.json").exists():
+        panels[0] = ("program_folds", 300, "CAV · all source programs, four outer folds")
     if primary.exists():
         item = json.loads(primary.read_text())
         additions = [
@@ -36,7 +38,10 @@ def plot():
         squeeze=False,
     )
     for ax, (profile, budget, title) in zip(group.flat, panels):
-        r = json.loads((DIR / profile / "results.json").read_text())[str(budget)]
+        if profile == "program_folds":
+            r = json.loads((DIR / "program_folds.json").read_text())["combined"]
+        else:
+            r = json.loads((DIR / profile / "results.json").read_text())[str(budget)]
         exact = r["by_solvable_set"]
         n = np.array([exact[k]["instances"] for k in SETS])
         right = np.array([exact[k]["correct_choice"] for k in SETS])

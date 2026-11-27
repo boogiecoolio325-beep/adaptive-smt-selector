@@ -207,7 +207,9 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=96)
     args = p.parse_args()
     if args.source in ("primary", "unseen_program"):
-        args.source = json.loads((DIR / "deployment.json").read_text())[args.source]["profile"]
+        from .deployment import deployed_profile
+
+        args.source = deployed_profile(args.source)
     if args.stage == "measure":
         measure(args.source, args.formulas, args.bins, args.cache, args.workers)
     else:

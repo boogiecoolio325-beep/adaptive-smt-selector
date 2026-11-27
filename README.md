@@ -18,12 +18,13 @@
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m smtselect examples/product.smt2
-.venv/bin/python -m smtselect --coverage temporal26 --run examples/commands.json examples/product.smt2
+.venv/bin/python -m smtselect.coverage.install_solvers
+.venv/bin/python -m smtselect --run .cache/solvers-2026/commands.json examples/product.smt2
 .venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
 .venv/bin/python -m smtselect --coverage rewrite --run examples/commands-fastest-local.json examples/product.smt2
 ```
 
-只预测时无需安装外部求解器。使用 `--run` 时将配置中的命令指向对应版本，程序把实际输入文件追加到参数数组末尾。带斜杠的命令相对路径以配置文件所在目录为起点。[本机 5 秒命令表](examples/commands-fastest-local.json) · [2026 二进制的单配置命令表](examples/commands.json)
+只预测时无需安装外部求解器。在 x86-64 Linux 上执行安装命令会从作者公开的 SMT-COMP 归档提取经过 SHA-256 核对的三个二进制，并在项目缓存中生成命令表，自带逐进程 4 GiB 地址空间上限。已经下载的相同版本可重复使用。若使用自己的求解器安装，可按示例指定可执行文件和参数，程序把实际输入路径追加到参数数组末尾。[安装与校验实现](smtselect/coverage/install_solvers.py) · [2026 单配置命令表](examples/commands.json)
 
 ## 其他实验记录
 

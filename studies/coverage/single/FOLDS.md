@@ -16,6 +16,17 @@
 
 在只有一到两个候选能解的 7,897 道题上，模型命中 7,099 道，Z3 命中 6,438 道，随机期望 4,487.67 道。仅一方能解时，模型分别命中 Z3 的 1,032/1,222、cvc5 的 0/165、Yices2 的 646/944。只有 Z3 和 cvc5 能解时，模型命中 498/546。选择是根据公式计算的，模型未学会识别这一历史版本中 cvc5 的独解题。[逐成功集合统计](program_folds.json)
 
+| 300 秒内实际可解的候选 | 选了 Z3 | 选了 cvc5 | 选了 Yices2 | 命中 / 有解 |
+|---|---:|---:|---:|---:|
+| 仅 Z3 | 1,032 | 0 | 190 | 1,032 / 1,222 |
+| 仅 cvc5 | 27 | 0 | 138 | 0 / 165 |
+| 仅 Yices2 | 298 | 0 | 646 | 646 / 944 |
+| Z3、cvc5 | 491 | 7 | 48 | 498 / 546 |
+| Z3、Yices2 | 3,145 | 0 | 1,525 | 4,670 / 4,670 |
+| cvc5、Yices2 | 97 | 0 | 253 | 253 / 350 |
+| 三者都能解 | 10,965 | 37 | 1,421 | 12,423 / 12,423 |
+| 三者都未解 | 2,567 | 0 | 2,471 | 分母外的 5,038 题 |
+
 ```bash
 python -m smtselect.coverage.single_train --cache "$CAV_DIR" --source cav_fold0 cav_fold1 cav_fold2 cav_fold3
 python -m smtselect.coverage.single_score reference --cache "$CAV_DIR" --source cav_fold0 cav_fold1 cav_fold2 cav_fold3

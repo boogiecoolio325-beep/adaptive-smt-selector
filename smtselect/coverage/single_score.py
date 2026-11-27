@@ -185,6 +185,10 @@ def grade(predictions, runs, cutoffs, official=False):
 
 
 def score(source):
+    if source in ("primary", "unseen_program"):
+        from .deployment import deployed_profile
+
+        source = deployed_profile(source)
     path = DIR / source
     for name, sha in json.loads((path / "freeze.json").read_text()).items():
         if digest(path / name) != sha:

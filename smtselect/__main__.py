@@ -105,7 +105,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=tuple(COVERAGE_DIRS),
+    policies.add_argument("--coverage", choices=("primary", "unseen_program", *COVERAGE_DIRS),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -131,6 +131,12 @@ def main():
     fixed = bundle = None
     if args.coverage:
         from .coverage.serve import decide as cover
+        if args.coverage in ("primary", "unseen_program"):
+            from .coverage.deployment import deployed_profile
+            try:
+                args.coverage = deployed_profile(args.coverage, DEFAULT_MODEL.parents[1] / "studies/coverage/single")
+            except (OSError, ValueError) as exc:
+                parser.error(str(exc))
         directory = DEFAULT_MODEL.parents[1] / "studies/coverage" / COVERAGE_DIRS[args.coverage]
         bundle = joblib.load(directory / args.coverage / "model.joblib")
         uses_geometry = (

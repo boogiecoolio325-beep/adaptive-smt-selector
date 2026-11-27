@@ -1,9 +1,19 @@
 """Pool exactly one source-held prediction per original CAV single-engine benchmark."""
 
+import argparse
+import hashlib
 import json
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import joblib
+from threadpoolctl import threadpool_limits
 
 from smtselect.data import digest
+from smtselect.features import formula_input
 from smtselect.study.data import put_json, read_table
+from .serve import decide
 from .single_features import DIR, ID_FIELDS
 from .single_score import grade
 from .single_train import PROGRAM_FOLDS, program_fold
@@ -54,5 +64,56 @@ def summarize():
     print(report["300"]["prediction"], flush=True)
 
 
+def initialize(path):
+    global policy, native_threads
+    native_threads = threadpool_limits(1)
+    policy = joblib.load(path)
+
+
+def check_file(task):
+    path, expected_solver, expected_sha = task
+    if hashlib.sha256(formula_input(path.read_bytes())[0]).hexdigest() != expected_sha:
+        raise ValueError("different on-disk formula: " + str(path))
+    result, transformed = decide(policy, path)
+    if result["solver"] != expected_solver or transformed is not None:
+        raise ValueError("on-disk and frozen decision differ: " + str(path))
+    return expected_solver
+
+
+def verify_files(root, workers, profiles):
+    folds = {}
+    for name in profiles:
+        path = DIR / name
+        lock = json.loads((path / "freeze.json").read_text())
+        for f in ("model.joblib", "predictions.csv.gz"):
+            if digest(path / f) != lock[f]:
+                raise ValueError("changed frozen file: " + f)
+        rows = read_table(path / "predictions.csv.gz")
+        tasks = ((root / r["instance"], r["solver"], r["formula_sha256"]) for r in rows)
+        with ProcessPoolExecutor(workers, initializer=initialize, initargs=(path / "model.joblib",)) as pool:
+            choices = Counter(pool.map(check_file, tasks, chunksize=8))
+        result = dict(
+            instances=sum(choices.values()), choices=choices, freeze_sha256=digest(path / "freeze.json")
+        )
+        if name in PROGRAM_FOLDS:
+            folds[name] = result
+        else:
+            put_json(path / "online_verification.json", result)
+        print(name, result["instances"], flush=True)
+    if folds.keys() == set(PROGRAM_FOLDS):
+        put_json(
+            DIR / "program_folds_online.json",
+            dict(folds=folds, matched=sum(r["instances"] for r in folds.values())),
+        )
+
+
 if __name__ == "__main__":
-    summarize()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--verify-files", type=Path, help="repeat every frozen decision on the original QF_NIA files")
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--source", nargs="+", default=[*PROGRAM_FOLDS, "single_program", "single_family"])
+    args = p.parse_args()
+    if args.verify_files:
+        verify_files(args.verify_files, args.workers, args.source)
+    else:
+        summarize()

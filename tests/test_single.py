@@ -1,6 +1,9 @@
 import json
+import io
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -39,6 +42,34 @@ class SingleEngineTests(unittest.TestCase):
         self.assertEqual([r["in_union"] for r in detail], [1, 1, 0, 1])
         with self.assertRaisesRegex(ValueError, "three independent"):
             grade(pred, runs[:-1], (10.0,))
+
+    def test_live_repetition_cannot_change_membership_in_the_reference_set(self):
+        from smtselect.coverage import single_live
+
+        choices = ["cvc5", "yices2", "z3", "yices2"]
+        success_sets = [{"z3", "cvc5"}, {"z3"}, set(), {"yices2"}]
+        actual = ["unknown", "sat", "sat", "sat"]
+        predictions = [dict(instance=str(i), solver=s) for i, s in enumerate(choices)]
+        tables = {
+            "predictions.csv.gz": predictions,
+            "live.csv.gz": [dict(r, launched=1, elapsed_s=2, answer=a) for r, a in zip(predictions, actual)],
+            "reference.csv.gz": [
+                dict(instance=str(i), solver=s, status="sat" if s in allowed else "timeout", seconds=1)
+                for i, allowed in enumerate(success_sets) for s in SOLVERS
+            ],
+        }
+        with (
+            patch.object(single_live, "read_table", side_effect=lambda path: tables[path.name]),
+            patch.object(single_live, "known_answers", return_value={}),
+            patch.object(single_live, "put_json") as write,
+            redirect_stdout(io.StringIO()),
+        ):
+            single_live.score("test")
+        report = write.call_args.args[1]
+        self.assertEqual((report["prediction"]["solved"], report["prediction"]["union"]), (2, 3))
+        self.assertEqual(report["reference_hits_missing_in_live"], 1)
+        self.assertEqual(report["reference_misses_solved_in_live_union"], 1)
+        self.assertEqual(report["successes_outside_reference"], 1)
 
     def test_incidence_graph_tracks_variable_identity_across_atoms(self):
         from smtselect.coverage.incidence import features as incidence, NAMES

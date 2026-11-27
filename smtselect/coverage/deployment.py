@@ -9,6 +9,15 @@ from .single_features import DIR
 FILE = DIR / "deployment.json"
 
 
+def deployed_profile(role, root=DIR):
+    selection = json.loads((root / "deployment.json").read_text())[role]
+    name = selection["profile"]
+    candidate = selection["candidates"][name]
+    if digest(root / name / "model.joblib") != candidate["model_sha256"]:
+        raise ValueError("deployed model differs from the historical-fold selection")
+    return name
+
+
 def select():
     details = {}
     for use, suffix in (("primary", "temporal"), ("unseen_program", "cold")):
