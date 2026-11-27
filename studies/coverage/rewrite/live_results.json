@@ -1,0 +1,17 @@
+{
+  "total": 1254,
+  "calls": 3762,
+  "attempt_count_frequency": {
+    "0": 16,
+    "1": 3746
+  },
+  "solved": 739,
+  "base_union": 818,
+  "covered_base_union": 738,
+  "reduced_union": 747,
+  "covered_reduced_union": 668,
+  "joint_union": 839,
+  "covered_joint_union": 738,
+  "live_only": 1,
+  "solved_in_live_and_replay": 737
+}

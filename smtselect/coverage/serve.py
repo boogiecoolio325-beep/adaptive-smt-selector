@@ -13,6 +13,39 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "neural" in bundle:
+        from smtselect.features import FEATURES, extract_bytes
+        from .motifs import extract as count
+        from .rewrite import prepare as geometry
+        from .multitask import encode
+
+        router = bundle["neural"]
+        if router.mode == "fixed":
+            if not Path(path).is_file():
+                raise ValueError("input file not found")
+            parsed = perf_counter()
+            j = router.anchor
+        else:
+            raw = Path(path).read_bytes()
+            baseline, sha = extract_bytes(raw)
+            _, theory, other = geometry(raw)
+            histogram, last = count(raw)
+            if not sha == other == last:
+                raise ValueError("neural feature passes disagree on input")
+            z = encode(np.array([[baseline[n] for n in FEATURES]]), theory[None, :], histogram[None, :])
+            parsed = perf_counter()
+            j = int(router.predict(z)[0])
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            profile=bundle["source"],
+            objective="solved_union_coverage",
+            model=bundle["name"],
+            solver_input="original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=parsed - start,
+            inference_s=perf_counter() - parsed,
+        ), None
     if "algebra_rule" in bundle:
         from .algebra import prepare as eliminate
 

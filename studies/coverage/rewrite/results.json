@@ -1,0 +1,125 @@
+{
+  "total": 1254,
+  "primary": {
+    "solved": 744,
+    "union": 839,
+    "missing": 95,
+    "coverage": 0.8867699642431466
+  },
+  "original_union": {
+    "solved": 744,
+    "union": 818,
+    "missing": 74,
+    "coverage": 0.9095354523227384
+  },
+  "rewritten_union": {
+    "solved": 672,
+    "union": 747,
+    "missing": 75,
+    "coverage": 0.8995983935742972
+  },
+  "intersection_of_reference_sets": 726,
+  "outside_original": 0,
+  "lost_to_preparation": 4,
+  "choice_counts": {
+    "base/z3": 45,
+    "base/cvc5": 0,
+    "base/yices2": 1209,
+    "reduced/z3": 0,
+    "reduced/cvc5": 0,
+    "reduced/yices2": 0
+  },
+  "fixed": {
+    "base/z3": {
+      "solved": 605,
+      "union": 839,
+      "missing": 234,
+      "coverage": 0.7210965435041716
+    },
+    "base/cvc5": {
+      "solved": 355,
+      "union": 839,
+      "missing": 484,
+      "coverage": 0.4231227651966627
+    },
+    "base/yices2": {
+      "solved": 751,
+      "union": 839,
+      "missing": 88,
+      "coverage": 0.8951132300357568
+    },
+    "reduced/z3": {
+      "solved": 592,
+      "union": 839,
+      "missing": 247,
+      "coverage": 0.7056019070321812
+    },
+    "reduced/cvc5": {
+      "solved": 293,
+      "union": 839,
+      "missing": 546,
+      "coverage": 0.3492252681764005
+    },
+    "reduced/yices2": {
+      "solved": 641,
+      "union": 839,
+      "missing": 198,
+      "coverage": 0.7640047675804529
+    }
+  },
+  "fixed_solver_only": {
+    "base/z3": {
+      "solved": 605,
+      "union": 839,
+      "missing": 234,
+      "coverage": 0.7210965435041716
+    },
+    "base/cvc5": {
+      "solved": 356,
+      "union": 839,
+      "missing": 483,
+      "coverage": 0.42431466030989273
+    },
+    "base/yices2": {
+      "solved": 752,
+      "union": 839,
+      "missing": 87,
+      "coverage": 0.8963051251489869
+    },
+    "reduced/z3": {
+      "solved": 592,
+      "union": 839,
+      "missing": 247,
+      "coverage": 0.7056019070321812
+    },
+    "reduced/cvc5": {
+      "solved": 293,
+      "union": 839,
+      "missing": 546,
+      "coverage": 0.3492252681764005
+    },
+    "reduced/yices2": {
+      "solved": 643,
+      "union": 839,
+      "missing": 196,
+      "coverage": 0.766388557806913
+    }
+  },
+  "best_fixed": "base/yices2",
+  "gained_over_best_fixed": 0,
+  "lost_to_best_fixed": 7,
+  "family": {
+    "20170427-VeryMax": {
+      "solved": 692,
+      "union": 776,
+      "missing": 84,
+      "coverage": 0.8917525773195877
+    },
+    "20220315-MathProblems": {
+      "solved": 52,
+      "union": 63,
+      "missing": 11,
+      "coverage": 0.8253968253968254
+    }
+  }
+}

@@ -91,7 +91,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","rolling26","comp22","comp23","comp24","cav25","local","panel","rewrite","algebra"),
+    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","rolling26","neural25","neural26","neural_program26","comp22","comp23","comp24","cav25","local","panel","rewrite","algebra"),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -122,6 +122,8 @@ def main():
             directory = directory / "official"
         if args.coverage in ("graph25", "graph26", "rolling26"):
             directory = directory / "motifs"
+        if args.coverage in ("neural25","neural26","neural_program26"):
+            directory = directory / "multitask"
         bundle = joblib.load(directory / args.coverage / "model.joblib")
         if (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed") or args.coverage == "algebra" or bundle.get("enriched", False):
             from .coverage.rewrite import library
@@ -129,6 +131,11 @@ def main():
         if "motif_rule" in bundle and bundle["motif_rule"].kind != "fixed":
             from .coverage.motifs import count_function
             count_function()
+        if "neural" in bundle and bundle["neural"].mode != "fixed":
+            from .coverage.motifs import count_function
+            from .coverage.rewrite import library
+            count_function()
+            library()
         budget = bundle["limit_s"]
     elif args.fastest:
         from .fastest.serve import decide

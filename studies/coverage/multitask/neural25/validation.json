@@ -1,0 +1,91 @@
+{
+  "training": 10134,
+  "union": 8543,
+  "scores": {
+    "fixed/0": {
+      "solved": 8223,
+      "group_coverage": 0.979987026862027
+    },
+    "partial/0": {
+      "solved": 7283,
+      "group_coverage": 0.9601883648758649
+    },
+    "partial/0.05": {
+      "solved": 7417,
+      "group_coverage": 0.9648135429385429
+    },
+    "partial/0.15": {
+      "solved": 7712,
+      "group_coverage": 0.9687531796906796
+    },
+    "partial/0.3": {
+      "solved": 7995,
+      "group_coverage": 0.9741065069190069
+    },
+    "curve/0": {
+      "solved": 7286,
+      "group_coverage": 0.9753434065934066
+    },
+    "curve/0.05": {
+      "solved": 7729,
+      "group_coverage": 0.981259539072039
+    },
+    "curve/0.15": {
+      "solved": 8149,
+      "group_coverage": 0.9868685134310134
+    },
+    "curve/0.3": {
+      "solved": 8227,
+      "group_coverage": 0.9816143925518926
+    },
+    "forest/0": {
+      "solved": 7788,
+      "group_coverage": 0.9741777319902319
+    },
+    "forest/0.05": {
+      "solved": 8103,
+      "group_coverage": 0.9783844627594627
+    },
+    "forest/0.15": {
+      "solved": 8225,
+      "group_coverage": 0.9800137362637363
+    },
+    "forest/0.3": {
+      "solved": 8223,
+      "group_coverage": 0.979987026862027
+    },
+    "combined/0": {
+      "solved": 7595,
+      "group_coverage": 0.9671906796906797
+    },
+    "combined/0.05": {
+      "solved": 7720,
+      "group_coverage": 0.9688600172975173
+    },
+    "combined/0.15": {
+      "solved": 7973,
+      "group_coverage": 0.9738127035002034
+    },
+    "combined/0.3": {
+      "solved": 8189,
+      "group_coverage": 0.979532967032967
+    },
+    "curve_forest/0": {
+      "solved": 7691,
+      "group_coverage": 0.972882326007326
+    },
+    "curve_forest/0.05": {
+      "solved": 7969,
+      "group_coverage": 0.9765949328449329
+    },
+    "curve_forest/0.15": {
+      "solved": 8219,
+      "group_coverage": 0.9799336080586082
+    },
+    "curve_forest/0.3": {
+      "solved": 8223,
+      "group_coverage": 0.979987026862027
+    }
+  },
+  "selected": "curve/0.3"
+}

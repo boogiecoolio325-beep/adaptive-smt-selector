@@ -1,0 +1,14 @@
+{
+  "groups": 15,
+  "groups_without_training_examples": 4,
+  "original_union": 818,
+  "original_coverage": 744,
+  "group_oracle_base": 764,
+  "group_oracle_both_representations": 764,
+  "repeats": {
+    "repeat_union": 2453,
+    "static_choice_ceiling": 2453,
+    "difference": 0,
+    "unstable_formulas": 28
+  }
+}
