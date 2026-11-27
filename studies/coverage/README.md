@@ -19,8 +19,11 @@
 
 ## 使用和复算
 
+2025 年较大开发集的两份已知留出清单另作比较。为隔离结构碰撞，从原有 10,689 条开发记录中再排除 43 条。在 2026 年 1,329 个跨年新实例上，单选随机森林补解固定 Z3 漏掉的 10 题，漏掉 Z3 可解的 2 题，解出 **1047/1127**，固定 Z3 为 **1039/1127**。训练未见的顶层家族单独计为 124/149。相同开发数据面向 2025 年四个未见家族的策略解出 956/1183，固定 cvc5 为 1098/1183。两套模型均按开发验证选取。[跨年预测与解集](official/cross26/results.json) · [四家族留出结果](official/family25/results.json) · [划分与训练协议](official/PROTOCOL.md)
+
 ```bash
 .venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
+.venv/bin/python -m smtselect --coverage cross26 examples/product.smt2
 .venv/bin/python -m smtselect --coverage panel --run examples/commands-fastest-local.json examples/product.smt2
 .venv/bin/python -m smtselect.coverage.score
 ```

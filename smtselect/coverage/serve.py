@@ -26,6 +26,12 @@ def decide(bundle, path):
         else:
             values, _ = extract(path)
             z = transform(np.array([[values[n] for n in FEATURES]]))
+            if bundle.get("enriched", False):
+                from .rewrite import prepare as richer
+                from .rewrite_model import encode
+
+                _, structure, _ = richer(Path(path).read_bytes())
+                z = np.column_stack((z, encode(structure[None, :])))
             parsed = perf_counter()
             j = int(rule.predict(z)[0])
         return dict(

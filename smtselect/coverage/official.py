@@ -42,8 +42,16 @@ def prepare():
 
 def train(source):
     old, new, tr, held, ext = prepare()
-    cross = source == "cross26"
+    enriched = source in ("temporal26", "program26")
+    cross = source != "family25"
     groups = np.array([s.rsplit("/", 1)[0] for s in old.ids[tr]]) if cross else old.groups[tr]
+    if enriched:
+        from .temporal import cohort, origin
+        from .rewrite_data import COLUMNS
+        from .rewrite_model import encode
+
+        tr, signatures = cohort(old, new, ext, source == "program26")
+        groups = np.array([origin(k) for k in old.ids[tr]])
     d, test, names = (new, ext, SOLVERS_2026) if cross else (old, held, SOLVERS)
     dest = ROOT / "official" / source
     dest.mkdir(parents=True, exist_ok=True)
@@ -51,7 +59,18 @@ def train(source):
     xt = transform(d.x[test])
     w = old.wall[tr]
     a = old.answered[tr]
-    time = old.overhead[tr]
+    time = old.overhead[tr].copy()
+    held_time = d.overhead[test].copy()
+    if enriched:
+
+        def add_structure(vectors, ids, times):
+            rows = [signatures[k] for k in ids]
+            extra = encode(np.array([[float(r[c]) for c in COLUMNS] for r in rows]))
+            times += np.array([float(r["feature_s"]) for r in rows])
+            return np.column_stack((vectors, extra))
+
+        z = add_structure(z, old.ids[tr], time)
+        xt = add_structure(xt, d.ids[test], held_time)
     idx = np.arange(len(tr))
     best = None
     scores = {}
@@ -101,7 +120,14 @@ def train(source):
         dict(selected=key, training=len(tr), training_union=int(oracle.sum()), scores=scores),
     )
     joblib.dump(
-        dict(source=source, solvers=names, limit_s=1200.0, normalized_solver_input=False, official=fitted),
+        dict(
+            source=source,
+            solvers=names,
+            limit_s=1200.0,
+            normalized_solver_input=False,
+            official=fitted,
+            enriched=enriched,
+        ),
         dest / "model.joblib",
         compress=3,
     )
@@ -112,7 +138,7 @@ def train(source):
         p = int(fitted.predict(xt[i : i + 1])[0])
         elapsed = perf_counter() - t
         choices.append(p)
-        overhead.append(elapsed + (float(d.overhead[test[i]]) if fitted.model is not None else 0.0))
+        overhead.append(elapsed + (float(held_time[i]) if fitted.model is not None else 0.0))
     selected = np.array(choices)
     w = d.wall[test]
     a = d.answered[test]
@@ -158,6 +184,6 @@ def train(source):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--source", choices=("family25", "cross26"), required=True)
+    p.add_argument("--source", choices=("family25", "cross26", "temporal26", "program26"), required=True)
     with threadpool_limits(limits=1):
         train(p.parse_args().source)

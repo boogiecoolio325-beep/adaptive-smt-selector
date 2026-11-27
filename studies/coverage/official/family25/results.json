@@ -1,0 +1,71 @@
+{
+  "total": 1589,
+  "selector": {
+    "solved": 956,
+    "union": 1183,
+    "missing": 227,
+    "coverage": 0.8081149619611158
+  },
+  "fixed": {
+    "Z3-alpha-base": {
+      "solved": 957,
+      "union": 1183,
+      "missing": 226,
+      "coverage": 0.8089602704987321
+    },
+    "cvc5": {
+      "solved": 1098,
+      "union": 1183,
+      "missing": 85,
+      "coverage": 0.9281487743026204
+    },
+    "Yices2": {
+      "solved": 1046,
+      "union": 1183,
+      "missing": 137,
+      "coverage": 0.8841927303465765
+    }
+  },
+  "best_fixed": "cvc5",
+  "gained_over_best_fixed": 49,
+  "lost_to_best_fixed": 191,
+  "seen_family": {
+    "solved": 0,
+    "union": 0,
+    "missing": 0,
+    "coverage": null
+  },
+  "unseen_family": {
+    "solved": 956,
+    "union": 1183,
+    "missing": 227,
+    "coverage": 0.8081149619611158
+  },
+  "family": {
+    "20210219-Dartagnan": {
+      "solved": 175,
+      "union": 175,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "20220315-MathProblems": {
+      "solved": 60,
+      "union": 235,
+      "missing": 175,
+      "coverage": 0.2553191489361702
+    },
+    "AProVE": {
+      "solved": 718,
+      "union": 746,
+      "missing": 28,
+      "coverage": 0.9624664879356568
+    },
+    "mcm": {
+      "solved": 3,
+      "union": 27,
+      "missing": 24,
+      "coverage": 0.1111111111111111
+    }
+  },
+  "model_sha256": "5bfda2f86e4d7b7a9fed547da8824e900ff2ccd508de83769566133bd302a3b3"
+}

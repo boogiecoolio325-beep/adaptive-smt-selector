@@ -91,7 +91,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("family25","cross26","comp22","comp23","comp24","cav25","local","panel","rewrite"),
+    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","comp22","comp23","comp24","cav25","local","panel","rewrite"),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -118,10 +118,10 @@ def main():
     if args.coverage:
         from .coverage.serve import decide as cover
         directory = DEFAULT_MODEL.parents[1] / "studies/coverage"
-        if args.coverage in ("family25", "cross26"):
+        if args.coverage in ("family25", "cross26", "temporal26", "program26"):
             directory = directory / "official"
         bundle = joblib.load(directory / args.coverage / "model.joblib")
-        if args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed":
+        if (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed") or bundle.get("enriched", False):
             from .coverage.rewrite import library
             library()
         budget = bundle["limit_s"]

@@ -38,6 +38,45 @@ class RewriteTests(unittest.TestCase):
 
 
 class SingleChoiceCoverage(unittest.TestCase):
+    def test_public_cohorts_and_online_models(self):
+        from smtselect.coverage.official import prepare as historical
+        from smtselect.coverage.official_model import transform
+        from smtselect.coverage.rewrite_model import encode
+        from smtselect.coverage.temporal import SIGNATURES, origin
+        from smtselect.fastest.train import feature_index
+
+        before, after, _, held, new = historical()
+        signatures = feature_index(SIGNATURES)
+        for src in ("family25", "cross26", "temporal26", "program26"):
+            d = ROOT / "official" / src
+            inputs, ix = (before, held) if src == "family25" else (after, new)
+            ids = inputs.ids[ix].tolist()
+            tr = read_table(d / "development_ids.csv.gz")
+            self.assertFalse(set(r["instance"] for r in tr) & set(ids))
+            if src == "family25":
+                self.assertFalse({r["instance"].split("/")[0] for r in tr} & {k.split("/")[0] for k in ids})
+            if src == "program26":
+                self.assertFalse({origin(r["instance"]) for r in tr} & {origin(k) for k in ids})
+            bundle = joblib.load(d / "model.joblib")
+            x = transform(inputs.x[ix])
+            if bundle.get("enriched", False):
+                self.assertFalse(
+                    {signatures[r["instance"]]["normalized_sha256"] for r in tr}
+                    & {signatures[k]["normalized_sha256"] for k in ids}
+                )
+                extra = encode(np.array([[float(signatures[k][col]) for col in COLUMNS] for k in ids]))
+                x = np.column_stack((x, extra))
+            pred = read_table(d / "predictions.csv.gz")
+            self.assertEqual(ids, [r["instance"] for r in pred])
+            chosen = np.array([bundle["solvers"].index(r["solver"]) for r in pred])
+            np.testing.assert_array_equal(chosen, bundle["official"].predict(x))
+            w, ans = inputs.wall[ix], inputs.answered[ix]
+            clock = np.array([float(r["overhead_s"]) for r in pred])
+            good = ans[np.arange(len(ix)), chosen] & (w[np.arange(len(ix)), chosen] + clock <= 1200.0)
+            summary = json.loads((d / "results.json").read_text())["selector"]
+            self.assertEqual(summary["solved"], int(good.sum()))
+            self.assertEqual(summary["union"], int((ans & (w <= 1200.0)).any(axis=1).sum()))
+
     def test_live_execution_rejects_a_schedule(self):
         result = subprocess.run(
             [
