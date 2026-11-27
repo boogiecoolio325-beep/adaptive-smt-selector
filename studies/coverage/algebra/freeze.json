@@ -1,0 +1,11 @@
+{
+  "PROTOCOL.md": "bbe782376c0bba13ff5c739a78afbe5248eb4b921c94434893ac376b9fac9b34",
+  "isolation.json": "a45d235c4b5322a9f041120971df918b904024e70bc3ecb9141591b0e9ab8e0f",
+  "development_features.csv.gz": "166eec8980490fa7848605d169bdfba22a2740aee49f15015f1fc061eb5e04f3",
+  "test_features.csv.gz": "b26a1f2214cf451b0356b6c4a6d6c136356d4f13c8864aa36da71b4fb49aad8b",
+  "development_eliminated_runs.csv.gz": "a335134cb317aa30e58c810ce0c4ef6a0c03104ecb97b771398147ea49a68e37",
+  "development_machines.json": "af18b75bc6c292dee5f3f44f0384a63518bed315749cedf48bc48e7445e75c2b",
+  "model.joblib": "6869d60cfec4c7a00963660da8402bbba01e82f63cec78ea04d1b42482bf45e4",
+  "validation.json": "7ebdf05b0991eebe94bc2002c6e689f52061274dd61e8369b21f61715c2b5a13",
+  "predictions.csv.gz": "67fb563ff270546b42b394e6b3d6b69bac4ae6199b9223f9517c3b286b3a4af2"
+}

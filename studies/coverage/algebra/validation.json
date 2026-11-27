@@ -1,0 +1,112 @@
+{
+  "selected": "tree/0.15",
+  "development": 1504,
+  "original_union": 1394,
+  "scores": {
+    "fixed/0": {
+      "solved": 1330,
+      "macro_coverage": 0.8733710209130998
+    },
+    "fixed/1": {
+      "solved": 1115,
+      "macro_coverage": 0.6949312576520054
+    },
+    "fixed/2": {
+      "solved": 1241,
+      "macro_coverage": 0.6838390042389837
+    },
+    "fixed/3": {
+      "solved": 1330,
+      "macro_coverage": 0.85038906459781
+    },
+    "fixed/4": {
+      "solved": 1118,
+      "macro_coverage": 0.7199613108163886
+    },
+    "fixed/5": {
+      "solved": 1238,
+      "macro_coverage": 0.6580841644048558
+    },
+    "groups/0": {
+      "solved": 1323,
+      "macro_coverage": 0.8451511742661388
+    },
+    "groups/0.05": {
+      "solved": 1323,
+      "macro_coverage": 0.8451511742661388
+    },
+    "groups/0.15": {
+      "solved": 1213,
+      "macro_coverage": 0.7511340802490448
+    },
+    "groups/0.3": {
+      "solved": 1213,
+      "macro_coverage": 0.7511340802490448
+    },
+    "groups/0.6": {
+      "solved": 1214,
+      "macro_coverage": 0.7512437654525109
+    },
+    "tree/0": {
+      "solved": 1365,
+      "macro_coverage": 0.9517836971897382
+    },
+    "tree/0.05": {
+      "solved": 1365,
+      "macro_coverage": 0.9517836971897382
+    },
+    "tree/0.15": {
+      "solved": 1366,
+      "macro_coverage": 0.9533940031478703
+    },
+    "tree/0.3": {
+      "solved": 1359,
+      "macro_coverage": 0.821118870872738
+    },
+    "tree/0.6": {
+      "solved": 1317,
+      "macro_coverage": 0.8177547102243252
+    },
+    "extra/0": {
+      "solved": 1324,
+      "macro_coverage": 0.8251454368862654
+    },
+    "extra/0.05": {
+      "solved": 1229,
+      "macro_coverage": 0.7528890435045017
+    },
+    "extra/0.15": {
+      "solved": 1214,
+      "macro_coverage": 0.7512437654525109
+    },
+    "extra/0.3": {
+      "solved": 1214,
+      "macro_coverage": 0.7512437654525109
+    },
+    "extra/0.6": {
+      "solved": 1207,
+      "macro_coverage": 0.6401326543413999
+    },
+    "boost/0": {
+      "solved": 1189,
+      "macro_coverage": 0.7735689067691495
+    },
+    "boost/0.05": {
+      "solved": 1201,
+      "macro_coverage": 0.738579086325752
+    },
+    "boost/0.15": {
+      "solved": 1214,
+      "macro_coverage": 0.7512437654525109
+    },
+    "boost/0.3": {
+      "solved": 1214,
+      "macro_coverage": 0.7512437654525109
+    },
+    "boost/0.6": {
+      "solved": 1213,
+      "macro_coverage": 0.7353707495794951
+    }
+  },
+  "baseline_file_sha256": "0206e92cf6828ddb760c8920da0adb887379e1cff06c02d1c261d77719c472d8"
+}
