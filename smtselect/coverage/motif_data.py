@@ -46,10 +46,11 @@ def solved(row, solvers, cap, overhead):
 
 def collect(profile):
     strict = profile == "graph25"
+    rolling = profile == "rolling26"
     held25, held26 = held_ids("family25"), held_ids("cross26")
     held = held25 if strict else held26
     group = (lambda k: k.split("/")[0]) if strict else origin
-    banned_groups = {group(k) for k in held}
+    banned_groups = set() if rolling else {group(k) for k in held}
     records = read_table(DIR / "manifest.csv.gz")
     counts = np.load(DIR / "counts.npz")["counts"]
     if len(records) != len(counts):
@@ -82,7 +83,8 @@ def collect(profile):
         for seen, v in zip(forbidden, meta[k]):
             seen.add(v)
 
-    for k in set(held25) | set(held26):
+    reserved = set(held26) if rolling else set(held25) | set(held26)
+    for k in reserved:
         exclude(k)
 
     def elapsed(k):

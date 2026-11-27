@@ -50,7 +50,10 @@ def train(profile, workers):
         va = primary[v]
         tr = np.flatnonzero(~np.isin(d.groups, np.unique(d.groups[va])))
         folds.append((tr, va))
-    options = [("fixed", False), *product(("neighbors", "ridge", "extra", "boost", "blend"), (False, True))]
+    kinds = ("neighbors", "ridge", "extra", "boost", "blend")
+    if profile == "rolling26":
+        kinds += ("forest",)
+    options = [("fixed", False), *product(kinds, (False, True))]
     # Each worker fits an independent candidate with one BLAS thread. No test outcomes enter fitting.
     with joblib.parallel_config(backend="loky", inner_max_num_threads=1):
         results = Parallel(n_jobs=workers)(delayed(validation)(kind, aux, d, folds) for kind, aux in options)
@@ -161,7 +164,7 @@ def score(profile):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("fit", "score"))
-    p.add_argument("--source", choices=("graph25", "graph26"), required=True)
+    p.add_argument("--source", choices=("graph25", "graph26", "rolling26"), required=True)
     p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
     with threadpool_limits(1):

@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 import numpy as np
-from sklearn.ensemble import ExtraTreesRegressor
+from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
 from sklearn.linear_model import Ridge
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
@@ -84,8 +84,9 @@ def fit(kind, z, target, groups, source_weights, anchor):
         rule.scaler = StandardScaler().fit(numeric)
         numeric = rule.scaler.transform(numeric)
         rule.estimator = Ridge(alpha=240.0, solver="cholesky")
-    elif kind in ("extra", "blend"):
-        rule.estimator = ExtraTreesRegressor(
+    elif kind in ("extra", "blend", "forest"):
+        estimator = RandomForestRegressor if kind == "forest" else ExtraTreesRegressor
+        rule.estimator = estimator(
             n_estimators=72, min_samples_leaf=4, max_features=0.35, max_depth=18, n_jobs=1, random_state=2025
         )
     elif kind == "boost":

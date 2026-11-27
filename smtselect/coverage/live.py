@@ -22,13 +22,13 @@ from .rewrite_data import DIR, check_lock
 from .serve import decide
 
 
-def init(cpu_queue, bins):
+def init(cpu_queue, bins, directory):
     global bundle, commands, cpu, limits
     cpu = cpu_queue.get()
     os.sched_setaffinity(0, {cpu})
     limits = threadpool_limits(1)
-    bundle = joblib.load(DIR / "model.joblib")
-    if bundle["action"].mode != "canonical_fixed":
+    bundle = joblib.load(directory / "model.joblib")
+    if bundle["source"] == "algebra" or bundle["action"].mode != "canonical_fixed":
         library()
     commands = dict(zip(LOCAL, [[bins[0]], [bins[1]], [bins[2], "--mcsat-l2o"]]))
 
@@ -73,10 +73,10 @@ def one(task):
     return result
 
 
-def run(formulas, bins, workers, cache):
-    check_lock()
+def run(formulas, bins, workers, cache, directory=DIR, verify=check_lock):
+    verify()
     library()
-    pred = read_table(DIR / "predictions.csv.gz")
+    pred = read_table(directory / "predictions.csv.gz")
     cpus = physical_cpus()[:workers]
     q = Queue()
     for cpu_id in cpus:
@@ -96,10 +96,10 @@ def run(formulas, bins, workers, cache):
     ]
     cache.mkdir(parents=True, exist_ok=True)
     allrows = []
-    with ProcessPoolExecutor(len(cpus), initializer=init, initargs=(q, bins)) as pool:
+    with ProcessPoolExecutor(len(cpus), initializer=init, initargs=(q, bins, directory)) as pool:
         for j in range(0, len(pred), 144):
             batch = pred[j : j + 144]
-            save = cache / f"live-{j:04d}-{digest(DIR / 'model.joblib')[:10]}.csv.gz"
+            save = cache / f"live-{j:04d}-{digest(directory / 'predictions.csv.gz')[:12]}.csv.gz"
             if not save.exists():
                 tmp = save.with_suffix(".tmp.gz")
                 with writer(tmp, categories) as out:
@@ -108,17 +108,17 @@ def run(formulas, bins, workers, cache):
                 tmp.replace(save)
             allrows.extend(read_table(save))
             print("live", j + len(batch), "/", len(pred), flush=True)
-    with writer(DIR / "live_runs.csv.gz", categories) as out:
+    with writer(directory / "live_runs.csv.gz", categories) as out:
         out.writerows(allrows)
     put_json(
-        DIR / "live_machine.json",
+        directory / "live_machine.json",
         dict(
             cpus=cpus,
             limit_s=LIMIT,
             repeats=3,
             linux=os.uname().release,
             solver_sha256={s: digest(Path(b)) for s, b in zip(LOCAL, bins)},
-            model_sha256=digest(DIR / "model.joblib"),
+            model_sha256=digest(directory / "model.joblib"),
         ),
     )
 
@@ -177,12 +177,22 @@ def score():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("measure", "score"))
+    p.add_argument("--profile", choices=("rewrite", "algebra"), default="rewrite")
     p.add_argument("--formulas", type=Path)
     p.add_argument("--bins", nargs=3)
     p.add_argument("--cache", type=Path)
     p.add_argument("--workers", type=int, default=40)
     a = p.parse_args()
-    if a.stage == "measure":
+    if a.profile == "algebra":
+        from .algebra_data import DIR as algebra_directory, verify_freeze
+
+        if a.stage == "measure":
+            run(a.formulas, a.bins, a.workers, a.cache, algebra_directory, verify_freeze)
+        else:
+            from .algebra_score import score as algebra_score
+
+            algebra_score()
+    elif a.stage == "measure":
         run(a.formulas, a.bins, a.workers, a.cache)
     else:
         score()

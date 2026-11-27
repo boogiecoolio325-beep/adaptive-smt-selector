@@ -13,6 +13,34 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "algebra_rule" in bundle:
+        from .algebra import prepare as eliminate
+
+        rule = bundle["algebra_rule"]
+        raw = Path(path).read_bytes()
+        inference = 0.0
+        if rule.kind == "fixed" and rule.anchor < 3:
+            j = rule.anchor
+            data = normalize(raw)
+        else:
+            data, features, _ = eliminate(raw)
+            t = perf_counter()
+            j = rule.anchor if rule.kind == "fixed" else int(rule.predict(features[None, :])[0])
+            inference = perf_counter() - t
+            if j < 3:
+                data = normalize(raw)
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j % 3],
+            objective="solved_union_coverage",
+            profile="algebra",
+            model=bundle["name"],
+            representation="base" if j < 3 else "eliminated",
+            solver_input="normalized",
+            total_budget_s=bundle["limit_s"],
+            feature_s=perf_counter() - start - inference,
+            inference_s=inference,
+        ), data
     if "motif_rule" in bundle:
         from smtselect.features import FEATURES, extract_bytes
         from .motifs import extract as count

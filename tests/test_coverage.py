@@ -18,6 +18,27 @@ from smtselect.study.data import read_table
 
 
 class RewriteTests(unittest.TestCase):
+    def test_equation_elimination_keeps_satisfiability_and_is_repeatable(self):
+        from smtselect.coverage.algebra import eliminate
+
+        header = b"(set-logic QF_NIA)(declare-const x Int)(declare-const y Int)(declare-const b Bool)"
+        for constraints in (
+            b"(assert (= x (+ y 1)))(assert (= (* x y) 6))",
+            b"(assert (= x (* 2 y)))(assert (= x 3))",
+            b"(assert (or b (= x (+ y 1))))(assert (not b))(assert (= x y))",
+            b"(assert (= y 0))(assert (= (mod x 2) 1))",
+            b"(assert (= x x))",
+        ):
+            raw = header + constraints + b"(check-sat)"
+            rewritten = eliminate(raw)
+            answers = []
+            for text in (raw, rewritten):
+                solver = z3.Solver()
+                solver.add(*z3.parse_smt2_string(text))
+                answers.append(solver.check())
+            self.assertEqual(answers[0], answers[1])
+            self.assertEqual(rewritten, eliminate(raw))
+
     def test_anonymous_motifs_ignore_names_metadata_and_commutative_order(self):
         from smtselect.coverage.motifs import extract
 
@@ -56,7 +77,7 @@ class SingleChoiceCoverage(unittest.TestCase):
         from smtselect.coverage.temporal import origin
         from smtselect.data import digest
 
-        for profile in ("graph25", "graph26"):
+        for profile in ("graph25", "graph26", "rolling26"):
             d = graph / profile
             for f, sha in json.loads((d / "freeze.json").read_text()).items():
                 self.assertEqual(digest(d / f), sha)
@@ -64,7 +85,8 @@ class SingleChoiceCoverage(unittest.TestCase):
             for c in ("instance", "formula_sha256", "normalized_sha256", "structure_sha256", "motif_sha256"):
                 self.assertFalse({r[c] for r in tr} & {r[c] for r in te})
             group = origin if profile == "graph26" else lambda k: k.split("/")[0]
-            self.assertFalse({r["group"] for r in tr} & {group(r["instance"]) for r in te})
+            if profile != "rolling26":
+                self.assertFalse({r["group"] for r in tr} & {group(r["instance"]) for r in te})
             collection = collect(profile)
             bundle = joblib.load(d / "model.joblib")
             actual = bundle["motif_rule"].predict(collection.held_z)
@@ -99,6 +121,46 @@ class SingleChoiceCoverage(unittest.TestCase):
             (doc["covered_base_union"], doc["base_union"]), (len(reference & verified), len(reference))
         )
         self.assertEqual(doc["solved"], len(verified))
+
+    def test_algebra_holds_out_families_and_measures_every_single_choice(self):
+        from statistics import median
+        from collections import defaultdict
+        from smtselect.coverage.algebra_data import DIR as algebra, verify_freeze
+        from smtselect.coverage.algebra_train import features
+
+        verify_freeze()
+        train, test = (read_table(algebra / (s + "_features.csv.gz")) for s in ("development", "test"))
+        for field in (
+            "instance",
+            "family",
+            "formula_sha256",
+            "structure_sha256",
+            "base_sha256",
+            "eliminated_sha256",
+        ):
+            self.assertFalse({r[field] for r in train} & {r[field] for r in test})
+        selected = read_table(algebra / "predictions.csv.gz")
+        model = joblib.load(algebra / "model.joblib")["algebra_rule"]
+        self.assertEqual(model.predict(features(test)).tolist(), [int(r["index"]) for r in selected])
+        times = defaultdict(list)
+        for r in read_table(algebra / "test_base_runs.csv.gz"):
+            times[r["instance"], r["solver"]].append(
+                float(r["seconds"]) if r["result"] in ("sat", "unsat") else float("inf")
+            )
+        union = {k for (k, s), values in times.items() if median(values) <= 5}
+        observed = defaultdict(list)
+        for r in read_table(algebra / "live_runs.csv.gz"):
+            self.assertIn(r["started"], ("0", "1"))
+            observed[r["instance"]].append(r)
+        solved = set()
+        for r in selected:
+            visits = observed[r["instance"]]
+            self.assertEqual(len(visits), 3)
+            self.assertEqual({v["solver"] for v in visits}, {r["solver"]})
+            if sum(v["answer"] in ("sat", "unsat") for v in visits) >= 2:
+                solved.add(r["instance"])
+        summary = json.loads((algebra / "results.json").read_text())["all"]["selector"]
+        self.assertEqual((summary["solved"], summary["union"]), (len(solved & union), len(union)))
 
     def test_public_cohorts_and_online_models(self):
         from smtselect.coverage.official import prepare as historical

@@ -1,0 +1,15 @@
+{
+  "original": 1254,
+  "development": 1504,
+  "supplement": 1128,
+  "elimination_collisions": {
+    "development": 4
+  },
+  "supplement_families": {
+    "20170427-VeryMax": 512,
+    "20220315-MathProblems": 512,
+    "leipzig": 78,
+    "UltimateLassoRanker": 17,
+    "20250331-elster": 9
+  }
+}
