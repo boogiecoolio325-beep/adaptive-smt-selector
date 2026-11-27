@@ -1,0 +1,13 @@
+{
+  "promoted": true,
+  "profile": "structure_primary",
+  "original_minimum_hits": 1066,
+  "original_achieved_hits": 1076,
+  "fresh_hits": 3192,
+  "fresh_control_hits": 3191,
+  "fresh_union": 3245,
+  "model_sha256": "1a40fe1b3e90c081f9ea2a79207cbe4925d44500a3635d420a8d35bbf74e06eb",
+  "results_sha256": "20056b262d4cf01281d162006754a6e750d84f008a570997e001e90508bd4873",
+  "protocol_sha256": "3b5e56992e3e797db05a09e65bfb075dcecbc23f1d5bca5eec263d37753d0347",
+  "freeze_sha256": "0788cabbe33ca9f4f285c80d4e2f558a50b6f3929e47dcd94ae0472ba2772a2c"
+}

@@ -1,0 +1,152 @@
+{
+  "published_2026": {
+    "formula": {
+      "distinct_inputs": 1329,
+      "cells_with_conflicting_choices": 0,
+      "union": 1108,
+      "best_possible_hits": 1108,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 1281,
+      "cells_with_conflicting_choices": 1,
+      "union": 1108,
+      "best_possible_hits": 1107,
+      "unavoidable_misses": 1
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 1327,
+      "cells_with_conflicting_choices": 0,
+      "union": 1108,
+      "best_possible_hits": 1108,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 1327,
+      "cells_with_conflicting_choices": 0,
+      "union": 1108,
+      "best_possible_hits": 1108,
+      "unavoidable_misses": 0
+    }
+  },
+  "unseen_program": {
+    "formula": {
+      "distinct_inputs": 1024,
+      "cells_with_conflicting_choices": 0,
+      "union": 951,
+      "best_possible_hits": 951,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 995,
+      "cells_with_conflicting_choices": 0,
+      "union": 951,
+      "best_possible_hits": 951,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 1011,
+      "cells_with_conflicting_choices": 0,
+      "union": 951,
+      "best_possible_hits": 951,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 1011,
+      "cells_with_conflicting_choices": 0,
+      "union": 951,
+      "best_possible_hits": 951,
+      "unavoidable_misses": 0
+    }
+  },
+  "new_query": {
+    "formula": {
+      "distinct_inputs": 1024,
+      "cells_with_conflicting_choices": 0,
+      "union": 858,
+      "best_possible_hits": 858,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 1015,
+      "cells_with_conflicting_choices": 0,
+      "union": 858,
+      "best_possible_hits": 858,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 1018,
+      "cells_with_conflicting_choices": 0,
+      "union": 858,
+      "best_possible_hits": 858,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 1018,
+      "cells_with_conflicting_choices": 0,
+      "union": 858,
+      "best_possible_hits": 858,
+      "unavoidable_misses": 0
+    }
+  },
+  "new_session": {
+    "formula": {
+      "distinct_inputs": 1436,
+      "cells_with_conflicting_choices": 0,
+      "union": 1436,
+      "best_possible_hits": 1436,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 1127,
+      "cells_with_conflicting_choices": 0,
+      "union": 1436,
+      "best_possible_hits": 1436,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 1399,
+      "cells_with_conflicting_choices": 0,
+      "union": 1436,
+      "best_possible_hits": 1436,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 1427,
+      "cells_with_conflicting_choices": 0,
+      "union": 1436,
+      "best_possible_hits": 1436,
+      "unavoidable_misses": 0
+    }
+  },
+  "all_fresh": {
+    "formula": {
+      "distinct_inputs": 3484,
+      "cells_with_conflicting_choices": 0,
+      "union": 3245,
+      "best_possible_hits": 3245,
+      "unavoidable_misses": 0
+    },
+    "anonymous_neighborhood": {
+      "distinct_inputs": 3132,
+      "cells_with_conflicting_choices": 0,
+      "union": 3245,
+      "best_possible_hits": 3245,
+      "unavoidable_misses": 0
+    },
+    "numeric_and_motifs": {
+      "distinct_inputs": 3426,
+      "cells_with_conflicting_choices": 0,
+      "union": 3245,
+      "best_possible_hits": 3245,
+      "unavoidable_misses": 0
+    },
+    "numeric_motifs_and_context": {
+      "distinct_inputs": 3454,
+      "cells_with_conflicting_choices": 0,
+      "union": 3245,
+      "best_possible_hits": 3245,
+      "unavoidable_misses": 0
+    }
+  }
+}

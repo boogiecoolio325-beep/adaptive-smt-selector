@@ -1,0 +1,397 @@
+{
+  "published_2026": {
+    "total": 1329,
+    "budget_s": 1200.0,
+    "prediction": {
+      "solved": 1076,
+      "union": 1108,
+      "missing": 32,
+      "coverage": 0.9711191335740073
+    },
+    "outside_union": 221,
+    "selector": {
+      "solved": 1076,
+      "union": 1108,
+      "missing": 32,
+      "coverage": 0.9711191335740073
+    },
+    "successes_outside_reference": 4,
+    "reference_hits_solved_again": 1074,
+    "reference_hits_missing_in_live": 2,
+    "reference_misses_solved_in_live_union": 2,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 1022,
+        "union": 1108,
+        "missing": 86,
+        "coverage": 0.9223826714801444
+      },
+      "cvc5": {
+        "solved": 731,
+        "union": 1108,
+        "missing": 377,
+        "coverage": 0.6597472924187726
+      },
+      "yices2": {
+        "solved": 1013,
+        "union": 1108,
+        "missing": 95,
+        "coverage": 0.9142599277978339
+      }
+    },
+    "rescued_over_best_fixed": 78,
+    "lost_to_best_fixed": 24,
+    "launches": 1329,
+    "timing_all_instances": {
+      "selector": {
+        "solved": 1080,
+        "instances": 1329,
+        "solved_wall_s": 14985.294754,
+        "mean_solved_wall_s": 13.87527292037037,
+        "total_capped_wall_s": 307490.132382,
+        "mean_par2_s": 460.93701636869827
+      },
+      "z3": {
+        "solved": 1022,
+        "instances": 1329,
+        "solved_wall_s": 35335.05066323839,
+        "mean_solved_wall_s": 34.57441356481252,
+        "total_capped_wall_s": 383248.6148681026,
+        "mean_par2_s": 580.9895038850552
+      },
+      "cvc5": {
+        "solved": 731,
+        "instances": 1329,
+        "solved_wall_s": 47385.15960181877,
+        "mean_solved_wall_s": 64.82237975625003,
+        "total_capped_wall_s": 764985.1596018188,
+        "mean_par2_s": 1115.5644541774407
+      },
+      "yices2": {
+        "solved": 1013,
+        "instances": 1329,
+        "solved_wall_s": 10481.266512466595,
+        "mean_solved_wall_s": 10.346758650016382,
+        "total_capped_wall_s": 386277.6717091128,
+        "mean_par2_s": 578.5412088129922
+      }
+    }
+  },
+  "unseen_program": {
+    "total": 1024,
+    "budget_s": 1200.0,
+    "prediction": {
+      "solved": 928,
+      "union": 951,
+      "missing": 23,
+      "coverage": 0.9758149316508938
+    },
+    "outside_union": 73,
+    "selector": {
+      "solved": 928,
+      "union": 951,
+      "missing": 23,
+      "coverage": 0.9758149316508938
+    },
+    "successes_outside_reference": 0,
+    "reference_hits_solved_again": 926,
+    "reference_hits_missing_in_live": 2,
+    "reference_misses_solved_in_live_union": 2,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 932,
+        "union": 951,
+        "missing": 19,
+        "coverage": 0.9800210304942166
+      },
+      "cvc5": {
+        "solved": 702,
+        "union": 951,
+        "missing": 249,
+        "coverage": 0.7381703470031545
+      },
+      "yices2": {
+        "solved": 841,
+        "union": 951,
+        "missing": 110,
+        "coverage": 0.8843322818086226
+      }
+    },
+    "rescued_over_best_fixed": 14,
+    "lost_to_best_fixed": 18,
+    "launches": 1024,
+    "timing_all_instances": {
+      "selector": {
+        "solved": 928,
+        "instances": 1024,
+        "solved_wall_s": 9922.678405,
+        "mean_solved_wall_s": 10.692541384698277,
+        "total_capped_wall_s": 125122.678405,
+        "mean_par2_s": 234.6901156298828
+      },
+      "z3": {
+        "solved": 932,
+        "instances": 1024,
+        "solved_wall_s": 21399.72813289892,
+        "mean_solved_wall_s": 22.961081687659785,
+        "total_capped_wall_s": 130110.30753839086,
+        "mean_par2_s": 236.5231720047841
+      },
+      "cvc5": {
+        "solved": 702,
+        "instances": 1024,
+        "solved_wall_s": 29982.83415211155,
+        "mean_solved_wall_s": 42.71058996027286,
+        "total_capped_wall_s": 416382.83415211155,
+        "mean_par2_s": 783.9676114766714
+      },
+      "yices2": {
+        "solved": 841,
+        "instances": 1024,
+        "solved_wall_s": 13054.10081308498,
+        "mean_solved_wall_s": 15.522117494750274,
+        "total_capped_wall_s": 218983.08619383327,
+        "mean_par2_s": 441.6543953252783
+      }
+    }
+  },
+  "new_query": {
+    "total": 1024,
+    "budget_s": 1200.0,
+    "prediction": {
+      "solved": 833,
+      "union": 858,
+      "missing": 25,
+      "coverage": 0.9708624708624709
+    },
+    "outside_union": 166,
+    "selector": {
+      "solved": 835,
+      "union": 858,
+      "missing": 23,
+      "coverage": 0.9731934731934732
+    },
+    "successes_outside_reference": 0,
+    "reference_hits_solved_again": 832,
+    "reference_hits_missing_in_live": 1,
+    "reference_misses_solved_in_live_union": 3,
+    "best_fixed": "yices2",
+    "fixed": {
+      "z3": {
+        "solved": 799,
+        "union": 858,
+        "missing": 59,
+        "coverage": 0.9312354312354313
+      },
+      "cvc5": {
+        "solved": 589,
+        "union": 858,
+        "missing": 269,
+        "coverage": 0.6864801864801865
+      },
+      "yices2": {
+        "solved": 811,
+        "union": 858,
+        "missing": 47,
+        "coverage": 0.9452214452214452
+      }
+    },
+    "rescued_over_best_fixed": 32,
+    "lost_to_best_fixed": 8,
+    "launches": 1024,
+    "timing_all_instances": {
+      "selector": {
+        "solved": 835,
+        "instances": 1024,
+        "solved_wall_s": 7549.403679999999,
+        "mean_solved_wall_s": 9.041202011976047,
+        "total_capped_wall_s": 229827.645161,
+        "mean_par2_s": 450.34121453125
+      },
+      "z3": {
+        "solved": 799,
+        "instances": 1024,
+        "solved_wall_s": 24120.962314923527,
+        "mean_solved_wall_s": 30.188939067488768,
+        "total_capped_wall_s": 284530.9763413307,
+        "mean_par2_s": 550.8993772606675
+      },
+      "cvc5": {
+        "solved": 589,
+        "instances": 1024,
+        "solved_wall_s": 38018.46613823832,
+        "mean_solved_wall_s": 64.54748071008204,
+        "total_capped_wall_s": 560018.4661382383,
+        "mean_par2_s": 1056.6586583381234
+      },
+      "yices2": {
+        "solved": 811,
+        "instances": 1024,
+        "solved_wall_s": 5686.232562493999,
+        "mean_solved_wall_s": 7.011384170769419,
+        "total_capped_wall_s": 259327.55650479835,
+        "mean_par2_s": 504.77171148681055
+      }
+    }
+  },
+  "new_session": {
+    "total": 1436,
+    "budget_s": 1200.0,
+    "prediction": {
+      "solved": 1431,
+      "union": 1436,
+      "missing": 5,
+      "coverage": 0.9965181058495822
+    },
+    "outside_union": 0,
+    "selector": {
+      "solved": 1432,
+      "union": 1436,
+      "missing": 4,
+      "coverage": 0.9972144846796658
+    },
+    "successes_outside_reference": 0,
+    "reference_hits_solved_again": 1431,
+    "reference_hits_missing_in_live": 0,
+    "reference_misses_solved_in_live_union": 1,
+    "best_fixed": "yices2",
+    "fixed": {
+      "z3": {
+        "solved": 1376,
+        "union": 1436,
+        "missing": 60,
+        "coverage": 0.958217270194986
+      },
+      "cvc5": {
+        "solved": 1313,
+        "union": 1436,
+        "missing": 123,
+        "coverage": 0.9143454038997214
+      },
+      "yices2": {
+        "solved": 1432,
+        "union": 1436,
+        "missing": 4,
+        "coverage": 0.9972144846796658
+      }
+    },
+    "rescued_over_best_fixed": 1,
+    "lost_to_best_fixed": 1,
+    "launches": 1436,
+    "timing_all_instances": {
+      "selector": {
+        "solved": 1432,
+        "instances": 1436,
+        "solved_wall_s": 44862.013683,
+        "mean_solved_wall_s": 31.328221845670388,
+        "total_capped_wall_s": 49662.013683000005,
+        "mean_par2_s": 37.92619337256267
+      },
+      "z3": {
+        "solved": 1376,
+        "instances": 1436,
+        "solved_wall_s": 24989.553522801027,
+        "mean_solved_wall_s": 18.16101273459377,
+        "total_capped_wall_s": 96989.55352280103,
+        "mean_par2_s": 117.68074757855224
+      },
+      "cvc5": {
+        "solved": 1313,
+        "instances": 1436,
+        "solved_wall_s": 77653.450468475,
+        "mean_solved_wall_s": 59.1420034032559,
+        "total_capped_wall_s": 225253.450468475,
+        "mean_par2_s": 259.64724962985724
+      },
+      "yices2": {
+        "solved": 1432,
+        "instances": 1436,
+        "solved_wall_s": 55526.81994398264,
+        "mean_solved_wall_s": 38.775712251384526,
+        "total_capped_wall_s": 59953.98922734661,
+        "mean_par2_s": 45.35293867965365
+      }
+    }
+  },
+  "all_fresh": {
+    "total": 3484,
+    "budget_s": 1200.0,
+    "prediction": {
+      "solved": 3192,
+      "union": 3245,
+      "missing": 53,
+      "coverage": 0.9836671802773498
+    },
+    "outside_union": 239,
+    "selector": {
+      "solved": 3195,
+      "union": 3245,
+      "missing": 50,
+      "coverage": 0.9845916795069337
+    },
+    "successes_outside_reference": 0,
+    "reference_hits_solved_again": 3189,
+    "reference_hits_missing_in_live": 3,
+    "reference_misses_solved_in_live_union": 6,
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 3107,
+        "union": 3245,
+        "missing": 138,
+        "coverage": 0.9574730354391371
+      },
+      "cvc5": {
+        "solved": 2604,
+        "union": 3245,
+        "missing": 641,
+        "coverage": 0.8024653312788906
+      },
+      "yices2": {
+        "solved": 3084,
+        "union": 3245,
+        "missing": 161,
+        "coverage": 0.9503852080123266
+      }
+    },
+    "rescued_over_best_fixed": 123,
+    "lost_to_best_fixed": 35,
+    "launches": 3484,
+    "timing_all_instances": {
+      "selector": {
+        "solved": 3195,
+        "instances": 3484,
+        "solved_wall_s": 62334.09576800001,
+        "mean_solved_wall_s": 19.50988912926448,
+        "total_capped_wall_s": 404612.33724900003,
+        "mean_par2_s": 216.97304700574054
+      },
+      "z3": {
+        "solved": 3107,
+        "instances": 3484,
+        "solved_wall_s": 70510.24397062347,
+        "mean_solved_wall_s": 22.693995484590754,
+        "total_capped_wall_s": 511630.83740252256,
+        "mean_par2_s": 279.93979448066113
+      },
+      "cvc5": {
+        "solved": 2604,
+        "instances": 3484,
+        "solved_wall_s": 145654.75075882487,
+        "mean_solved_wall_s": 55.93500413165317,
+        "total_capped_wall_s": 1201654.7507588249,
+        "mean_par2_s": 648.0065300685491
+      },
+      "yices2": {
+        "solved": 3084,
+        "instances": 3484,
+        "solved_wall_s": 74267.15331956162,
+        "mean_solved_wall_s": 24.08143752255565,
+        "total_capped_wall_s": 538264.6319259782,
+        "mean_par2_s": 296.86198430527025
+      }
+    }
+  }
+}
