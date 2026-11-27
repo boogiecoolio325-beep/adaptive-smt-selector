@@ -57,6 +57,10 @@ def init(cpus, path, bins):
             from .incidence import function
 
             function()
+        if bundle.get("graph_context"):
+            from .context_graph import function
+
+            function()
     reg = json.loads((REF / "commands.json").read_text())["solvers"]
     prlimit = shutil.which("prlimit")
     if not prlimit:
@@ -92,6 +96,14 @@ def one(task):
 def measure(profile, formulas, bins, cache, workers):
     verify()
     path = DIR / profile
+    preds = read_table(path / "predictions.csv.gz")
+    old = {r["instance"]: r["formula_sha256"] for r in read_table(REF / "predictions.csv.gz")}
+    if len(preds) != len(old) or {r["instance"]: r["formula_sha256"] for r in preds} != old:
+        raise ValueError("held-out cohort changed")
+    measure_cohort(path, preds, formulas, bins, cache, workers, path)
+
+
+def measure_cohort(path, preds, formulas, bins, cache, workers, dest):
     for f, h in json.loads((path / "freeze.json").read_text()).items():
         if digest(path / f) != h:
             raise ValueError("changed model or prediction: " + f)
@@ -99,19 +111,22 @@ def measure(profile, formulas, bins, cache, workers):
     for s, b in zip(SOLVERS, bins):
         if digest(Path(b)) != reg[s]["sha256"]:
             raise ValueError("unexpected binary: " + s)
-    preds = read_table(path / "predictions.csv.gz")
-    old = {r["instance"]: r["formula_sha256"] for r in read_table(REF / "predictions.csv.gz")}
-    if len(preds) != len(old) or {r["instance"]: r["formula_sha256"] for r in preds} != old:
-        raise ValueError("held-out cohort changed")
+    if not preds or len({r["instance"] for r in preds}) != len(preds) or workers < 1:
+        raise ValueError("a nonempty cohort of distinct formulas and at least one worker are required")
+    dest.mkdir(parents=True, exist_ok=True)
     # No per-instance answer is read during this stage.
     from smtselect.features import formula_input
 
     for p in preds:
         k = p["instance"]
-        if hashlib.sha256(formula_input((formulas / k).read_bytes())[0]).hexdigest() != old[k]:
+        if hashlib.sha256(formula_input((formulas / k).read_bytes())[0]).hexdigest() != p["formula_sha256"]:
             raise ValueError("wrong raw formula")
     cache.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(cache / (profile + "-" + digest(path / "freeze.json")[:16] + ".sqlite3"))
+    identity = hashlib.sha256(digest(path / "freeze.json").encode())
+    for r in sorted(preds, key=lambda row: row["instance"]):
+        identity.update(r["instance"].encode() + b"\0" + r["formula_sha256"].encode())
+    cache_id = digest(path / "freeze.json")[:16] if dest == path else identity.hexdigest()[:24]
+    db = sqlite3.connect(cache / (path.name + "-" + cache_id + ".sqlite3"))
     db.execute("PRAGMA journal_mode=WAL")
     db.execute(
         "CREATE TABLE IF NOT EXISTS live(instance TEXT PRIMARY KEY,solver TEXT,cpu INTEGER,preparation REAL,inference REAL,launched INTEGER,status TEXT,answer TEXT,elapsed REAL,detail TEXT)"
@@ -137,11 +152,11 @@ def measure(profile, formulas, bins, cache, workers):
                 print("actual deployed decisions", i + len(done), "/", len(preds), flush=True)
     if db.execute("SELECT count(*) FROM live").fetchone()[0] != len(preds):
         raise ValueError("incomplete live run")
-    with writer(path / "live.csv.gz", FIELDS) as out:
+    with writer(dest / "live.csv.gz", FIELDS) as out:
         out.writerows(dict(zip(FIELDS, r)) for r in db.execute("SELECT * FROM live ORDER BY instance"))
     db.close()
     put_json(
-        path / "live_machine.json",
+        dest / "live_machine.json",
         dict(
             host=os.uname().nodename,
             cpus=alloc,
@@ -156,10 +171,14 @@ def score(profile):
     path = DIR / profile
     live = read_table(path / "live.csv.gz")
     choice = {r["instance"]: r["solver"] for r in read_table(path / "predictions.csv.gz")}
+    summary = grade_live(live, choice, read_table(REF / "reference.csv.gz"), known_answers())
+    put_json(path / "live_results.json", summary)
+    print(summary, flush=True)
+
+
+def grade_live(live, choice, reference, known):
     if len(live) != len(choice) or {r["instance"]: r["solver"] for r in live} != choice:
         raise ValueError("different deployment choices")
-    known = known_answers()
-    reference = read_table(REF / "reference.csv.gz")
     t = align(live, reference, known)
     truth = {r["instance"]: r["status"] for r in reference if r["status"] in ("sat", "unsat")}
     solved = []
@@ -205,8 +224,7 @@ def score(profile):
         launches=sum(int(r["launched"]) for r in live),
         timing_all_instances=timings,
     )
-    put_json(path / "live_results.json", summary)
-    print(summary, flush=True)
+    return summary
 
 
 if __name__ == "__main__":

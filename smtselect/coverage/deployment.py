@@ -18,6 +18,18 @@ def deployed_profile(role, root=DIR):
     return name
 
 
+def serving_profile(role, root):
+    release = root / "transfer/release.json"
+    if role == "primary" and release.is_file():
+        selection = json.loads(release.read_text())
+        if selection["promoted"]:
+            name = selection["profile"]
+            if name != "structure_primary" or digest(root / "transfer" / name / "model.joblib") != selection["model_sha256"]:
+                raise ValueError("different promoted transfer model")
+            return name
+    return deployed_profile(role, root / "single")
+
+
 def select():
     details = {}
     for use, suffix in (("primary", "temporal"), ("unseen_program", "cold")):

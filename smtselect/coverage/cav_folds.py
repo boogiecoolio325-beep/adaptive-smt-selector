@@ -80,17 +80,19 @@ def check_file(task):
     return expected_solver
 
 
-def verify_files(root, workers, profiles):
+def verify_files(root, workers, profiles, directory=DIR, control=False):
     folds = {}
     for name in profiles:
-        path = DIR / name
+        path = directory / name
         lock = json.loads((path / "freeze.json").read_text())
-        for f in ("model.joblib", "predictions.csv.gz"):
+        model = "baseline.joblib" if control else "model.joblib"
+        field = "baseline_solver" if control else "solver"
+        for f in (model, "predictions.csv.gz"):
             if digest(path / f) != lock[f]:
                 raise ValueError("changed frozen file: " + f)
         rows = read_table(path / "predictions.csv.gz")
-        tasks = ((root / r["instance"], r["solver"], r["formula_sha256"]) for r in rows)
-        with ProcessPoolExecutor(workers, initializer=initialize, initargs=(path / "model.joblib",)) as pool:
+        tasks = ((root / r["instance"], r[field], r["formula_sha256"]) for r in rows)
+        with ProcessPoolExecutor(workers, initializer=initialize, initargs=(path / model,)) as pool:
             choices = Counter(pool.map(check_file, tasks, chunksize=8))
         result = dict(
             instances=sum(choices.values()), choices=choices, freeze_sha256=digest(path / "freeze.json")
@@ -98,7 +100,8 @@ def verify_files(root, workers, profiles):
         if name in PROGRAM_FOLDS:
             folds[name] = result
         else:
-            put_json(path / "online_verification.json", result)
+            filename = "control_online_verification.json" if control else "online_verification.json"
+            put_json(path / filename, result)
         print(name, result["instances"], flush=True)
     if folds.keys() == set(PROGRAM_FOLDS):
         put_json(
@@ -111,9 +114,11 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify-files", type=Path, help="repeat every frozen decision on the original QF_NIA files")
     p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--directory", type=Path, default=DIR)
+    p.add_argument("--control", action="store_true", help="verify the separately fitted control model")
     p.add_argument("--source", nargs="+", default=[*PROGRAM_FOLDS, "single_program", "single_family"])
     args = p.parse_args()
     if args.verify_files:
-        verify_files(args.verify_files, args.workers, args.source)
+        verify_files(args.verify_files, args.workers, args.source, args.directory, args.control)
     else:
         summarize()

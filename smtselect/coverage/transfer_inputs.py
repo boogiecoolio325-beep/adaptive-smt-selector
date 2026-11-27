@@ -83,12 +83,19 @@ def cohort_features(store, manifest, source):
     return [{**lookup[r["instance"], r["formula_sha256"]], **r} for r in manifest]
 
 
-def measurements(directory, hosts):
+def measurements(directory, hosts, manifest):
+    """Require the registered formula, solver and host for every observation."""
     records = []
     for host in hosts:
         if not (directory / host / "machine.json").is_file():
             raise ValueError(f"incomplete measurements for {directory.name} on {host}")
-        records.extend(read_table(directory / host / "reference.csv.gz"))
+        observations = read_table(directory / host / "reference.csv.gz")
+        expected = {(r["instance"], solver) for r in manifest if r["node"] == host for solver in SOLVERS}
+        if len(observations) != len(expected) or {(r["instance"], r["solver"]) for r in observations} != expected:
+            raise ValueError(f"observations differ from the registered sample on {host}")
+        records.extend(observations)
+    if len(records) != len(manifest) * len(SOLVERS):
+        raise ValueError("missing host in observations")
     return records
 
 
@@ -103,10 +110,10 @@ def cross_year(store, preliminary=False):
     old_manifest = read_table(matched.DIR / "training_inputs.csv.gz")
     source_rows = cohort_features(store, old_manifest, "matched")
     extra_inputs = cohort_features(store, read_table(DIR / (DEV + ".csv.gz")), "cav")
-    records = measurements(matched.DIR, ("node4", "node5"))
+    records = measurements(matched.DIR, ("node4", "node5"), old_manifest)
     if not preliminary:
         source_rows += extra_inputs
-        records += measurements(DIR / DEV, ("node4", "node5"))
+        records += measurements(DIR / DEV, ("node4", "node5"), extra_inputs)
     local = isolated([r for r in source_rows if origin(r["instance"]) not in reserved], target, None)
     ids = {r["instance"] for r in local}
     times = align(local, [r for r in records if r["instance"] in ids])

@@ -28,6 +28,10 @@ COVERAGE_GROUPS = {
     "scrambled": ("order25", "order26", "order_program26"),
     "robust": ("robust25", "robust26", "robust_local"),
 }
+TRANSFER_NAMES = ("structure_primary", "structure_single_family", *(f"structure_cav_fold{i}" for i in range(4)))
+COVERAGE_GROUPS["transfer"] = tuple(
+    n for n in TRANSFER_NAMES if (DEFAULT_MODEL.parents[1] / "studies/coverage/transfer" / n / "model.joblib").is_file()
+)
 COVERAGE_DIRS = {name: folder for folder, entries in COVERAGE_GROUPS.items() for name in entries}
 
 def main():
@@ -58,9 +62,9 @@ def main():
     if args.coverage:
         from .coverage.serve import decide as cover
         if args.coverage in ("primary", "unseen_program"):
-            from .coverage.deployment import deployed_profile
+            from .coverage.deployment import serving_profile
             try:
-                args.coverage = deployed_profile(args.coverage, DEFAULT_MODEL.parents[1] / "studies/coverage/single")
+                args.coverage = serving_profile(args.coverage, DEFAULT_MODEL.parents[1] / "studies/coverage")
             except (OSError, ValueError) as exc:
                 parser.error(str(exc))
         directory = DEFAULT_MODEL.parents[1] / "studies/coverage" / COVERAGE_DIRS[args.coverage]
@@ -84,6 +88,9 @@ def main():
             library()
         if bundle.get("incidence") and bundle["single"].kind != "fixed":
             from .coverage.incidence import function
+            function()
+        if bundle.get("graph_context"):
+            from .coverage.context_graph import function
             function()
         budget = bundle["limit_s"]
     elif args.fastest:
