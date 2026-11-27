@@ -1,0 +1,15 @@
+{
+  "seeds": {
+    "2025": 757067271,
+    "2026": 22731074
+  },
+  "binary_sha256": "1ea58f8841995e415777923d3f85bfeb4d749a0720cc88232ebf01bd4d52fa13",
+  "options": [
+    "-term_annot",
+    "pattern",
+    "-seed",
+    "YEAR_SEED"
+  ],
+  "scrambler_revision": "2f2dbcd69d98894031c6359add0a898cd071bd98",
+  "config_revision": "6e327cced1289e0925bb444de23ebc24f45db6a0"
+}

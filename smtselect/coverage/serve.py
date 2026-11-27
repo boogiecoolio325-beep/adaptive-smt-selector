@@ -13,6 +13,36 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "ordered" in bundle:
+        from .scrambled import features, design
+        from .official_model import transform
+
+        rule = bundle["ordered"]
+        if rule.model is None:
+            if not Path(path).is_file():
+                raise ValueError("input file not found")
+            parsed = perf_counter()
+            j = rule.anchor
+        else:
+            basic, counts, _ = features(Path(path).read_bytes())
+            z = (
+                design(basic[None, :], counts[None, :])
+                if bundle["view"] == "position"
+                else transform(basic[None, :])
+            )
+            parsed = perf_counter()
+            j = int(rule.predict(z)[0])
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            profile=bundle["source"],
+            objective="solved_union_coverage",
+            model=bundle["name"],
+            solver_input="original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=parsed - start,
+            inference_s=perf_counter() - parsed,
+        ), None
     if "neural" in bundle:
         from smtselect.features import FEATURES, extract_bytes
         from .motifs import extract as count

@@ -1,0 +1,32 @@
+{
+  "total": 1329,
+  "selector": {
+    "solved": 1048,
+    "union": 1127,
+    "missing": 79,
+    "coverage": 0.929902395740905
+  },
+  "best_fixed": "Z3-alpha2-base",
+  "fixed": {
+    "Z3-alpha2-base": {
+      "solved": 1039,
+      "union": 1127,
+      "missing": 88,
+      "coverage": 0.9219165927240461
+    },
+    "cvc5": {
+      "solved": 952,
+      "union": 1127,
+      "missing": 175,
+      "coverage": 0.84472049689441
+    },
+    "Yices2": {
+      "solved": 1006,
+      "union": 1127,
+      "missing": 121,
+      "coverage": 0.8926353149955635
+    }
+  },
+  "gained_over_best_fixed": 16,
+  "lost_to_best_fixed": 7
+}

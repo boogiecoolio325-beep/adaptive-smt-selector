@@ -91,7 +91,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","rolling26","neural25","neural26","neural_program26","comp22","comp23","comp24","cav25","local","panel","rewrite","algebra"),
+    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","rolling26","neural25","neural26","neural_program26","order25","order26","order_program26","comp22","comp23","comp24","cav25","local","panel","rewrite","algebra"),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -105,7 +105,7 @@ def main():
     if args.run and (args.fixed_plan or args.plan or args.joint_plan):
         parser.error("live solving starts exactly one solver; schedule output is available for historical replay")
     if not any((args.coverage,args.fastest,args.model,args.fixed_plan,args.plan,args.joint_plan)):
-        args.coverage = "cross26"
+        args.coverage = "temporal26"
     if args.fixed_plan and (args.plan or args.joint_plan):
         parser.error("choose either a fixed plan or model-based scheduling")
     if args.fastest and (args.plan or args.joint_plan):
@@ -124,6 +124,8 @@ def main():
             directory = directory / "motifs"
         if args.coverage in ("neural25","neural26","neural_program26"):
             directory = directory / "multitask"
+        if args.coverage in ("order25","order26","order_program26"):
+            directory = directory / "scrambled"
         bundle = joblib.load(directory / args.coverage / "model.joblib")
         if (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed") or args.coverage == "algebra" or bundle.get("enriched", False):
             from .coverage.rewrite import library

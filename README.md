@@ -10,7 +10,7 @@
 
 ## 使用
 
-从仓库根目录运行。默认使用 1200 秒的 SMT-COMP 跨年配置。本机 5 秒配置可用 `--coverage panel` 指定。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。
+从仓库根目录运行。默认策略为 `temporal26`，使用求解前已经公开的上一届完整合格训练集，针对 1200 秒运行预算训练。`--coverage cross26` 可重现原来只用部分开发家族的默认配置。本机 5 秒盲测用 `--coverage rewrite` 重现。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。默认预处理首次使用时通过 C++17 编译器编译结构提取模块，后续调用复用缓存。
 
 ```bash
 python3 -m venv .venv
@@ -18,7 +18,7 @@ python3 -m venv .venv
 .venv/bin/python -m smtselect examples/product.smt2
 .venv/bin/python -m smtselect --coverage temporal26 --run examples/commands.json examples/product.smt2
 .venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
-.venv/bin/python -m smtselect --coverage panel --run examples/commands-fastest-local.json examples/product.smt2
+.venv/bin/python -m smtselect --coverage rewrite --run examples/commands-fastest-local.json examples/product.smt2
 ```
 
 只预测时无需安装外部求解器。使用 `--run` 时将配置中的命令指向对应版本，程序把实际输入文件追加到参数数组末尾。带斜杠的命令相对路径以配置文件所在目录为起点。[本机 5 秒命令表](examples/commands-fastest-local.json) · [SMT-COMP 2026 命令表](examples/commands.json)

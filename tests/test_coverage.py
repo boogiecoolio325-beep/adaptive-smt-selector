@@ -71,6 +71,56 @@ class RewriteTests(unittest.TestCase):
 
 
 class SingleChoiceCoverage(unittest.TestCase):
+    def test_partial_label_gradient_rewards_any_successful_solver(self):
+        from scipy.special import softmax
+        from smtselect.coverage.multitask import partial_gradient
+
+        z = np.array([[0.3, -0.8, 0.5]])
+        mask = np.array([[True, False, True]])
+        expected = partial_gradient(z, mask)[0]
+        for j in range(3):
+            perturbed = np.zeros_like(z)
+            perturbed[0, j] = 1.0e-5
+
+            def loss(x):
+                return -np.log(softmax(x, axis=1)[mask].sum())
+
+            self.assertAlmostEqual(
+                expected[j], (loss(z + perturbed) - loss(z - perturbed)) / 0.00002, places=6
+            )
+        for accepted in (np.ones_like(mask), np.zeros_like(mask)):
+            np.testing.assert_array_equal(partial_gradient(z, accepted), np.zeros_like(z))
+
+    def test_multitask_routes_reproduce_frozen_outcomes(self):
+        from smtselect.coverage.multitask_train import DIR as root, PROFILES, dataset
+        from smtselect.coverage.motif_data import evaluation
+        from smtselect.coverage.temporal import origin
+
+        for profile in PROFILES:
+            d = root / profile
+            train, test, groups, _, _, _, _, _, zt, _ = dataset(profile)
+            self.assertFalse(set(train) & set(test))
+            if profile == "neural25":
+                self.assertFalse(set(groups) & {k.split("/")[0] for k in test})
+            if profile == "neural_program26":
+                self.assertFalse(set(groups) & {origin(k) for k in test})
+            rows = read_table(d / "predictions.csv.gz")
+            model = joblib.load(d / "model.joblib")
+            np.testing.assert_array_equal(
+                model["neural"].predict(zt), [model["solvers"].index(r["solver"]) for r in rows]
+            )
+            wall, answered, names = evaluation("graph25" if profile == "neural25" else "graph26", test)
+            solved = 0
+            for i, r in enumerate(rows):
+                j = names.index(r["solver"])
+                solved += (
+                    answered[i, j]
+                    and wall[i, j] + float(r["preparation_s"]) + float(r["inference_s"]) <= 1200.0
+                )
+            expected = json.loads((d / "results.json").read_text())["selector"]
+            self.assertEqual(expected["solved"], solved)
+            self.assertEqual(expected["union"], (answered & (wall <= 1200)).any(axis=1).sum())
+
     def test_graph_training_exclusions_choices_and_outcomes(self):
         from smtselect.coverage.motif_data import collect, evaluation
         from smtselect.coverage.motifs import DIR as graph
