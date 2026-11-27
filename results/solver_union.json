@@ -1,0 +1,379 @@
+{
+  "full_competition": {
+    "2025": {
+      "instances": 12278,
+      "union_solved": 10206
+    },
+    "2026": {
+      "instances": 2855,
+      "union_solved": 2383
+    }
+  },
+  "family_holdout_2025": {
+    "instances": 1589,
+    "fixed_solved": {
+      "Z3-alpha-base": 957,
+      "cvc5": 1098,
+      "Yices2": 1046
+    },
+    "union_solved": 1183,
+    "union_fastest_par2_s": 636.5320446653935,
+    "selector_solved": 964,
+    "plan_solved": 1055,
+    "coverage_baseline": "cvc5",
+    "gains": 53,
+    "losses": 187,
+    "exact_mcnemar_p_under_instance_independence": 1.0423693687260934e-18,
+    "missed_only_by_overhead": 0,
+    "by_solver_set": [
+      {
+        "solvers": [],
+        "instances": 406,
+        "selector_solved": 0,
+        "solvable_but_missed": 0,
+        "plan_solved": 0
+      },
+      {
+        "solvers": [
+          "Yices2"
+        ],
+        "instances": 35,
+        "selector_solved": 3,
+        "solvable_but_missed": 32,
+        "plan_solved": 31
+      },
+      {
+        "solvers": [
+          "cvc5"
+        ],
+        "instances": 111,
+        "selector_solved": 0,
+        "solvable_but_missed": 111,
+        "plan_solved": 0
+      },
+      {
+        "solvers": [
+          "cvc5",
+          "Yices2"
+        ],
+        "instances": 80,
+        "selector_solved": 5,
+        "solvable_but_missed": 75,
+        "plan_solved": 68
+      },
+      {
+        "solvers": [
+          "Z3-alpha-base"
+        ],
+        "instances": 8,
+        "selector_solved": 8,
+        "solvable_but_missed": 0,
+        "plan_solved": 8
+      },
+      {
+        "solvers": [
+          "Z3-alpha-base",
+          "Yices2"
+        ],
+        "instances": 42,
+        "selector_solved": 42,
+        "solvable_but_missed": 0,
+        "plan_solved": 42
+      },
+      {
+        "solvers": [
+          "Z3-alpha-base",
+          "cvc5"
+        ],
+        "instances": 18,
+        "selector_solved": 17,
+        "solvable_but_missed": 1,
+        "plan_solved": 17
+      },
+      {
+        "solvers": [
+          "Z3-alpha-base",
+          "cvc5",
+          "Yices2"
+        ],
+        "instances": 889,
+        "selector_solved": 889,
+        "solvable_but_missed": 0,
+        "plan_solved": 889
+      }
+    ],
+    "by_family": [
+      {
+        "family": "20210219-Dartagnan",
+        "instances": 180,
+        "union": 175,
+        "selector_solved": 175,
+        "gains": 8,
+        "losses": 0
+      },
+      {
+        "family": "20220315-MathProblems",
+        "instances": 553,
+        "union": 235,
+        "selector_solved": 65,
+        "gains": 5,
+        "losses": 152
+      },
+      {
+        "family": "AProVE",
+        "instances": 757,
+        "union": 746,
+        "selector_solved": 721,
+        "gains": 40,
+        "losses": 11
+      },
+      {
+        "family": "mcm",
+        "instances": 99,
+        "union": 27,
+        "selector_solved": 3,
+        "gains": 0,
+        "losses": 24
+      }
+    ]
+  },
+  "external_2026": {
+    "instances": 1329,
+    "fixed_solved": {
+      "Z3-alpha2-base": 1039,
+      "cvc5": 952,
+      "Yices2": 1006
+    },
+    "union_solved": 1127,
+    "union_fastest_par2_s": 378.1317917461866,
+    "selector_solved": 1045,
+    "plan_solved": 1045,
+    "coverage_baseline": "Z3-alpha2-base",
+    "gains": 9,
+    "losses": 3,
+    "exact_mcnemar_p_under_instance_independence": 0.14599609375,
+    "missed_only_by_overhead": 0,
+    "by_solver_set": [
+      {
+        "solvers": [],
+        "instances": 202,
+        "selector_solved": 0,
+        "solvable_but_missed": 0,
+        "plan_solved": 0
+      },
+      {
+        "solvers": [
+          "Yices2"
+        ],
+        "instances": 21,
+        "selector_solved": 4,
+        "solvable_but_missed": 17,
+        "plan_solved": 4
+      },
+      {
+        "solvers": [
+          "cvc5"
+        ],
+        "instances": 18,
+        "selector_solved": 0,
+        "solvable_but_missed": 18,
+        "plan_solved": 0
+      },
+      {
+        "solvers": [
+          "cvc5",
+          "Yices2"
+        ],
+        "instances": 49,
+        "selector_solved": 5,
+        "solvable_but_missed": 44,
+        "plan_solved": 5
+      },
+      {
+        "solvers": [
+          "Z3-alpha2-base"
+        ],
+        "instances": 50,
+        "selector_solved": 48,
+        "solvable_but_missed": 2,
+        "plan_solved": 48
+      },
+      {
+        "solvers": [
+          "Z3-alpha2-base",
+          "Yices2"
+        ],
+        "instances": 104,
+        "selector_solved": 104,
+        "solvable_but_missed": 0,
+        "plan_solved": 104
+      },
+      {
+        "solvers": [
+          "Z3-alpha2-base",
+          "cvc5"
+        ],
+        "instances": 53,
+        "selector_solved": 52,
+        "solvable_but_missed": 1,
+        "plan_solved": 52
+      },
+      {
+        "solvers": [
+          "Z3-alpha2-base",
+          "cvc5",
+          "Yices2"
+        ],
+        "instances": 832,
+        "selector_solved": 832,
+        "solvable_but_missed": 0,
+        "plan_solved": 832
+      }
+    ],
+    "by_family": [
+      {
+        "family": "20170427-VeryMax",
+        "instances": 1108,
+        "union": 950,
+        "selector_solved": 894,
+        "gains": 9,
+        "losses": 3
+      },
+      {
+        "family": "20210219-Dartagnan",
+        "instances": 22,
+        "union": 22,
+        "selector_solved": 22,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "20220315-MathProblems",
+        "instances": 61,
+        "union": 31,
+        "selector_solved": 10,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "20230321-UltimateAutomizerSvcomp2023",
+        "instances": 4,
+        "union": 2,
+        "selector_solved": 2,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "20230328-sqrtmodinv-hoenicke",
+        "instances": 1,
+        "union": 1,
+        "selector_solved": 1,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "20250331-elster",
+        "instances": 3,
+        "union": 0,
+        "selector_solved": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "AProVE",
+        "instances": 94,
+        "union": 94,
+        "selector_solved": 92,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "LassoRanker",
+        "instances": 6,
+        "union": 6,
+        "selector_solved": 6,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "UltimateLassoRanker",
+        "instances": 2,
+        "union": 2,
+        "selector_solved": 2,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "calypto",
+        "instances": 10,
+        "union": 9,
+        "selector_solved": 9,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "leipzig",
+        "instances": 8,
+        "union": 8,
+        "selector_solved": 7,
+        "gains": 0,
+        "losses": 0
+      },
+      {
+        "family": "mcm",
+        "instances": 10,
+        "union": 2,
+        "selector_solved": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    ]
+  },
+  "training_size_diagnostic": [
+    {
+      "training_fraction": 0.1,
+      "training_instances": 1070,
+      "repeats": 20,
+      "mean_solved": 1040.05,
+      "min_solved": 1031,
+      "max_solved": 1047,
+      "mean_par2_s": 536.521756178531
+    },
+    {
+      "training_fraction": 0.25,
+      "training_instances": 2672,
+      "repeats": 20,
+      "mean_solved": 1046.35,
+      "min_solved": 1038,
+      "max_solved": 1063,
+      "mean_par2_s": 525.904213090425
+    },
+    {
+      "training_fraction": 0.5,
+      "training_instances": 5344,
+      "repeats": 20,
+      "mean_solved": 1043.35,
+      "min_solved": 1036,
+      "max_solved": 1048,
+      "mean_par2_s": 530.4624591364831
+    },
+    {
+      "training_fraction": 0.75,
+      "training_instances": 8017,
+      "repeats": 20,
+      "mean_solved": 1043.2,
+      "min_solved": 1039,
+      "max_solved": 1047,
+      "mean_par2_s": 530.1003953593688
+    },
+    {
+      "training_fraction": 1.0,
+      "training_instances": 10689,
+      "repeats": 1,
+      "mean_solved": 1045.0,
+      "min_solved": 1045,
+      "max_solved": 1045,
+      "mean_par2_s": 525.6543796651582
+    }
+  ]
+}

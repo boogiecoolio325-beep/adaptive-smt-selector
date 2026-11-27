@@ -97,3 +97,20 @@ class EvidenceTests(unittest.TestCase):
                     branch = "le" if float(row[cols[node["feature"]]]) <= node["threshold"] else "gt"
                     node = node[branch]
                 self.assertEqual(node, bundle["solvers"][choice])
+
+    def test_union_summary_matches_solver_id_sets(self):
+        summary = json.loads((ROOT / "results/solver_union.json").read_text())
+        new, _ = novel_instances(self.previous, self.current)
+        for data, indices, key in [(self.previous, self.held, "family_holdout_2025"),
+                                   (self.current, new, "external_2026")]:
+            report = summary[key]
+            solved_sets = [set(data.ids[indices][data.cost[indices, j] <= LIMIT]) for j in range(3)]
+            self.assertEqual(report["union_solved"], len(set.union(*solved_sets)))
+            patterns = report["by_solver_set"]
+            for row in patterns:
+                expected = set(data.ids[indices])
+                for solver, solved in zip(report["fixed_solved"], solved_sets):
+                    expected = expected & solved if solver in row["solvers"] else expected - solved
+                self.assertEqual(row["instances"], len(expected))
+            self.assertEqual(sum(r["solvable_but_missed"] for r in patterns),
+                             report["union_solved"] - report["selector_solved"])
