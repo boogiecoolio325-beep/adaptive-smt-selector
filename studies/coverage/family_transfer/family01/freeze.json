@@ -1,0 +1,8 @@
+{
+  "model.joblib": "0c11021772dae29a4ad1fc30b37c6a5282b8e299a3da9dd7386d88743c49cc86",
+  "baseline.joblib": "0c11021772dae29a4ad1fc30b37c6a5282b8e299a3da9dd7386d88743c49cc86",
+  "isolation.json": "f59ef13796e6bc1183a3d8c1747f0418c98c76efc85566640ef710a111e484d8",
+  "validation.json": "45a52770e2b7ffb7c6c8d5a4d26adb6115bd2f2850c27ba5065ebfd0852fe5c9",
+  "training.csv.gz": "51e61b68eaadf0888a62cbafa37820cd028433e6328a3a59d89ed29742d212f4",
+  "predictions.csv.gz": "ce2d2533e1980d19a4ab37da2ce2312a585c0c96d4c0192a3d6213bcf3ca12fa"
+}

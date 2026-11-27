@@ -1,0 +1,27 @@
+{
+  "test_families": [
+    "20210219-Dartagnan"
+  ],
+  "training_families": [
+    "20170427-VeryMax",
+    "2019-ezsmt",
+    "20220315-MathProblems",
+    "AProVE",
+    "LCTES",
+    "LassoRanker",
+    "UltimateAutomizer",
+    "UltimateLassoRanker",
+    "calypto",
+    "leipzig",
+    "mcm"
+  ],
+  "test": 374,
+  "training": 21604,
+  "matching_identifiers": {
+    "instance": 0,
+    "formula_sha256": 0,
+    "normalized_sha256": 0,
+    "structure_sha256": 0,
+    "motif_sha256": 0
+  }
+}
