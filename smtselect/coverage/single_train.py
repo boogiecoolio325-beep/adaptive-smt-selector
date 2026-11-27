@@ -1,7 +1,6 @@
 """Choose a routing policy using developmental solver answers only, then freeze its actions."""
 
 import argparse
-import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
@@ -15,7 +14,7 @@ from smtselect.data import digest
 from smtselect.study.data import TEST_FAMILIES, read_table, writer, put_json
 from . import single_model
 from .matched import ordered_key
-from .single_features import DIR, ID_FIELDS, LOGS, NAMES, archive
+from .single_features import DIR, ID_FIELDS, NAMES, archive, checked_counts
 from .standalone import SOLVERS
 from .temporal import origin
 
@@ -230,13 +229,13 @@ def train(profile, cache, workers):
     raw = archive(cache, keys)
     times = np.array([observed(raw, r["instance"])[0] for r in dev])
     index = {r["instance"]: i for i, r in enumerate(historical)}
-    hist = np.load(DIR / "cav.npz")["counts"]
+    hist = checked_counts("cav", historical)
     h = hist[[index[r["instance"]] for r in dev]]
     if profile in ("single_family", "single_program"):
         htest = hist[[index[r["instance"]] for r in test]]
         cap = 300.0
     else:
-        htest = np.load(DIR / "later.npz")["counts"]
+        htest = checked_counts("later", later)
         cap = 1200.0
     save_policy(profile, dev, test, h, htest, times, workers, cap)
 

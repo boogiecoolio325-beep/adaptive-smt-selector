@@ -1,14 +1,13 @@
 """Compare matched-version predictors learned at each fully observed development cutoff."""
 
 import argparse
-from pathlib import Path
 
 import numpy as np
 from threadpoolctl import threadpool_limits
 
 from smtselect.study.data import read_table
 from . import matched
-from .single_features import DIR
+from .single_features import DIR, checked_counts
 from .single_score import align
 from .single_train import isolated, save_policy
 
@@ -34,8 +33,8 @@ def train(profile, workers):
         if r["instance"] in ids
     ]
     rt = align(dev, runs)
-    hx = np.load(DIR / "matched.npz")["counts"][[index[r["instance"]] for r in dev]]
-    ht = np.load(DIR / "later.npz")["counts"]
+    hx = checked_counts("matched", rows)[[index[r["instance"]] for r in dev]]
+    ht = checked_counts("later", test)
     save_policy(profile, dev, test, hx, ht, rt, workers, cap, np.full(len(dev), cap))
 
 

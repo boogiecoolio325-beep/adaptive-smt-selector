@@ -19,7 +19,6 @@ from smtselect.data import digest
 from smtselect.fastest.local import physical_cpus
 from smtselect.runner import execute
 from smtselect.study.data import read_table, writer, put_json
-from .features import ROOT
 from .score import outcome
 from .serve import decide
 from .single_features import DIR
@@ -53,6 +52,10 @@ def init(cpus, path, bins):
 
         library()
         count_function()
+        if bundle.get("incidence"):
+            from .incidence import function
+
+            function()
     reg = json.loads((REF / "commands.json").read_text())["solvers"]
     prlimit = shutil.which("prlimit")
     if not prlimit:
@@ -191,12 +194,14 @@ def score(profile):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("measure", "score"))
-    p.add_argument("--source", default="window_temporal")
+    p.add_argument("--source", default="primary")
     p.add_argument("--formulas", type=Path)
     p.add_argument("--bins", nargs=3)
     p.add_argument("--cache", type=Path)
     p.add_argument("--workers", type=int, default=96)
     args = p.parse_args()
+    if args.source in ("primary", "unseen_program"):
+        args.source = json.loads((DIR / "deployment.json").read_text())[args.source]["profile"]
     if args.stage == "measure":
         measure(args.source, args.formulas, args.bins, args.cache, args.workers)
     else:

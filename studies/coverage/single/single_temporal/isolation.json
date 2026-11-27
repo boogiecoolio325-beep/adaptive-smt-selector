@@ -1,0 +1,21 @@
+{
+  "development": {
+    "samples": 20666,
+    "families": 12,
+    "programs": 1442
+  },
+  "test": {
+    "samples": 1329,
+    "families": 12,
+    "programs": 379
+  },
+  "shared_identifiers": {
+    "instance": 0,
+    "formula_sha256": 0,
+    "normalized_sha256": 0,
+    "structure_sha256": 0,
+    "motif_sha256": 0
+  },
+  "shared_programs": 303,
+  "grouping": "program"
+}

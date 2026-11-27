@@ -21,7 +21,7 @@ COVERAGE_GROUPS = {
     "": ("comp22", "comp23", "comp24", "cav25", "local", "panel", "rewrite", "algebra"),
     "single": ("single_family", "single_program", "single_temporal", "single_cold",
                "matched300", "matched1200", "matched300_cold", "matched1200_cold",
-               "window_temporal", "window_cold"),
+               "window_temporal", "window_cold", "incidence_temporal", "incidence_cold"),
     "official": ("family25", "cross26", "temporal26", "program26"),
     "motifs": ("graph25", "graph26", "rolling26"),
     "multitask": ("neural25", "neural26", "neural_program26"),
@@ -148,6 +148,9 @@ def main():
             from .coverage.rewrite import library
             count_function()
             library()
+        if bundle.get("incidence") and bundle["single"].kind != "fixed":
+            from .coverage.incidence import function
+            function()
         budget = bundle["limit_s"]
     elif args.fastest:
         from .fastest.serve import decide

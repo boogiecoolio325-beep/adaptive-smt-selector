@@ -1,6 +1,7 @@
 """Plot solved intersections on each study's actual three-binary union."""
 
 import json
+import math
 import matplotlib
 
 matplotlib.use("Agg")
@@ -46,20 +47,38 @@ def points():
         d["selector"]["union"],
     )
     d = load("robust/robust_local/results.json")["all"]
-    add("Local, default Z3 · 486 new formulas", d["selector"]["solved"],
-        d["fixed"][d["best_fixed"]]["solved"],d["selector"]["union"])
-    for name, filename, cap in (("Single engine · held-out CAV families","single/single_family",300),
-                                ("Single engine · held-out CAV programs","single/single_program",300),
-                                ("Single engine · local 2026, historical policy","standalone",1200)):
-        if (ROOT/filename/"results.json").exists():
-            d=load(filename+"/results.json")[str(cap)]
-            add(name,d["selector"]["solved"],d["fixed"][d["best_fixed"]]["solved"],d["selector"]["union"])
-    return rows
+    add(
+        "Local, default Z3 · 486 new formulas",
+        d["selector"]["solved"],
+        d["fixed"][d["best_fixed"]]["solved"],
+        d["selector"]["union"],
+    )
+    for name, filename, cap in (
+        ("Single engine · held-out CAV families", "single/single_family", 300),
+        ("Single engine · held-out CAV programs", "single/single_program", 300),
+        ("Single engine · local 2026, historical policy", "standalone", 1200),
+    ):
+        if (ROOT / filename / "results.json").exists():
+            d = load(filename + "/results.json")[str(cap)]
+            add(name, d["selector"]["solved"], d["fixed"][d["best_fixed"]]["solved"], d["selector"]["union"])
+    deployed = ROOT / "single/deployment.json"
+    if deployed.exists():
+        name = json.loads(deployed.read_text())["primary"]["profile"]
+        live = ROOT / "single" / name / "live_results.json"
+        if live.exists():
+            d = json.loads(live.read_text())
+            add(
+                "Single engine · deployed on 1,329 formulas",
+                d["selector"]["solved"],
+                d["fixed"][d["best_fixed"]]["solved"],
+                d["selector"]["union"],
+            )
+    return sorted(rows, key=lambda r: not r[0].startswith("Single engine"))
 
 
 def plot():
     rows = points()
-    fig, ax = plt.subplots(figsize=(10.7, 1.65 + len(rows)*.43), layout="constrained")
+    fig, ax = plt.subplots(figsize=(10.7, 1.65 + len(rows) * 0.43), layout="constrained")
     for i, (_, s, f, u) in enumerate(rows):
         ax.plot([s, f], [i, i], color="#889499", linewidth=2, zorder=1)
         ax.scatter(f, i, facecolors="white", edgecolors="#3f4a52", s=70, lw=1.6, zorder=2)
@@ -68,15 +87,16 @@ def plot():
     ax.axvline(100, color="#43525b", lw=0.9, ls="--")
     ax.set_yticks(range(len(rows)), [r[0] for r in rows])
     ax.invert_yaxis()
-    ax.set_xlim(70, 109)
-    ax.set_xticks([70, 75, 80, 85, 90, 95, 100])
+    left = min(70, 5 * math.floor(min(min(r[1], r[2]) for r in rows) / 5))
+    ax.set_xlim(left, 109)
+    ax.set_xticks(range(left, 101, 5))
     ax.set_xlabel("Coverage of the three-solver union (%)")
     ax.grid(axis="x", color="#dce2e3", lw=0.7)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0, pad=8)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.set_title(
-        "Single-solver selection on held-out QF_NIA formulas", loc="left", weight="bold", fontsize=13, pad=22
+    fig.suptitle(
+        "Single-solver selection on held-out QF_NIA formulas", x=0.008, ha="left", weight="bold", fontsize=14
     )
     legend = [
         Line2D([0], [0], ls="none", marker="o", color="#00776d", markersize=6, label="Selected solver"),
@@ -91,7 +111,7 @@ def plot():
             label="Strongest fixed solver",
         ),
     ]
-    ax.legend(handles=legend, loc="upper left", bbox_to_anchor=(0, 1.095), ncol=2, frameon=False, fontsize=8)
+    fig.legend(handles=legend, loc="outside lower center", ncol=2, frameon=False, fontsize=9)
     fig.savefig(ROOT / "union-coverage.png", dpi=160, facecolor="white")
     plt.close(fig)
 

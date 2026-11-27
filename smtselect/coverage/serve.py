@@ -24,13 +24,30 @@ def decide(bundle, path):
             parsed = perf_counter()
             j = rule.anchor
         else:
-            vector, counts, _ = features(Path(path).read_bytes())
+            raw = Path(path).read_bytes()
+            vector, counts, sha = features(raw)
+            if bundle.get("incidence"):
+                from . import incidence
+
+                extra, second_sha = incidence.features(raw)
+                if second_sha != sha:
+                    raise ValueError("incidence graph used different formula data")
             parsed = perf_counter()
-            j = int(rule.choose(design(vector[None,:],counts[None,:]))[0])
-        return dict(input=str(path),solver=bundle["solvers"][j],profile=bundle["source"],
-                    objective="solved_union_coverage",model=bundle["name"],solver_input="original",
-                    total_budget_s=bundle["limit_s"],feature_s=parsed-start,
-                    inference_s=perf_counter()-parsed), None
+            z = design(vector[None, :], counts[None, :])
+            if bundle.get("incidence"):
+                z = incidence.augment(z, extra[None, :])
+            j = int(rule.choose(z)[0])
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            profile=bundle["source"],
+            objective="solved_union_coverage",
+            model=bundle["name"],
+            solver_input="original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=parsed - start,
+            inference_s=perf_counter() - parsed,
+        ), None
     if "robust" in bundle:
         from .rewrite import prepare as bounded
 

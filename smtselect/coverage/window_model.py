@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import numpy as np
 from sklearn.cluster import MiniBatchKMeans
-from sklearn.ensemble import ExtraTreesRegressor, RandomForestRegressor
+from sklearn.ensemble import ExtraTreesClassifier, ExtraTreesRegressor, RandomForestRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
@@ -18,6 +18,54 @@ def targets(times, overhead):
     early = (adjusted <= 300.0).astype(float)
     final = (adjusted <= 1200.0).astype(float)
     return early, final - early, final
+
+
+PAIRS = ((0, 1), (0, 2), (1, 2))
+
+
+@dataclass
+class PairwiseHead:
+    population: object
+    directions: list
+
+    def scores(self, z):
+        x = z[:, :-WIDTH]
+        prevalence = self.population.predict(x)
+        result = np.tile(prevalence[:, [0]], (1, 3))
+        for p, ((i, j), direction) in enumerate(zip(PAIRS, self.directions)):
+            prob = direction if isinstance(direction, float) else direction.predict_proba(x)[:, 1]
+            difference = prevalence[:, p + 1] * (2 * prob - 1) / 3.0
+            result[:, i] += difference
+            result[:, j] -= difference
+        return result
+
+
+def pairwise(z, y, w):
+    x = z[:, :-WIDTH]
+    different = np.column_stack([y[:, i] != y[:, j] for i, j in PAIRS])
+    pop = ExtraTreesRegressor(
+        n_estimators=56, max_features=0.4, min_samples_leaf=6, max_depth=16, n_jobs=1, random_state=2026
+    )
+    pop.fit(x, np.column_stack((y.mean(axis=1), different)), sample_weight=w)
+    directions = []
+    for k, (i, j) in enumerate(PAIRS):
+        ix = different[:, k]
+        better = y[ix, i] > y[ix, j]
+        if len(set(better)) < 2:
+            p = (w[ix][better].sum() + 1.0) / (w[ix].sum() + 2.0)
+            directions.append(float(p))
+        else:
+            classifier = ExtraTreesClassifier(
+                n_estimators=64,
+                min_samples_leaf=4,
+                max_depth=18,
+                max_features=0.5,
+                n_jobs=1,
+                random_state=2026,
+            )
+            classifier.fit(x[ix], better.astype(int), sample_weight=w[ix])
+            directions.append(classifier)
+    return PairwiseHead(pop, directions)
 
 
 @dataclass
@@ -39,6 +87,8 @@ class ClusterForest:
 
 
 def head(kind, z, y, w, anchor):
+    if kind == "pairwise":
+        return pairwise(z, y, w)
     if kind == "cluster_forest":
         gate = head("cluster24", z, y, w, anchor)
         global_model = head("forest", z, y, w, anchor)

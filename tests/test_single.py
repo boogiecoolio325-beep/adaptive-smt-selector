@@ -33,6 +33,25 @@ class SingleEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "three independent"):
             grade(pred, runs[:-1], (10.0,))
 
+    def test_incidence_graph_tracks_variable_identity_across_atoms(self):
+        from smtselect.coverage.incidence import features as incidence, NAMES
+
+        raw = b"""(set-logic QF_NIA)
+(declare-const x Int)(declare-const y Int)(declare-const z Int)(declare-const w Int)
+(assert (= (* x x) y))(assert (> z w))(check-sat)"""
+        v, _ = incidence(raw)
+        fields = dict(zip(NAMES, v))
+        self.assertEqual(fields["components"], 2)
+        self.assertEqual(fields["repeated_factor_products"], 1)
+        self.assertEqual(fields["nonlinear_variables"], 2)
+        self.assertEqual(fields["incidence_edges"], 4)
+        link = raw.replace(b"(check-sat)", b"(assert (> y z))(assert (< x y))(check-sat)")
+        f = dict(zip(NAMES, incidence(link)[0]))
+        self.assertEqual(f["components"], 1)
+        self.assertEqual(f["cycle_rank"], 1)
+        self.assertEqual(f["linear_nonlinear_bridge_variables"], 2)
+        np.testing.assert_equal(incidence(link.replace(b"x", b"anonymous"))[0], incidence(link)[0])
+
     def test_late_completion_and_one_action_from_two_probabilities(self):
         from smtselect.coverage.window_model import targets, probabilities, DeadlinePolicy
 

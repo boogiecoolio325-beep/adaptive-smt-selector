@@ -1,0 +1,1164 @@
+{
+  "instances": 4679,
+  "union": 3612,
+  "different_feature_vectors": 4626,
+  "same_features_best_possible_solved": 3612,
+  "unavoidable_from_exact_feature_collisions": 0,
+  "conflicting_identical_vectors": [],
+  "groups": {
+    "1": {
+      "samples": 260,
+      "union": 225,
+      "solved": 222,
+      "fixed": [
+        190,
+        116,
+        220
+      ],
+      "training_support": 800,
+      "training_favorite": "yices2",
+      "features_quartiles": {
+        "active_vars": [
+          194.5,
+          222.0,
+          264.0
+        ],
+        "or_nodes": [
+          6.0,
+          7.0,
+          8.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          97.0,
+          242.0,
+          242.0
+        ],
+        "geometry_finite_int_vars": [
+          13.0,
+          26.0,
+          26.0
+        ],
+        "equalities": [
+          175.0,
+          207.0,
+          229.0
+        ],
+        "inequalities": [
+          198.75,
+          240.0,
+          290.0
+        ],
+        "shared_node_fraction": [
+          0.19997276688453158,
+          0.2059865095201252,
+          0.2158197433168726
+        ],
+        "max_log_abs_numeral": [
+          20.79441541679836,
+          20.79441541679836,
+          20.794415418661004
+        ]
+      }
+    },
+    "3": {
+      "samples": 504,
+      "union": 370,
+      "solved": 341,
+      "fixed": [
+        296,
+        196,
+        343
+      ],
+      "training_support": 929,
+      "training_favorite": "yices2",
+      "features_quartiles": {
+        "active_vars": [
+          306.0,
+          333.5,
+          366.0
+        ],
+        "or_nodes": [
+          8.0,
+          9.0,
+          10.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          250.0,
+          447.0,
+          459.0
+        ],
+        "geometry_finite_int_vars": [
+          26.0,
+          39.0,
+          39.0
+        ],
+        "equalities": [
+          254.0,
+          306.0,
+          327.0
+        ],
+        "inequalities": [
+          309.75,
+          356.0,
+          399.25
+        ],
+        "shared_node_fraction": [
+          0.1919803234654758,
+          0.20075245563684868,
+          0.20920278092052405
+        ],
+        "max_log_abs_numeral": [
+          20.79441541679836,
+          20.794415418661004,
+          20.794415418661004
+        ]
+      }
+    },
+    "4": {
+      "samples": 305,
+      "union": 158,
+      "solved": 156,
+      "fixed": [
+        158,
+        121,
+        120
+      ],
+      "training_support": 1277,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          42.0,
+          47.0,
+          54.0
+        ],
+        "or_nodes": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          23.0,
+          40.0,
+          46.0
+        ],
+        "geometry_finite_int_vars": [
+          7.0,
+          12.0,
+          14.0
+        ],
+        "equalities": [
+          18.0,
+          23.0,
+          25.0
+        ],
+        "inequalities": [
+          43.0,
+          53.0,
+          60.0
+        ],
+        "shared_node_fraction": [
+          0.18695652173913044,
+          0.1956521739130435,
+          0.212
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.0986122886681096,
+          1.3862943611198906
+        ]
+      }
+    },
+    "5": {
+      "samples": 285,
+      "union": 281,
+      "solved": 281,
+      "fixed": [
+        271,
+        218,
+        272
+      ],
+      "training_support": 986,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          846.0,
+          1018.0,
+          1112.0
+        ],
+        "or_nodes": [
+          42.0,
+          93.0,
+          133.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          904.0,
+          1218.0,
+          2034.0
+        ],
+        "geometry_finite_int_vars": [
+          39.0,
+          60.0,
+          87.0
+        ],
+        "equalities": [
+          1127.0,
+          1640.0,
+          2471.0
+        ],
+        "inequalities": [
+          694.0,
+          1010.0,
+          1125.0
+        ],
+        "shared_node_fraction": [
+          0.13933290215282268,
+          0.16263172885217886,
+          0.17704476607202962
+        ],
+        "max_log_abs_numeral": [
+          1.3862943611198906,
+          1.6094379124341003,
+          3.4657359027997265
+        ]
+      }
+    },
+    "6": {
+      "samples": 90,
+      "union": 82,
+      "solved": 81,
+      "fixed": [
+        81,
+        77,
+        69
+      ],
+      "training_support": 247,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          1403.5,
+          1780.5,
+          2819.0
+        ],
+        "or_nodes": [
+          70.0,
+          135.5,
+          365.0
+        ],
+        "ite_nodes": [
+          11.0,
+          15.5,
+          25.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          4.0,
+          6.0,
+          12.0
+        ],
+        "geometry_finite_int_vars": [
+          112.0,
+          132.0,
+          185.25
+        ],
+        "equalities": [
+          1499.25,
+          1953.0,
+          2748.0
+        ],
+        "inequalities": [
+          190.25,
+          277.0,
+          473.0
+        ],
+        "shared_node_fraction": [
+          0.19152001895492418,
+          0.199893009867516,
+          0.20367598137059215
+        ],
+        "max_log_abs_numeral": [
+          11.090354888959125,
+          21.487562597823967,
+          21.487562597823967
+        ]
+      }
+    },
+    "7": {
+      "samples": 240,
+      "union": 162,
+      "solved": 149,
+      "fixed": [
+        149,
+        40,
+        111
+      ],
+      "training_support": 714,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          100.5,
+          121.0,
+          169.0
+        ],
+        "or_nodes": [
+          7.0,
+          9.0,
+          13.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          126.0,
+          153.0,
+          231.0
+        ],
+        "geometry_finite_int_vars": [
+          6.0,
+          8.0,
+          10.0
+        ],
+        "equalities": [
+          39.0,
+          55.0,
+          70.0
+        ],
+        "inequalities": [
+          110.75,
+          132.0,
+          177.0
+        ],
+        "shared_node_fraction": [
+          0.20754551286898784,
+          0.22509435699162295,
+          0.2512707954905862
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.6094379124341003,
+          10.819818283610305
+        ]
+      }
+    },
+    "8": {
+      "samples": 553,
+      "union": 338,
+      "solved": 312,
+      "fixed": [
+        312,
+        276,
+        313
+      ],
+      "training_support": 507,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          21.0,
+          36.0,
+          81.0
+        ],
+        "or_nodes": [
+          1.0,
+          3.0,
+          39.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          16.0,
+          45.0,
+          132.0
+        ],
+        "geometry_finite_int_vars": [
+          0.0,
+          3.0,
+          11.0
+        ],
+        "equalities": [
+          13.0,
+          87.0,
+          1348.0
+        ],
+        "inequalities": [
+          23.0,
+          31.0,
+          48.0
+        ],
+        "shared_node_fraction": [
+          0.07248576850094876,
+          0.2047244094488189,
+          0.3025210084033613
+        ],
+        "max_log_abs_numeral": [
+          0.6931471805599453,
+          5.54907608489522,
+          8.318010277546872
+        ]
+      }
+    },
+    "10": {
+      "samples": 382,
+      "union": 373,
+      "solved": 367,
+      "fixed": [
+        358,
+        271,
+        351
+      ],
+      "training_support": 835,
+      "training_favorite": "yices2",
+      "features_quartiles": {
+        "active_vars": [
+          709.0,
+          745.0,
+          774.0
+        ],
+        "or_nodes": [
+          12.0,
+          12.0,
+          20.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          328.0,
+          358.0,
+          420.0
+        ],
+        "geometry_finite_int_vars": [
+          18.0,
+          20.0,
+          22.0
+        ],
+        "equalities": [
+          554.5,
+          589.0,
+          615.0
+        ],
+        "inequalities": [
+          382.0,
+          407.0,
+          726.0
+        ],
+        "shared_node_fraction": [
+          0.2307692202355811,
+          0.23821518531845987,
+          0.24731180581439327
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.6094379124341003,
+          1.791759469228055
+        ]
+      }
+    },
+    "11": {
+      "samples": 562,
+      "union": 453,
+      "solved": 447,
+      "fixed": [
+        447,
+        232,
+        367
+      ],
+      "training_support": 1331,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          40.25,
+          49.5,
+          62.0
+        ],
+        "or_nodes": [
+          3.0,
+          4.0,
+          5.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          36.0,
+          51.0,
+          78.0
+        ],
+        "geometry_finite_int_vars": [
+          3.0,
+          4.0,
+          6.0
+        ],
+        "equalities": [
+          14.0,
+          18.0,
+          26.0
+        ],
+        "inequalities": [
+          45.0,
+          57.5,
+          70.0
+        ],
+        "shared_node_fraction": [
+          0.20169328349756485,
+          0.2137022397891963,
+          0.2317601792324177
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          4.61512051684126,
+          10.819818283610305
+        ]
+      }
+    },
+    "12": {
+      "samples": 222,
+      "union": 218,
+      "solved": 206,
+      "fixed": [
+        204,
+        112,
+        197
+      ],
+      "training_support": 606,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          487.5,
+          607.5,
+          739.75
+        ],
+        "or_nodes": [
+          12.25,
+          14.0,
+          18.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          502.0,
+          515.0,
+          963.0
+        ],
+        "geometry_finite_int_vars": [
+          26.0,
+          27.5,
+          39.0
+        ],
+        "equalities": [
+          337.25,
+          434.0,
+          482.0
+        ],
+        "inequalities": [
+          525.25,
+          675.0,
+          803.75
+        ],
+        "shared_node_fraction": [
+          0.18987841018890195,
+          0.20014586854094923,
+          0.21086523924899836
+        ],
+        "max_log_abs_numeral": [
+          20.79441541679836,
+          20.794415418661004,
+          20.794415418661004
+        ]
+      }
+    },
+    "14": {
+      "samples": 45,
+      "union": 45,
+      "solved": 45,
+      "fixed": [
+        45,
+        40,
+        44
+      ],
+      "training_support": 244,
+      "training_favorite": "cvc5",
+      "features_quartiles": {
+        "active_vars": [
+          42.0,
+          48.0,
+          78.0
+        ],
+        "or_nodes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          22.0,
+          24.0,
+          40.0
+        ],
+        "geometry_finite_int_vars": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equalities": [
+          33.0,
+          36.0,
+          60.0
+        ],
+        "inequalities": [
+          27.0,
+          32.0,
+          39.0
+        ],
+        "shared_node_fraction": [
+          0.304,
+          0.3092105263157895,
+          0.31932773109243695
+        ],
+        "max_log_abs_numeral": [
+          0.0,
+          0.0,
+          0.6931471805599453
+        ]
+      }
+    },
+    "15": {
+      "samples": 32,
+      "union": 12,
+      "solved": 2,
+      "fixed": [
+        2,
+        2,
+        12
+      ],
+      "training_support": 67,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          34.25,
+          91.5,
+          185.5
+        ],
+        "or_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          3.0,
+          4.0,
+          5.0
+        ],
+        "nonlinear_products": [
+          33.25,
+          90.5,
+          184.5
+        ],
+        "geometry_finite_int_vars": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "equalities": [
+          11.5,
+          19.0,
+          92.25
+        ],
+        "inequalities": [
+          0.0,
+          20.5,
+          68.25
+        ],
+        "shared_node_fraction": [
+          0.010667199746490889,
+          0.042374250340737135,
+          0.10538957099713822
+        ],
+        "max_log_abs_numeral": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "16": {
+      "samples": 7,
+      "union": 7,
+      "solved": 7,
+      "fixed": [
+        7,
+        7,
+        7
+      ],
+      "training_support": 1104,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          354.5,
+          364.0,
+          366.5
+        ],
+        "or_nodes": [
+          4.0,
+          7.0,
+          7.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          156.0,
+          312.0,
+          312.0
+        ],
+        "geometry_finite_int_vars": [
+          31.0,
+          32.0,
+          51.0
+        ],
+        "equalities": [
+          317.0,
+          427.0,
+          433.5
+        ],
+        "inequalities": [
+          385.5,
+          390.0,
+          395.0
+        ],
+        "shared_node_fraction": [
+          0.17930793897267333,
+          0.18010752688172044,
+          0.19563834786790696
+        ],
+        "max_log_abs_numeral": [
+          2.4849066497880004,
+          3.7612001156935624,
+          3.7612001156935624
+        ]
+      }
+    },
+    "17": {
+      "samples": 385,
+      "union": 358,
+      "solved": 354,
+      "fixed": [
+        356,
+        277,
+        337
+      ],
+      "training_support": 836,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          162.0,
+          324.0,
+          423.0
+        ],
+        "or_nodes": [
+          5.0,
+          8.0,
+          9.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          120.0,
+          131.0,
+          228.0
+        ],
+        "geometry_finite_int_vars": [
+          10.0,
+          12.0,
+          20.0
+        ],
+        "equalities": [
+          126.0,
+          270.0,
+          344.0
+        ],
+        "inequalities": [
+          149.0,
+          219.0,
+          227.0
+        ],
+        "shared_node_fraction": [
+          0.20676691729323307,
+          0.22776679841897232,
+          0.2468525179856115
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.3862943611198906,
+          1.791759469228055
+        ]
+      }
+    },
+    "20": {
+      "samples": 301,
+      "union": 137,
+      "solved": 119,
+      "fixed": [
+        71,
+        21,
+        122
+      ],
+      "training_support": 941,
+      "training_favorite": "yices2",
+      "features_quartiles": {
+        "active_vars": [
+          685.0,
+          994.0,
+          1971.0
+        ],
+        "or_nodes": [
+          35.0,
+          51.0,
+          82.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          1744.0,
+          2451.0,
+          4560.0
+        ],
+        "geometry_finite_int_vars": [
+          24.0,
+          39.0,
+          120.0
+        ],
+        "equalities": [
+          675.0,
+          935.0,
+          1928.0
+        ],
+        "inequalities": [
+          724.0,
+          1057.0,
+          1609.0
+        ],
+        "shared_node_fraction": [
+          0.15152068682071423,
+          0.190112252209219,
+          0.21885362387494078
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.6094379124341003,
+          2.4849066497880004
+        ]
+      }
+    },
+    "21": {
+      "samples": 112,
+      "union": 65,
+      "solved": 65,
+      "fixed": [
+        65,
+        43,
+        51
+      ],
+      "training_support": 498,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          136.0,
+          211.0,
+          294.0
+        ],
+        "or_nodes": [
+          3.0,
+          5.0,
+          5.25
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          53.0,
+          91.5,
+          130.0
+        ],
+        "geometry_finite_int_vars": [
+          5.0,
+          9.0,
+          10.0
+        ],
+        "equalities": [
+          45.0,
+          55.0,
+          65.0
+        ],
+        "inequalities": [
+          147.0,
+          219.5,
+          308.25
+        ],
+        "shared_node_fraction": [
+          0.27367011278195486,
+          0.3506521392125173,
+          0.37457300275482097
+        ],
+        "max_log_abs_numeral": [
+          10.819878279410617,
+          11.5130054617704,
+          11.5130054617704
+        ]
+      }
+    },
+    "22": {
+      "samples": 277,
+      "union": 240,
+      "solved": 229,
+      "fixed": [
+        228,
+        108,
+        201
+      ],
+      "training_support": 1032,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          115.0,
+          165.0,
+          222.0
+        ],
+        "or_nodes": [
+          9.0,
+          11.0,
+          15.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          152.0,
+          252.0,
+          354.0
+        ],
+        "geometry_finite_int_vars": [
+          7.0,
+          9.0,
+          16.0
+        ],
+        "equalities": [
+          67.0,
+          108.0,
+          157.0
+        ],
+        "inequalities": [
+          116.0,
+          167.0,
+          228.0
+        ],
+        "shared_node_fraction": [
+          0.17784711388455537,
+          0.19602649006622516,
+          0.21607022282241728
+        ],
+        "max_log_abs_numeral": [
+          1.0986122886681096,
+          1.3862943611198906,
+          2.3978952727983707
+        ]
+      }
+    },
+    "23": {
+      "samples": 117,
+      "union": 88,
+      "solved": 77,
+      "fixed": [
+        76,
+        31,
+        69
+      ],
+      "training_support": 770,
+      "training_favorite": "z3",
+      "features_quartiles": {
+        "active_vars": [
+          212.0,
+          259.0,
+          344.0
+        ],
+        "or_nodes": [
+          7.0,
+          9.0,
+          14.0
+        ],
+        "ite_nodes": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_poly_degree": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "nonlinear_products": [
+          214.0,
+          247.0,
+          381.0
+        ],
+        "geometry_finite_int_vars": [
+          6.0,
+          11.0,
+          18.0
+        ],
+        "equalities": [
+          86.0,
+          104.0,
+          134.0
+        ],
+        "inequalities": [
+          234.0,
+          266.0,
+          333.0
+        ],
+        "shared_node_fraction": [
+          0.23788251060978333,
+          0.2611111111111111,
+          0.29178674351585016
+        ],
+        "max_log_abs_numeral": [
+          2.70805020110221,
+          10.819818283610305,
+          10.819818283610305
+        ]
+      }
+    }
+  },
+  "supported_clusters": 18,
+  "supported_clusters_with_best_training_favorite": 13
+}

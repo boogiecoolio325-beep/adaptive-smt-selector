@@ -1,0 +1,281 @@
+{
+  "300": {
+    "total": 22091,
+    "selector": {
+      "solved": 15512,
+      "union": 17266,
+      "missing": 1754,
+      "coverage": 0.8984130661415499
+    },
+    "best_fixed": "z3",
+    "fixed": {
+      "z3": {
+        "solved": 15914,
+        "union": 17266,
+        "missing": 1352,
+        "coverage": 0.9216958183713657
+      },
+      "cvc5": {
+        "solved": 10901,
+        "union": 17266,
+        "missing": 6365,
+        "coverage": 0.6313564230279162
+      },
+      "yices2": {
+        "solved": 15433,
+        "union": 17266,
+        "missing": 1833,
+        "coverage": 0.8938375999073324
+      }
+    },
+    "gained_over_best_fixed": 672,
+    "lost_to_best_fixed": 1074,
+    "lost_to_overhead": 1,
+    "expected_uniform_random_solved": 14082.666666666666,
+    "chosen": {
+      "z3": 12313,
+      "yices2": 8291,
+      "cvc5": 1487
+    },
+    "unique_solutions": {
+      "z3": {
+        "solved": 614,
+        "union": 1181,
+        "missing": 567,
+        "coverage": 0.5198983911939035
+      },
+      "cvc5": {
+        "solved": 1,
+        "union": 159,
+        "missing": 158,
+        "coverage": 0.006289308176100629
+      },
+      "yices2": {
+        "solved": 441,
+        "union": 881,
+        "missing": 440,
+        "coverage": 0.5005675368898979
+      }
+    },
+    "clusters": {
+      "3": {
+        "samples": 32,
+        "union": 16,
+        "solved": 15,
+        "fixed": [
+          16,
+          10,
+          16
+        ],
+        "training_support": 116,
+        "training_favorite": "yices2"
+      },
+      "5": {
+        "samples": 973,
+        "union": 315,
+        "solved": 182,
+        "fixed": [
+          182,
+          266,
+          221
+        ],
+        "training_support": 97,
+        "training_favorite": "z3"
+      },
+      "6": {
+        "samples": 529,
+        "union": 331,
+        "solved": 270,
+        "fixed": [
+          293,
+          252,
+          267
+        ],
+        "training_support": 121,
+        "training_favorite": "z3"
+      },
+      "9": {
+        "samples": 13726,
+        "union": 10973,
+        "solved": 9944,
+        "fixed": [
+          10128,
+          6806,
+          9914
+        ],
+        "training_support": 76,
+        "training_favorite": "z3"
+      },
+      "10": {
+        "samples": 21,
+        "union": 17,
+        "solved": 15,
+        "fixed": [
+          15,
+          10,
+          17
+        ],
+        "training_support": 91,
+        "training_favorite": "yices2"
+      },
+      "11": {
+        "samples": 27,
+        "union": 25,
+        "solved": 22,
+        "fixed": [
+          22,
+          20,
+          25
+        ],
+        "training_support": 73,
+        "training_favorite": "z3"
+      },
+      "12": {
+        "samples": 96,
+        "union": 32,
+        "solved": 29,
+        "fixed": [
+          29,
+          13,
+          26
+        ],
+        "training_support": 188,
+        "training_favorite": "yices2"
+      },
+      "13": {
+        "samples": 1,
+        "union": 0,
+        "solved": 0,
+        "fixed": [
+          0,
+          0,
+          0
+        ],
+        "training_support": 145,
+        "training_favorite": "yices2"
+      },
+      "17": {
+        "samples": 2,
+        "union": 2,
+        "solved": 1,
+        "fixed": [
+          2,
+          1,
+          0
+        ],
+        "training_support": 213,
+        "training_favorite": "z3"
+      },
+      "20": {
+        "samples": 6045,
+        "union": 5124,
+        "solved": 4689,
+        "fixed": [
+          4906,
+          3324,
+          4538
+        ],
+        "training_support": 70,
+        "training_favorite": "yices2"
+      },
+      "21": {
+        "samples": 629,
+        "union": 425,
+        "solved": 339,
+        "fixed": [
+          315,
+          193,
+          403
+        ],
+        "training_support": 215,
+        "training_favorite": "yices2"
+      },
+      "22": {
+        "samples": 10,
+        "union": 6,
+        "solved": 6,
+        "fixed": [
+          6,
+          6,
+          6
+        ],
+        "training_support": 27,
+        "training_favorite": "yices2"
+      }
+    },
+    "hindsight_one_solver_per_cluster_ceiling": 16091,
+    "families": {
+      "20170427-VeryMax": {
+        "total": 20790,
+        "selector": {
+          "solved": 15302,
+          "union": 16866,
+          "missing": 1564,
+          "coverage": 0.9072690620182616
+        },
+        "fixed": [
+          15703,
+          10587,
+          15165
+        ]
+      },
+      "20220315-MathProblems": {
+        "total": 1100,
+        "selector": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
+        "fixed": [
+          75,
+          192,
+          123
+        ]
+      },
+      "LCTES": {
+        "total": 2,
+        "selector": {
+          "solved": 1,
+          "union": 2,
+          "missing": 1,
+          "coverage": 0.5
+        },
+        "fixed": [
+          2,
+          1,
+          0
+        ]
+      },
+      "UltimateLassoRanker": {
+        "total": 32,
+        "selector": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
+        "fixed": [
+          32,
+          32,
+          32
+        ]
+      },
+      "leipzig": {
+        "total": 167,
+        "selector": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
+        "fixed": [
+          102,
+          89,
+          113
+        ]
+      }
+    },
+    "training_cluster_favorite_solved_before_overhead": 15633
+  }
+}

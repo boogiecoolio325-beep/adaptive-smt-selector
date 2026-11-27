@@ -1,0 +1,30 @@
+{
+  "features": {
+    "cav": {
+      "instances": 25358,
+      "formula_table_sha256": "346eb52294d902b3acefe2c16df238bb8604e259f011493899709040789e868f",
+      "histograms_sha256": "5776ec14f60b5ca33ef9679add16ab647e90187b6840f4914608f894489420e0"
+    },
+    "later": {
+      "instances": 1329,
+      "formula_table_sha256": "1be5dace30a4f7c8f2f4442a685edb5f856062cad015444a14a837c72658eceb",
+      "histograms_sha256": "08f1de8e9c9606ded6d84a539fd7c252467bc3c9ece9bf9492a055c4126af72b"
+    },
+    "matched": {
+      "instances": 4096,
+      "formula_table_sha256": "2f901958c0d6128a7fc782286d78a00739407ff5d2795d9168ffadc76fc829b8",
+      "histograms_sha256": "4ffe7c721ed2d9f9d9040fb97961fa805d0da8741ca96d2cb681cde47be39cb6"
+    }
+  },
+  "archive_log_sha256": {
+    "z3-no-seq-portfolio": "4f0084ec389f83baf6df521162af06c83f330f3dac248e430f3cea8167096d93",
+    "cvc5": "fddac7053033f0ed01c7764e15d9928cd57a18d9dd45410b31564556dbde475b",
+    "yices2-new": "17534176d66b9a03b03c5cf2580fc15a96e917a7a67066d763b07701a1355a66"
+  },
+  "source_scripts": {
+    "evaluation/run-fig6-nia.sh": "575cc800e3b0fd4035a236d184357020183a7fce5087773002db8ad58fdec220",
+    "evaluation/run.py": "272a0bdb8593309be4ca978d7242b24fe0166b365c2a29d6986ab1abdace961e"
+  },
+  "smtlib_2024_qf_nia_tar_zst": "d2dda4221c0a7a513346617b56aebbfd0127acb2f1353708da52837eea22c5e7",
+  "incidence_table_sha256": "29933e31f58b9ae2cf69399a50342cea2d88b0ef8ef21e0d88941b80bc5d56d1"
+}

@@ -1,7 +1,6 @@
 """Fit short and late completion probabilities using only eligible historical measurements."""
 
 import argparse
-import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,15 +14,15 @@ from threadpoolctl import threadpool_limits
 from smtselect.data import digest
 from smtselect.study.data import read_table, writer, put_json
 from . import matched, window_model
-from .single_features import DIR, ID_FIELDS, archive
+from .single_features import DIR, ID_FIELDS, archive, checked_counts
 from .single_model import design
 from .single_score import align
 from .single_train import isolated, matrix, observed, summarize_split
 from .standalone import SOLVERS
 from .temporal import origin
 
-PROFILES = ("window_temporal", "window_cold")
-KINDS = ("cluster24", "tree", "extra", "forest", "boost", "mlp", "cluster_forest")
+PROFILES = ("window_temporal", "window_cold", "incidence_temporal", "incidence_cold")
+KINDS = ("cluster24", "tree", "extra", "forest", "boost", "mlp", "cluster_forest", "pairwise")
 MODES = ("early", "two_windows", "combined")
 BIASES = (0.0, 0.04, 0.1)
 
@@ -43,7 +42,7 @@ class Sample:
 
 def sample(source, all_rows, kept, times, caps):
     idx = {r["instance"]: i for i, r in enumerate(all_rows)}
-    hist = np.load(DIR / (source + ".npz"))["counts"][[idx[r["instance"]] for r in kept]]
+    hist = checked_counts(source, all_rows)[[idx[r["instance"]] for r in kept]]
     return Sample(
         kept,
         design(matrix(kept), hist),
@@ -190,6 +189,16 @@ def train(profile, cache, workers):
     path = DIR / profile
     path.mkdir(parents=True, exist_ok=True)
     local, old, test = datasets(profile, cache)
+    extended = profile.startswith("incidence_")
+    if extended:
+        from . import incidence
+
+        lookup = {(r["instance"], r["formula_sha256"]): r for r in read_table(DIR / "incidence.csv.gz")}
+        incidence.add_sample(local, lookup)
+        incidence.add_sample(old, lookup)
+        testcase = [lookup[r["instance"], r["formula_sha256"]] for r in test]
+        added = np.array([[float(r[n]) for n in incidence.NAMES] for r in testcase])
+        latency = np.array([float(r["feature_s"]) for r in testcase])
     long = np.flatnonzero(local.limits == 1200.0)
     folds = []
     fixed = 0
@@ -241,7 +250,13 @@ def train(profile, cache, workers):
         rule = window_model.DeadlinePolicy(kind, ar, mode, bias, e.get(aux), l, d)
     name = f"{kind}/{mode}/historical{int(aux)}/bias{bias:g}"
     bundle = dict(
-        single=rule, source=profile, solvers=SOLVERS, limit_s=1200.0, normalized_solver_input=False, name=name
+        single=rule,
+        source=profile,
+        solvers=SOLVERS,
+        limit_s=1200.0,
+        normalized_solver_input=False,
+        name=name,
+        incidence=extended,
     )
     joblib.dump(bundle, path / "model.joblib", compress=3)
     put_json(
@@ -254,7 +269,7 @@ def train(profile, cache, workers):
         ),
     )
     target_x = matrix(test)
-    counts = np.load(DIR / "later.npz")["counts"]
+    counts = checked_counts("later", test)
     with writer(path / "predictions.csv.gz", [*ID_FIELDS, "solver", "preparation_s", "inference_s"]) as out:
         for i, r in enumerate(test):
             start = perf_counter()
@@ -262,8 +277,11 @@ def train(profile, cache, workers):
                 j = anchor
                 prep = 0.0
             else:
-                j = int(rule.choose(design(target_x[i : i + 1], counts[i : i + 1]))[0])
-                prep = float(r["feature_s"])
+                vector = design(target_x[i : i + 1], counts[i : i + 1])
+                if extended:
+                    vector = incidence.augment(vector, added[i : i + 1])
+                j = int(rule.choose(vector)[0])
+                prep = float(r["feature_s"]) + (float(latency[i]) if extended else 0.0)
             out.writerow(
                 {
                     **{c: r[c] for c in ID_FIELDS},

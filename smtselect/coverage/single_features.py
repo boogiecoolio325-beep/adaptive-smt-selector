@@ -77,6 +77,18 @@ def record(task):
     return dict(row, **dict(zip(NAMES, x))), counts
 
 
+def checked_counts(source, rows):
+    with np.load(DIR / (source + ".npz")) as data:
+        counts = data["counts"]
+    if counts.shape != (len(rows), motifs.WIDTH):
+        raise ValueError("graph histogram dimensions disagree with " + source)
+    for r, bucket in zip(rows, counts):
+        actual = hashlib.sha256(bucket.astype("<u4", copy=False).tobytes()).hexdigest()
+        if r["motif_sha256"] != actual:
+            raise ValueError("graph histogram row is misaligned: " + r["instance"])
+    return counts
+
+
 def build(cache, new, workers):
     memberships = archive(cache)
     shared = set.intersection(*memberships)
