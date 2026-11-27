@@ -1,0 +1,188 @@
+{
+  "cluster": [
+    {
+      "cluster": 0,
+      "training_formulas": 1716,
+      "unique_winner_counts": [
+        164,
+        277,
+        1207
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.0995155902901333,
+        0.16808325023100254,
+        0.7324011594788642
+      ],
+      "largest_standardized_differences": {
+        "active_vars": -0.006078500428739185,
+        "assertions": -0.0057217648640315,
+        "dag_nodes": -0.005230467109323365
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 1,
+      "unique_winner_counts": [
+        0,
+        0,
+        0
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.09972719005759322,
+        0.16823279781752046,
+        0.7320400121248863
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 5.627467846620026,
+        "assertions": 5.2024629948857255,
+        "dag_nodes": 4.522831365320211
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 1,
+      "unique_winner_counts": [
+        0,
+        0,
+        0
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.09972719005759322,
+        0.16823279781752046,
+        0.7320400121248863
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 4.803238889095604,
+        "assertions": 4.616085511795012,
+        "bool_vars/active_vars": 4.464249191462113
+      }
+    }
+  ],
+  "cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 1716,
+      "unique_winner_counts": [
+        164,
+        277,
+        1207
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.0995155902901333,
+        0.16808325023100254,
+        0.7324011594788642
+      ],
+      "largest_standardized_differences": {
+        "active_vars": -0.006078500428739185,
+        "assertions": -0.0057217648640315,
+        "dag_nodes": -0.005230467109323365
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 1,
+      "unique_winner_counts": [
+        0,
+        0,
+        0
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.09972719005759322,
+        0.16823279781752046,
+        0.7320400121248863
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 5.627467846620026,
+        "assertions": 5.2024629948857255,
+        "dag_nodes": 4.522831365320211
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 1,
+      "unique_winner_counts": [
+        0,
+        0,
+        0
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.09972719005759322,
+        0.16823279781752046,
+        0.7320400121248863
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 4.803238889095604,
+        "assertions": 4.616085511795012,
+        "bool_vars/active_vars": 4.464249191462113
+      }
+    }
+  ],
+  "raw_cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 862,
+      "unique_winner_counts": [
+        24,
+        42,
+        790
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.028701177685718456,
+        0.050168822202014074,
+        0.9211300001122674
+      ],
+      "largest_standardized_differences": {
+        "max_poly_degree": 0.7958772261041334,
+        "products/dag_nodes": 0.7907491715472126,
+        "shared_node_fraction": -0.46946817131306745
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 637,
+      "unique_winner_counts": [
+        19,
+        216,
+        401
+      ],
+      "winner": "yices2-new",
+      "estimated_probabilities": [
+        0.0307419526715229,
+        0.33749357512816797,
+        0.6317644722003091
+      ],
+      "largest_standardized_differences": {
+        "shared_node_fraction": 0.953795894990921,
+        "max_poly_degree": -0.7065584950881846,
+        "dag_nodes": -0.7030712638675553
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 219,
+      "unique_winner_counts": [
+        121,
+        19,
+        16
+      ],
+      "winner": "z3",
+      "estimated_probabilities": [
+        0.7426696190271996,
+        0.12406013647890345,
+        0.1332702444938969
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 2.1919453473895967,
+        "inequalities/dag_nodes": -2.1050187581415027,
+        "bool_vars/active_vars": 2.081832153986854
+      }
+    }
+  ]
+}

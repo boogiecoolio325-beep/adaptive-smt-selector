@@ -118,7 +118,11 @@ def literal_stats(text):
     return log_abs, exponent
 
 def extract(path):
-    formula, declarations = formula_input(Path(path).read_bytes())
+    return extract_bytes(Path(path).read_bytes())
+
+
+def extract_bytes(raw):
+    formula, declarations = formula_input(raw)
     f = dict.fromkeys(FEATURES, 0)
     f.update(formula_bytes=len(formula), declarations=declarations)
     # Keep the vector alive while using borrowed Z3 AST handles below.

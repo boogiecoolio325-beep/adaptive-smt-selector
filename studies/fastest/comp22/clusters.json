@@ -1,0 +1,728 @@
+{
+  "cluster": [
+    {
+      "cluster": 0,
+      "training_formulas": 70,
+      "unique_winner_counts": [
+        61,
+        0,
+        9
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.8039278357837915,
+        0.004451073703151265,
+        0.19162109051305729
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.180232726142237,
+        "boolean_connectives/dag_nodes": 1.7852280399610274,
+        "active_vars": 1.7287512594155607
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 68,
+      "unique_winner_counts": [
+        6,
+        0,
+        62
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.1013996209359965,
+        0.004568207221655247,
+        0.8940321718423482
+      ],
+      "largest_standardized_differences": {
+        "max_poly_degree": 1.2952929723307,
+        "products/dag_nodes": 0.9659332647291774,
+        "nonlinear_product_fraction": 0.8011282692670619
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 109,
+      "unique_winner_counts": [
+        14,
+        1,
+        92
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13657714079248465,
+        0.011714641294311294,
+        0.8517082179132041
+      ],
+      "largest_standardized_differences": {
+        "products/dag_nodes": 1.230168343268273,
+        "mean_var_uses": 0.9872922841439976,
+        "max_poly_degree": 0.9624192886430838
+      }
+    },
+    {
+      "cluster": 3,
+      "training_formulas": 43,
+      "unique_winner_counts": [
+        8,
+        0,
+        35
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.19032100374775948,
+        0.006807524487172524,
+        0.802871471765068
+      ],
+      "largest_standardized_differences": {
+        "max_log_abs_numeral": 2.4170614136024984,
+        "max_depth": 2.2741461625308217,
+        "equalities/dag_nodes": -1.2773088365972323
+      }
+    },
+    {
+      "cluster": 4,
+      "training_formulas": 34,
+      "unique_winner_counts": [
+        0,
+        5,
+        0
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13125932239505647,
+        0.41132182683429225,
+        0.4574188507706513
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.038738343352579,
+        "mean_var_uses": 2.4920529039815587,
+        "shared_node_fraction": -2.2248911726134315
+      }
+    },
+    {
+      "cluster": 5,
+      "training_formulas": 12,
+      "unique_winner_counts": [
+        0,
+        0,
+        12
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.0853185595567867,
+        0.017359187442289935,
+        0.8973222530009235
+      ],
+      "largest_standardized_differences": {
+        "max_depth": -1.6189299742284928,
+        "shared_node_fraction": 1.1979738067634027,
+        "nonlinear_product_fraction": 1.076131777213297
+      }
+    },
+    {
+      "cluster": 6,
+      "training_formulas": 13,
+      "unique_winner_counts": [
+        7,
+        1,
+        1
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.5121394818315137,
+        0.07924610287328228,
+        0.408614415295204
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 3.651520340780677,
+        "assertions": 3.3712117205743755,
+        "dag_nodes": 3.009451872185515
+      }
+    },
+    {
+      "cluster": 7,
+      "training_formulas": 115,
+      "unique_winner_counts": [
+        3,
+        3,
+        109
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.038263180415737674,
+        0.027212876006876413,
+        0.9345239435773859
+      ],
+      "largest_standardized_differences": {
+        "max_log_abs_numeral": -0.6260066636106482,
+        "nonlinear_product_fraction": 0.49878303191053414,
+        "max_poly_degree": 0.46430262351323154
+      }
+    },
+    {
+      "cluster": 8,
+      "training_formulas": 70,
+      "unique_winner_counts": [
+        2,
+        13,
+        55
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.04751757937353505,
+        0.17111774036981794,
+        0.7813646802566471
+      ],
+      "largest_standardized_differences": {
+        "shared_node_fraction": 0.9672521180614946,
+        "dag_nodes": -0.9524520446265078,
+        "assertions": -0.8756341968740309
+      }
+    },
+    {
+      "cluster": 9,
+      "training_formulas": 15,
+      "unique_winner_counts": [
+        2,
+        0,
+        13
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.16114657352764059,
+        0.015094945601991249,
+        0.8237584808703682
+      ],
+      "largest_standardized_differences": {
+        "assertions": -1.4135516887116275,
+        "boolean_connectives/dag_nodes": 1.3985752595337566,
+        "max_poly_degree": -1.3802769161004098
+      }
+    },
+    {
+      "cluster": 10,
+      "training_formulas": 19,
+      "unique_winner_counts": [
+        11,
+        0,
+        8
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.4706063404124346,
+        0.012858657364659212,
+        0.5165350022229062
+      ],
+      "largest_standardized_differences": {
+        "max_depth": 2.0685757811900927,
+        "inequalities/dag_nodes": 1.4049056536259592,
+        "equalities/dag_nodes": -1.1800917287737416
+      }
+    },
+    {
+      "cluster": 11,
+      "training_formulas": 7,
+      "unique_winner_counts": [
+        1,
+        0,
+        6
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.1804247460757156,
+        0.023145583256386583,
+        0.7964296706678978
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 2.8450030430858058,
+        "max_depth": -2.332686273945697,
+        "nonlinear_product_fraction": -1.8258427085077853
+      }
+    }
+  ],
+  "cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 70,
+      "unique_winner_counts": [
+        61,
+        0,
+        9
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.8039278357837915,
+        0.004451073703151265,
+        0.19162109051305729
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.180232726142237,
+        "boolean_connectives/dag_nodes": 1.7852280399610274,
+        "active_vars": 1.7287512594155607
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 68,
+      "unique_winner_counts": [
+        6,
+        0,
+        62
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.1013996209359965,
+        0.004568207221655247,
+        0.8940321718423482
+      ],
+      "largest_standardized_differences": {
+        "max_poly_degree": 1.2952929723307,
+        "products/dag_nodes": 0.9659332647291774,
+        "nonlinear_product_fraction": 0.8011282692670619
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 109,
+      "unique_winner_counts": [
+        14,
+        1,
+        92
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13657714079248465,
+        0.011714641294311294,
+        0.8517082179132041
+      ],
+      "largest_standardized_differences": {
+        "products/dag_nodes": 1.230168343268273,
+        "mean_var_uses": 0.9872922841439976,
+        "max_poly_degree": 0.9624192886430838
+      }
+    },
+    {
+      "cluster": 3,
+      "training_formulas": 43,
+      "unique_winner_counts": [
+        8,
+        0,
+        35
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.19032100374775948,
+        0.006807524487172524,
+        0.802871471765068
+      ],
+      "largest_standardized_differences": {
+        "max_log_abs_numeral": 2.4170614136024984,
+        "max_depth": 2.2741461625308217,
+        "equalities/dag_nodes": -1.2773088365972323
+      }
+    },
+    {
+      "cluster": 4,
+      "training_formulas": 34,
+      "unique_winner_counts": [
+        0,
+        5,
+        0
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13125932239505647,
+        0.41132182683429225,
+        0.4574188507706513
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.038738343352579,
+        "mean_var_uses": 2.4920529039815587,
+        "shared_node_fraction": -2.2248911726134315
+      }
+    },
+    {
+      "cluster": 5,
+      "training_formulas": 12,
+      "unique_winner_counts": [
+        0,
+        0,
+        12
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.0853185595567867,
+        0.017359187442289935,
+        0.8973222530009235
+      ],
+      "largest_standardized_differences": {
+        "max_depth": -1.6189299742284928,
+        "shared_node_fraction": 1.1979738067634027,
+        "nonlinear_product_fraction": 1.076131777213297
+      }
+    },
+    {
+      "cluster": 6,
+      "training_formulas": 13,
+      "unique_winner_counts": [
+        7,
+        1,
+        1
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.5121394818315137,
+        0.07924610287328228,
+        0.408614415295204
+      ],
+      "largest_standardized_differences": {
+        "active_vars": 3.651520340780677,
+        "assertions": 3.3712117205743755,
+        "dag_nodes": 3.009451872185515
+      }
+    },
+    {
+      "cluster": 7,
+      "training_formulas": 115,
+      "unique_winner_counts": [
+        3,
+        3,
+        109
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.038263180415737674,
+        0.027212876006876413,
+        0.9345239435773859
+      ],
+      "largest_standardized_differences": {
+        "max_log_abs_numeral": -0.6260066636106482,
+        "nonlinear_product_fraction": 0.49878303191053414,
+        "max_poly_degree": 0.46430262351323154
+      }
+    },
+    {
+      "cluster": 8,
+      "training_formulas": 70,
+      "unique_winner_counts": [
+        2,
+        13,
+        55
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.04751757937353505,
+        0.17111774036981794,
+        0.7813646802566471
+      ],
+      "largest_standardized_differences": {
+        "shared_node_fraction": 0.9672521180614946,
+        "dag_nodes": -0.9524520446265078,
+        "assertions": -0.8756341968740309
+      }
+    },
+    {
+      "cluster": 9,
+      "training_formulas": 15,
+      "unique_winner_counts": [
+        2,
+        0,
+        13
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.16114657352764059,
+        0.015094945601991249,
+        0.8237584808703682
+      ],
+      "largest_standardized_differences": {
+        "assertions": -1.4135516887116275,
+        "boolean_connectives/dag_nodes": 1.3985752595337566,
+        "max_poly_degree": -1.3802769161004098
+      }
+    },
+    {
+      "cluster": 10,
+      "training_formulas": 19,
+      "unique_winner_counts": [
+        11,
+        0,
+        8
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.4706063404124346,
+        0.012858657364659212,
+        0.5165350022229062
+      ],
+      "largest_standardized_differences": {
+        "max_depth": 2.0685757811900927,
+        "inequalities/dag_nodes": 1.4049056536259592,
+        "equalities/dag_nodes": -1.1800917287737416
+      }
+    },
+    {
+      "cluster": 11,
+      "training_formulas": 7,
+      "unique_winner_counts": [
+        1,
+        0,
+        6
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.1804247460757156,
+        0.023145583256386583,
+        0.7964296706678978
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 2.8450030430858058,
+        "max_depth": -2.332686273945697,
+        "nonlinear_product_fraction": -1.8258427085077853
+      }
+    }
+  ],
+  "raw_cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 13,
+      "unique_winner_counts": [
+        7,
+        1,
+        1
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.5121394818315137,
+        0.07924610287328228,
+        0.408614415295204
+      ],
+      "largest_standardized_differences": {
+        "max_depth": 4.168068226904423,
+        "active_vars": 3.653811274243618,
+        "dag_nodes": 3.086543257522585
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 130,
+      "unique_winner_counts": [
+        2,
+        2,
+        126
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.026857762254606767,
+        0.01700857789018695,
+        0.9561336598552064
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 0.6461798955944997,
+        "max_log_abs_numeral": -0.6258121729656139,
+        "assertions": -0.6176944066172184
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 34,
+      "unique_winner_counts": [
+        0,
+        5,
+        0
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13125932239505647,
+        0.41132182683429225,
+        0.4574188507706513
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.2326574784313036,
+        "mean_var_uses": 2.5742754372527186,
+        "shared_node_fraction": -2.038630889795287
+      }
+    },
+    {
+      "cluster": 3,
+      "training_formulas": 50,
+      "unique_winner_counts": [
+        8,
+        0,
+        42
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.16735122743337472,
+        0.005985926704237909,
+        0.8266628458623874
+      ],
+      "largest_standardized_differences": {
+        "max_log_abs_numeral": 2.295940783896144,
+        "max_poly_degree": -1.2991982103677617,
+        "nonlinear_product_fraction": -1.2621101746011527
+      }
+    },
+    {
+      "cluster": 4,
+      "training_formulas": 44,
+      "unique_winner_counts": [
+        44,
+        0,
+        0
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.8789686767526104,
+        0.0066766105547268985,
+        0.11435471269266283
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.122119983812974,
+        "boolean_connectives/dag_nodes": 2.107899294753432,
+        "max_depth": 1.9530149465784967
+      }
+    },
+    {
+      "cluster": 5,
+      "training_formulas": 35,
+      "unique_winner_counts": [
+        2,
+        13,
+        20
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.08619467886362171,
+        0.3103996220661814,
+        0.6034056990701969
+      ],
+      "largest_standardized_differences": {
+        "shared_node_fraction": 2.101255455620727,
+        "nonlinear_product_fraction": -1.7296169047911942,
+        "max_poly_degree": -0.8344657690164121
+      }
+    },
+    {
+      "cluster": 6,
+      "training_formulas": 117,
+      "unique_winner_counts": [
+        15,
+        1,
+        99
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.13582415602549378,
+        0.010952713405250397,
+        0.8532231305692558
+      ],
+      "largest_standardized_differences": {
+        "products/dag_nodes": 0.9737853155404094,
+        "max_poly_degree": 0.9077831428093555,
+        "mean_var_uses": 0.8924290972382584
+      }
+    },
+    {
+      "cluster": 7,
+      "training_formulas": 33,
+      "unique_winner_counts": [
+        13,
+        0,
+        20
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.35869198027160326,
+        0.008467896313312163,
+        0.6328401234150847
+      ],
+      "largest_standardized_differences": {
+        "assertions": 1.5480999561240696,
+        "shared_node_fraction": 1.352722175029265,
+        "inequalities/dag_nodes": 1.1516941403108674
+      }
+    },
+    {
+      "cluster": 8,
+      "training_formulas": 12,
+      "unique_winner_counts": [
+        0,
+        0,
+        12
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.0853185595567867,
+        0.017359187442289935,
+        0.8973222530009235
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 2.0013797622171503,
+        "nonlinear_product_fraction": 1.7083630679695652,
+        "shared_node_fraction": 0.9618955685413056
+      }
+    },
+    {
+      "cluster": 9,
+      "training_formulas": 11,
+      "unique_winner_counts": [
+        1,
+        0,
+        10
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.14244058900714388,
+        0.018272828886620986,
+        0.8392865821062351
+      ],
+      "largest_standardized_differences": {
+        "assertions": 2.909977205838192,
+        "bool_vars/active_vars": 2.731384226030121,
+        "boolean_connectives/dag_nodes": 2.135468531600934
+      }
+    },
+    {
+      "cluster": 10,
+      "training_formulas": 19,
+      "unique_winner_counts": [
+        17,
+        0,
+        2
+      ],
+      "winner": "z3-4.8.17_default",
+      "estimated_probabilities": [
+        0.6928285626346568,
+        0.012858657364659212,
+        0.29431278000068395
+      ],
+      "largest_standardized_differences": {
+        "max_depth": 2.1512190860068103,
+        "bool_vars/active_vars": 2.0375360431039,
+        "boolean_connectives/dag_nodes": 2.0094007897601918
+      }
+    },
+    {
+      "cluster": 11,
+      "training_formulas": 77,
+      "unique_winner_counts": [
+        6,
+        1,
+        70
+      ],
+      "winner": "Yices 2.6.2 for SMTCOMP 2021_default",
+      "estimated_probabilities": [
+        0.09066319048394982,
+        0.015849220574656455,
+        0.8934875889413937
+      ],
+      "largest_standardized_differences": {
+        "max_poly_degree": 1.305607962291852,
+        "products/dag_nodes": 0.8751101419334473,
+        "max_log_abs_numeral": -0.6247015881948145
+      }
+    }
+  ]
+}

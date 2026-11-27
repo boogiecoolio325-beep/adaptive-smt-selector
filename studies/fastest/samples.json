@@ -1,0 +1,32 @@
+{
+  "cav25": {
+    "development": 1718,
+    "test": 8542,
+    "development_families": 7,
+    "test_families": 5
+  },
+  "comp24": {
+    "development": 606,
+    "test": 4250,
+    "development_families": 9,
+    "test_families": 5
+  },
+  "comp22": {
+    "development": 575,
+    "test": 4314,
+    "development_families": 7,
+    "test_families": 5
+  },
+  "comp23": {
+    "development": 497,
+    "test": 4235,
+    "development_families": 9,
+    "test_families": 5
+  },
+  "local": {
+    "development": 255,
+    "test": 146,
+    "development_families": 7,
+    "test_families": 1
+  }
+}

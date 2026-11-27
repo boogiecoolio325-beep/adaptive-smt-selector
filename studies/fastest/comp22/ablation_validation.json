@@ -1,0 +1,50 @@
+{
+  "without_normalization": {
+    "eligible": 540,
+    "correct": 401,
+    "accuracy": 0.7425925925925926,
+    "family_accuracy": 0.6037537520551457,
+    "macro_f1": 0.289895062502613,
+    "confusion": [
+      [
+        1,
+        0,
+        114
+      ],
+      [
+        1,
+        0,
+        22
+      ],
+      [
+        2,
+        0,
+        400
+      ]
+    ]
+  },
+  "without_cluster": {
+    "eligible": 540,
+    "correct": 402,
+    "accuracy": 0.7444444444444445,
+    "family_accuracy": 0.6054959123338914,
+    "macro_f1": 0.28450106157112526,
+    "confusion": [
+      [
+        0,
+        0,
+        115
+      ],
+      [
+        0,
+        0,
+        23
+      ],
+      [
+        0,
+        0,
+        402
+      ]
+    ]
+  }
+}

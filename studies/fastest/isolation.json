@@ -1,0 +1,15 @@
+{
+  "development_before": 1762,
+  "development_after": 1761,
+  "development_exclusions": {
+    "within_development": 1
+  },
+  "historical_test_formulas": 8542,
+  "fresh_input_files": 181,
+  "fresh_retained": 146,
+  "fresh_exclusions": {
+    "path_formula_or_structure": 35
+  },
+  "family_overlap": [],
+  "normalized_overlap": 0
+}

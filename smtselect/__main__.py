@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 import sys
+import tempfile
 from pathlib import Path
 from time import perf_counter
 
@@ -88,6 +89,11 @@ def main():
     policies = parser.add_mutually_exclusive_group()
     policies.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
+    policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local"),
+                          help="predict one fastest solver after formula normalization")
+    parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
+                                              "paper_pwc","paper_ehm","paper_cluster"),
+                        help="fastest-classifier routing; defaults to the development-selected cluster model")
     schedules = parser.add_mutually_exclusive_group()
     schedules.add_argument("--plan", action="store_true", help="include the schedule selected on development data")
     schedules.add_argument("--joint-plan", action="store_true", help="use the separately fitted model of the full schedule")
@@ -96,8 +102,17 @@ def main():
     args = parser.parse_args()
     if args.fixed_plan and (args.plan or args.joint_plan):
         parser.error("choose either a fixed plan or model-based scheduling")
+    if args.fastest and (args.plan or args.joint_plan):
+        parser.error("fastest prediction selects exactly one solver")
+    if args.routing and not args.fastest:
+        parser.error("--routing requires --fastest")
     fixed = bundle = None
-    if args.fixed_plan:
+    if args.fastest:
+        from .fastest.serve import decide
+        path = DEFAULT_MODEL.parents[1] / "studies/fastest" / args.fastest / "model.joblib"
+        bundle = joblib.load(path)
+        budget = bundle["limit_s"]
+    elif args.fixed_plan:
         try:
             fixed = read_fixed_plan(args.fixed_plan)
         except (ValueError, OSError) as exc:
@@ -119,7 +134,9 @@ def main():
         for path in args.files:
             try:
                 start = perf_counter()
-                if fixed is None:
+                if args.fastest:
+                    result, normalized = decide(bundle, path, args.routing or "cluster")
+                elif fixed is None:
                     result = select(bundle, path, args.plan, args.joint_plan)
                 else:
                     if not path.is_file():
@@ -127,7 +144,13 @@ def main():
                     result = dict(input=str(path), **fixed)
                 if commands is not None:
                     stages = result.get("stages", [{"solver": result["solver"], "max_wall_s": "remaining"}])
-                    result["run"] = execute(stages, commands, path, start, budget)
+                    if args.fastest and bundle["normalized_solver_input"]:
+                        with tempfile.NamedTemporaryFile(suffix=".smt2") as tmp:
+                            tmp.write(normalized)
+                            tmp.flush()
+                            result["run"] = execute(stages, commands, Path(tmp.name), start, budget)
+                    else:
+                        result["run"] = execute(stages, commands, path, start, budget)
                 print(json.dumps(result, ensure_ascii=False), flush=True)
             except (OSError, ValueError, z3.Z3Exception) as exc:
                 print(f"{path}: {exc}", file=sys.stderr)

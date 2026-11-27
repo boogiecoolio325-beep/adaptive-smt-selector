@@ -1,0 +1,308 @@
+{
+  "cluster": [
+    {
+      "cluster": 0,
+      "training_formulas": 20,
+      "unique_winner_counts": [
+        0,
+        3,
+        6
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.0843849090791432,
+        0.2349705558791173,
+        0.6806445350417394
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": -1.4710788367513863,
+        "bool_vars/active_vars": -0.365079325925674,
+        "boolean_connectives/dag_nodes": 0.28841471199447966
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 16,
+      "unique_winner_counts": [
+        6,
+        5,
+        5
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.3097726439310598,
+        0.24977081041437477,
+        0.44045654565456543
+      ],
+      "largest_standardized_differences": {
+        "boolean_connectives/dag_nodes": 3.0142393398769682,
+        "bool_vars/active_vars": 2.847755192676215,
+        "inequalities/dag_nodes": -0.8090482097459645
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 30,
+      "unique_winner_counts": [
+        0,
+        3,
+        0
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.13041304130413042,
+        0.3631363136313631,
+        0.5064506450645064
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.0753058314097497,
+        "inequalities/dag_nodes": -1.9115843820716742,
+        "boolean_connectives/dag_nodes": -0.9446895698372114
+      }
+    },
+    {
+      "cluster": 3,
+      "training_formulas": 62,
+      "unique_winner_counts": [
+        38,
+        19,
+        2
+      ],
+      "winner": "z3alpha_default",
+      "estimated_probabilities": [
+        0.5885752754379916,
+        0.2984253649245522,
+        0.11299935963745628
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.0907608945452347,
+        "boolean_connectives/dag_nodes": 1.6124699008676813,
+        "inequalities/dag_nodes": -1.4716244000733285
+      }
+    },
+    {
+      "cluster": 4,
+      "training_formulas": 243,
+      "unique_winner_counts": [
+        18,
+        11,
+        211
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.07836509457397352,
+        0.04836491713687498,
+        0.8732699882891515
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": -0.4463332954535307,
+        "boolean_connectives/dag_nodes": -0.35332183318291294,
+        "inequalities/dag_nodes": 0.26914686345772715
+      }
+    },
+    {
+      "cluster": 5,
+      "training_formulas": 126,
+      "unique_winner_counts": [
+        19,
+        15,
+        92
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.15249659294287637,
+        0.11936193619361936,
+        0.7281414708635042
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 0.9964436868050172,
+        "equalities/dag_nodes": -0.9359406683970792,
+        "bool_vars/active_vars": -0.3654022410102902
+      }
+    }
+  ],
+  "cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 20,
+      "unique_winner_counts": [
+        0,
+        3,
+        6
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.0843849090791432,
+        0.2349705558791173,
+        0.6806445350417394
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": -1.4710788367513863,
+        "bool_vars/active_vars": -0.365079325925674,
+        "boolean_connectives/dag_nodes": 0.28841471199447966
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 16,
+      "unique_winner_counts": [
+        6,
+        5,
+        5
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.3097726439310598,
+        0.24977081041437477,
+        0.44045654565456543
+      ],
+      "largest_standardized_differences": {
+        "boolean_connectives/dag_nodes": 3.0142393398769682,
+        "bool_vars/active_vars": 2.847755192676215,
+        "inequalities/dag_nodes": -0.8090482097459645
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 30,
+      "unique_winner_counts": [
+        0,
+        3,
+        0
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.13041304130413042,
+        0.3631363136313631,
+        0.5064506450645064
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.0753058314097497,
+        "inequalities/dag_nodes": -1.9115843820716742,
+        "boolean_connectives/dag_nodes": -0.9446895698372114
+      }
+    },
+    {
+      "cluster": 3,
+      "training_formulas": 62,
+      "unique_winner_counts": [
+        38,
+        19,
+        2
+      ],
+      "winner": "z3alpha_default",
+      "estimated_probabilities": [
+        0.5885752754379916,
+        0.2984253649245522,
+        0.11299935963745628
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.0907608945452347,
+        "boolean_connectives/dag_nodes": 1.6124699008676813,
+        "inequalities/dag_nodes": -1.4716244000733285
+      }
+    },
+    {
+      "cluster": 4,
+      "training_formulas": 243,
+      "unique_winner_counts": [
+        18,
+        11,
+        211
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.07836509457397352,
+        0.04836491713687498,
+        0.8732699882891515
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": -0.4463332954535307,
+        "boolean_connectives/dag_nodes": -0.35332183318291294,
+        "inequalities/dag_nodes": 0.26914686345772715
+      }
+    },
+    {
+      "cluster": 5,
+      "training_formulas": 126,
+      "unique_winner_counts": [
+        19,
+        15,
+        92
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.15249659294287637,
+        0.11936193619361936,
+        0.7281414708635042
+      ],
+      "largest_standardized_differences": {
+        "inequalities/dag_nodes": 0.9964436868050172,
+        "equalities/dag_nodes": -0.9359406683970792,
+        "bool_vars/active_vars": -0.3654022410102902
+      }
+    }
+  ],
+  "raw_cluster_only": [
+    {
+      "cluster": 0,
+      "training_formulas": 75,
+      "unique_winner_counts": [
+        44,
+        24,
+        4
+      ],
+      "winner": "z3alpha_default",
+      "estimated_probabilities": [
+        0.567931793179318,
+        0.3124312431243125,
+        0.11963696369636963
+      ],
+      "largest_standardized_differences": {
+        "bool_vars/active_vars": 2.268871522017366,
+        "max_depth": 2.177479369305911,
+        "boolean_connectives/dag_nodes": 2.1606542439083367
+      }
+    },
+    {
+      "cluster": 1,
+      "training_formulas": 391,
+      "unique_winner_counts": [
+        37,
+        29,
+        311
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.09982998299829984,
+        0.07790779077907792,
+        0.8222622262226222
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": -0.4398677267124059,
+        "inequalities/dag_nodes": 0.4277853652296453,
+        "bool_vars/active_vars": -0.3998184961438451
+      }
+    },
+    {
+      "cluster": 2,
+      "training_formulas": 31,
+      "unique_winner_counts": [
+        0,
+        3,
+        1
+      ],
+      "winner": "Yices 2 for SMTCOMP 2023_default",
+      "estimated_probabilities": [
+        0.11954528786211954,
+        0.33287495416208285,
+        0.5475797579757976
+      ],
+      "largest_standardized_differences": {
+        "equalities/dag_nodes": 3.095238175717999,
+        "mean_var_uses": 2.3796725940358283,
+        "assertions": 2.2907256594483623
+      }
+    }
+  ]
+}
