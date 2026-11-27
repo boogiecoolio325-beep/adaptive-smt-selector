@@ -1,0 +1,172 @@
+{
+  "selected": "fixed/history0/bias0",
+  "primary": 10039,
+  "eligible_history": 8070,
+  "training_union": 8461,
+  "scores": {
+    "fixed/history0/bias0": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "neighbors/history0/bias0": {
+      "out_of_fold_solved": 6963,
+      "macro_coverage": 0.9638468151053963
+    },
+    "neighbors/history0/bias0.05": {
+      "out_of_fold_solved": 6973,
+      "macro_coverage": 0.9639815605712114
+    },
+    "neighbors/history0/bias0.15": {
+      "out_of_fold_solved": 7044,
+      "macro_coverage": 0.9649382533784985
+    },
+    "neighbors/history0/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "neighbors/history1/bias0": {
+      "out_of_fold_solved": 8131,
+      "macro_coverage": 0.979585085512597
+    },
+    "neighbors/history1/bias0.05": {
+      "out_of_fold_solved": 8135,
+      "macro_coverage": 0.9796389836989232
+    },
+    "neighbors/history1/bias0.15": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "neighbors/history1/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "ridge/history0/bias0": {
+      "out_of_fold_solved": 8004,
+      "macro_coverage": 0.8446085214594848
+    },
+    "ridge/history0/bias0.05": {
+      "out_of_fold_solved": 8031,
+      "macro_coverage": 0.8449723342171854
+    },
+    "ridge/history0/bias0.15": {
+      "out_of_fold_solved": 8093,
+      "macro_coverage": 0.858502224081319
+    },
+    "ridge/history0/bias0.35": {
+      "out_of_fold_solved": 8126,
+      "macro_coverage": 0.8732381835061395
+    },
+    "ridge/history1/bias0": {
+      "out_of_fold_solved": 7036,
+      "macro_coverage": 0.7824373540989766
+    },
+    "ridge/history1/bias0.05": {
+      "out_of_fold_solved": 7058,
+      "macro_coverage": 0.7843306255353204
+    },
+    "ridge/history1/bias0.15": {
+      "out_of_fold_solved": 7120,
+      "macro_coverage": 0.7835692160118232
+    },
+    "ridge/history1/bias0.35": {
+      "out_of_fold_solved": 7346,
+      "macro_coverage": 0.789808126362345
+    },
+    "extra/history0/bias0": {
+      "out_of_fold_solved": 8124,
+      "macro_coverage": 0.9794907636865265
+    },
+    "extra/history0/bias0.05": {
+      "out_of_fold_solved": 8135,
+      "macro_coverage": 0.9796389836989232
+    },
+    "extra/history0/bias0.15": {
+      "out_of_fold_solved": 8140,
+      "macro_coverage": 0.9797063564318306
+    },
+    "extra/history0/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "extra/history1/bias0": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "extra/history1/bias0.05": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "extra/history1/bias0.15": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "extra/history1/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "boost/history0/bias0": {
+      "out_of_fold_solved": 7801,
+      "macro_coverage": 0.9721489566842781
+    },
+    "boost/history0/bias0.05": {
+      "out_of_fold_solved": 7912,
+      "macro_coverage": 0.976634159811247
+    },
+    "boost/history0/bias0.15": {
+      "out_of_fold_solved": 8058,
+      "macro_coverage": 0.9786014436121471
+    },
+    "boost/history0/bias0.35": {
+      "out_of_fold_solved": 8135,
+      "macro_coverage": 0.9796389836989232
+    },
+    "boost/history1/bias0": {
+      "out_of_fold_solved": 8113,
+      "macro_coverage": 0.97934254367413
+    },
+    "boost/history1/bias0.05": {
+      "out_of_fold_solved": 8139,
+      "macro_coverage": 0.9796928818852491
+    },
+    "boost/history1/bias0.15": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "boost/history1/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "blend/history0/bias0": {
+      "out_of_fold_solved": 7922,
+      "macro_coverage": 0.9767689052770621
+    },
+    "blend/history0/bias0.05": {
+      "out_of_fold_solved": 8081,
+      "macro_coverage": 0.9789113581835216
+    },
+    "blend/history0/bias0.15": {
+      "out_of_fold_solved": 8140,
+      "macro_coverage": 0.9797063564318306
+    },
+    "blend/history0/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "blend/history1/bias0": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "blend/history1/bias0.05": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "blend/history1/bias0.15": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    },
+    "blend/history1/bias0.35": {
+      "out_of_fold_solved": 8141,
+      "macro_coverage": 0.9797198309784121
+    }
+  }
+}

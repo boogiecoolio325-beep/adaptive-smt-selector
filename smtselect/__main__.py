@@ -1,4 +1,4 @@
-"""Rank SMT-COMP solver configurations for one or more QF_NIA files."""
+"""Select one SMT solver for each single-query QF_NIA input."""
 
 import argparse
 import json
@@ -91,7 +91,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","comp22","comp23","comp24","cav25","local","panel","rewrite"),
+    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","comp22","comp23","comp24","cav25","local","panel","rewrite"),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -100,7 +100,7 @@ def main():
     schedules.add_argument("--plan", action="store_true", help="include the schedule selected on development data")
     schedules.add_argument("--joint-plan", action="store_true", help="use the separately fitted model of the full schedule")
     parser.add_argument("--run", type=Path, metavar="COMMANDS.json",
-                        help="execute the selected configuration(s) using local binaries")
+                        help="run the single selected solver using the local command table")
     args = parser.parse_args()
     if args.run and (args.fixed_plan or args.plan or args.joint_plan):
         parser.error("live solving starts exactly one solver; schedule output is available for historical replay")
@@ -120,10 +120,15 @@ def main():
         directory = DEFAULT_MODEL.parents[1] / "studies/coverage"
         if args.coverage in ("family25", "cross26", "temporal26", "program26"):
             directory = directory / "official"
+        if args.coverage in ("graph25", "graph26"):
+            directory = directory / "motifs"
         bundle = joblib.load(directory / args.coverage / "model.joblib")
         if (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed") or bundle.get("enriched", False):
             from .coverage.rewrite import library
             library()
+        if "motif_rule" in bundle and bundle["motif_rule"].kind != "fixed":
+            from .coverage.motifs import count_function
+            count_function()
         budget = bundle["limit_s"]
     elif args.fastest:
         from .fastest.serve import decide

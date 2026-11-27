@@ -30,16 +30,15 @@ NAMES = (
 )
 
 
-@lru_cache(maxsize=1)
-def library():
-    source = Path(__file__).with_suffix(".cpp")
+@lru_cache(maxsize=2)
+def compiled_library(source):
     zdir = Path(z3.__file__).parent
     key = hashlib.sha256(
         source.read_bytes() + z3.get_version_string().encode() + platform.machine().encode()
     ).hexdigest()[:20]
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "adaptive-smt-selector"
     cache.mkdir(parents=True, exist_ok=True)
-    path = cache / f"rewrite-{key}.so"
+    path = cache / f"{source.stem}-{key}.so"
     if not path.exists():
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
             out = Path(tmp) / "rewrite.so"
@@ -63,7 +62,12 @@ def library():
                 check=True,
             )
             os.replace(out, path)
-    lib = ctypes.CDLL(str(path))
+    return ctypes.CDLL(str(path))
+
+
+@lru_cache(maxsize=1)
+def library():
+    lib = compiled_library(Path(__file__).with_suffix(".cpp"))
     lib.rewrite_formula.argtypes = [ctypes.c_char_p, ctypes.POINTER(ctypes.c_double)]
     lib.rewrite_formula.restype = ctypes.c_char_p
     lib.rewrite_error.restype = ctypes.c_char_p

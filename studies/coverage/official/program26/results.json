@@ -1,0 +1,119 @@
+{
+  "total": 1329,
+  "selector": {
+    "solved": 1047,
+    "union": 1127,
+    "missing": 80,
+    "coverage": 0.9290150842945873
+  },
+  "fixed": {
+    "Z3-alpha2-base": {
+      "solved": 1039,
+      "union": 1127,
+      "missing": 88,
+      "coverage": 0.9219165927240461
+    },
+    "cvc5": {
+      "solved": 952,
+      "union": 1127,
+      "missing": 175,
+      "coverage": 0.84472049689441
+    },
+    "Yices2": {
+      "solved": 1006,
+      "union": 1127,
+      "missing": 121,
+      "coverage": 0.8926353149955635
+    }
+  },
+  "best_fixed": "Z3-alpha2-base",
+  "gained_over_best_fixed": 12,
+  "lost_to_best_fixed": 4,
+  "seen_family": {
+    "solved": 948,
+    "union": 1023,
+    "missing": 75,
+    "coverage": 0.9266862170087976
+  },
+  "unseen_family": {
+    "solved": 99,
+    "union": 104,
+    "missing": 5,
+    "coverage": 0.9519230769230769
+  },
+  "family": {
+    "20170427-VeryMax": {
+      "solved": 896,
+      "union": 950,
+      "missing": 54,
+      "coverage": 0.9431578947368421
+    },
+    "20210219-Dartagnan": {
+      "solved": 22,
+      "union": 22,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "20220315-MathProblems": {
+      "solved": 10,
+      "union": 31,
+      "missing": 21,
+      "coverage": 0.3225806451612903
+    },
+    "20230321-UltimateAutomizerSvcomp2023": {
+      "solved": 2,
+      "union": 2,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "20230328-sqrtmodinv-hoenicke": {
+      "solved": 1,
+      "union": 1,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "20250331-elster": {
+      "solved": 0,
+      "union": 0,
+      "missing": 0,
+      "coverage": null
+    },
+    "AProVE": {
+      "solved": 91,
+      "union": 94,
+      "missing": 3,
+      "coverage": 0.9680851063829787
+    },
+    "LassoRanker": {
+      "solved": 6,
+      "union": 6,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "UltimateLassoRanker": {
+      "solved": 2,
+      "union": 2,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "calypto": {
+      "solved": 9,
+      "union": 9,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "leipzig": {
+      "solved": 8,
+      "union": 8,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "mcm": {
+      "solved": 0,
+      "union": 2,
+      "missing": 2,
+      "coverage": 0.0
+    }
+  },
+  "model_sha256": "37fd9318203adaa585d6b0ba5fffa4c98724f7e17f71b4eceed36cd4e5d9c915"
+}

@@ -18,6 +18,18 @@ from smtselect.study.data import read_table
 
 
 class RewriteTests(unittest.TestCase):
+    def test_anonymous_motifs_ignore_names_metadata_and_commutative_order(self):
+        from smtselect.coverage.motifs import extract
+
+        def make(x, y, term, status):
+            text = f"(set-logic QF_NIA)(set-info :status {status})(declare-const {x} Int)(declare-const {y} Int)(assert (= {term} 6))(check-sat)"
+            return extract(text.encode())[0]
+
+        a = make("x", "y", "(* x y)", "sat")
+        b = make("alpha", "beta", "(* beta alpha)", "unsat")
+        np.testing.assert_array_equal(a, b)
+        self.assertFalse(np.array_equal(a, make("x", "y", "(* x x)", "sat")))
+
     def test_guarded_bounded_products_preserve_formula(self):
         prefix = b"(set-logic QF_NIA)(declare-const x Int)(declare-const y Int)(declare-const b Bool)"
         for assumptions, term, changes in [
@@ -38,6 +50,56 @@ class RewriteTests(unittest.TestCase):
 
 
 class SingleChoiceCoverage(unittest.TestCase):
+    def test_graph_training_exclusions_choices_and_outcomes(self):
+        from smtselect.coverage.motif_data import collect, evaluation
+        from smtselect.coverage.motifs import DIR as graph
+        from smtselect.coverage.temporal import origin
+        from smtselect.data import digest
+
+        for profile in ("graph25", "graph26"):
+            d = graph / profile
+            for f, sha in json.loads((d / "freeze.json").read_text()).items():
+                self.assertEqual(digest(d / f), sha)
+            tr, te = read_table(d / "training.csv.gz"), read_table(d / "predictions.csv.gz")
+            for c in ("instance", "formula_sha256", "normalized_sha256", "structure_sha256", "motif_sha256"):
+                self.assertFalse({r[c] for r in tr} & {r[c] for r in te})
+            group = origin if profile == "graph26" else lambda k: k.split("/")[0]
+            self.assertFalse({r["group"] for r in tr} & {group(r["instance"]) for r in te})
+            collection = collect(profile)
+            bundle = joblib.load(d / "model.joblib")
+            actual = bundle["motif_rule"].predict(collection.held_z)
+            self.assertEqual([bundle["solvers"][j] for j in actual], [r["solver"] for r in te])
+            wall, ans, _ = evaluation(profile, collection.held)
+            prep = np.array([float(r["preparation_s"]) + float(r["inference_s"]) for r in te])
+            i = np.arange(len(te))
+            solved = (ans[i, actual] & (wall[i, actual] + prep <= 1200.0)).sum()
+            summary = json.loads((d / "results.json").read_text())["selector"]
+            self.assertEqual(summary["solved"], solved)
+            self.assertEqual(summary["union"], (ans & (wall <= 1200.0)).any(axis=1).sum())
+
+    def test_deployed_repeat_coverage(self):
+        from collections import defaultdict
+
+        attempts = defaultdict(list)
+        for r in read_table(DIR / "live_runs.csv.gz"):
+            self.assertIn(r["started"], ("0", "1"))
+            if r["answer"] in ("sat", "unsat"):
+                self.assertEqual(r["started"], "1")
+            attempts[r["instance"]].append(r)
+        reference = {r["instance"] for r in read_table(DIR / "outcomes.csv.gz") if r["base_union"] == "1"}
+        verified = set()
+        for r in read_table(DIR / "predictions.csv.gz"):
+            trials = attempts[r["instance"]]
+            self.assertEqual(sorted(t["repeat"] for t in trials), ["0", "1", "2"])
+            self.assertEqual({t["solver"] for t in trials}, {r["solver"]})
+            if sum(t["answer"] in ("sat", "unsat") for t in trials) >= 2:
+                verified.add(r["instance"])
+        doc = json.loads((DIR / "live_results.json").read_text())
+        self.assertEqual(
+            (doc["covered_base_union"], doc["base_union"]), (len(reference & verified), len(reference))
+        )
+        self.assertEqual(doc["solved"], len(verified))
+
     def test_public_cohorts_and_online_models(self):
         from smtselect.coverage.official import prepare as historical
         from smtselect.coverage.official_model import transform

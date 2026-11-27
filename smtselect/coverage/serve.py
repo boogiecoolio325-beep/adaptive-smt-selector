@@ -13,6 +13,37 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "motif_rule" in bundle:
+        from smtselect.features import FEATURES, extract_bytes
+        from .motifs import extract as count
+        from .motif_model import design
+
+        rule = bundle["motif_rule"]
+        if rule.kind == "fixed":
+            if not Path(path).is_file():
+                raise ValueError("input file not found")
+            parsed = perf_counter()
+            j = rule.anchor
+        else:
+            raw = Path(path).read_bytes()
+            features, sha = extract_bytes(raw)
+            counts, motif_sha = count(raw)
+            if sha != motif_sha:
+                raise ValueError("formula feature passes disagree on input")
+            z = design(np.array([[features[n] for n in FEATURES]]), counts[None, :])
+            parsed = perf_counter()
+            j = int(rule.predict(z)[0])
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            objective="solved_union_coverage",
+            profile=bundle["source"],
+            model=bundle["name"],
+            solver_input="original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=parsed - start,
+            inference_s=perf_counter() - parsed,
+        ), None
     if "official" in bundle:
         from smtselect.features import FEATURES, extract
         from .official_model import transform

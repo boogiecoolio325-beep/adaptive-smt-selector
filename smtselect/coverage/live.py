@@ -124,6 +124,7 @@ def run(formulas, bins, workers, cache):
 
 
 def score():
+    check_lock()
     ref = read_table(DIR / "outcomes.csv.gz")
     runs = read_table(DIR / "live_runs.csv.gz")
     by_id = defaultdict(list)
@@ -131,13 +132,30 @@ def score():
         by_id[r["instance"]].append(r)
     if set(by_id) != {r["instance"] for r in ref}:
         raise ValueError("incomplete live population")
+    answers = defaultdict(set)
+    for rep in ("base", "reduced"):
+        for trial in read_table(DIR / f"test_{rep}_runs.csv.gz"):
+            if trial["result"] in ("sat", "unsat"):
+                answers[trial["instance"]].add(trial["result"])
     counts = defaultdict(int)
     for row in ref:
         trials = by_id[row["instance"]]
         if sorted(int(t["repeat"]) for t in trials) != [0, 1, 2] or any(
-            t["representation"] + "/" + t["solver"] != row["choice"] or int(t["started"]) > 1 for t in trials
+            t["representation"] + "/" + t["solver"] != row["choice"] or int(t["started"]) not in (0, 1)
+            for t in trials
         ):
             raise ValueError("live trial set differs from frozen decisions")
+        for t in trials:
+            if t["answer"] in ("sat", "unsat"):
+                if (
+                    t["answer"] != t["status"]
+                    or int(t["started"]) != 1
+                    or float(t["elapsed_s"]) > LIMIT + 1.0e-4
+                ):
+                    raise ValueError("accepted answer outside live budget")
+                answers[row["instance"]].add(t["answer"])
+        if len(answers[row["instance"]]) > 1:
+            raise ValueError("live answer contradicts a reference answer")
         solved = sum(t["answer"] in ("sat", "unsat") for t in trials) >= 2
         counts["solved"] += solved
         for col in ("base_union", "reduced_union", "joint_union"):
