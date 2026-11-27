@@ -1,0 +1,154 @@
+{
+  "cav_fold0": {
+    "cluster24": [
+      "cluster24",
+      false,
+      0.0,
+      13780
+    ],
+    "tree": [
+      "tree",
+      false,
+      0.1,
+      13861
+    ],
+    "forest": [
+      "forest",
+      false,
+      0.0,
+      13984
+    ],
+    "extra": [
+      "extra",
+      false,
+      0.0,
+      14003
+    ],
+    "boost": [
+      "boost",
+      false,
+      0.0,
+      13978
+    ],
+    "mlp": [
+      "mlp",
+      false,
+      0.1,
+      13834
+    ]
+  },
+  "cav_fold1": {
+    "cluster24": [
+      "cluster24",
+      false,
+      0.1,
+      14080
+    ],
+    "tree": [
+      "tree",
+      false,
+      0.0,
+      14103
+    ],
+    "forest": [
+      "forest",
+      false,
+      0.0,
+      14253
+    ],
+    "extra": [
+      "extra",
+      false,
+      0.0,
+      14268
+    ],
+    "boost": [
+      "boost",
+      false,
+      0.1,
+      14152
+    ],
+    "mlp": [
+      "mlp",
+      false,
+      0.3,
+      14066
+    ]
+  },
+  "cav_fold2": {
+    "cluster24": [
+      "cluster24",
+      false,
+      0.1,
+      9621
+    ],
+    "tree": [
+      "tree",
+      false,
+      0.1,
+      9540
+    ],
+    "forest": [
+      "forest",
+      false,
+      0.0,
+      9666
+    ],
+    "extra": [
+      "extra",
+      false,
+      0.0,
+      9675
+    ],
+    "boost": [
+      "boost",
+      false,
+      0.0,
+      9674
+    ],
+    "mlp": [
+      "mlp",
+      false,
+      0.1,
+      9532
+    ]
+  },
+  "cav_fold3": {
+    "cluster24": [
+      "cluster24",
+      false,
+      0.1,
+      12832
+    ],
+    "tree": [
+      "tree",
+      false,
+      0.0,
+      12876
+    ],
+    "forest": [
+      "forest",
+      false,
+      0.0,
+      13022
+    ],
+    "extra": [
+      "extra",
+      false,
+      0.0,
+      13039
+    ],
+    "boost": [
+      "boost",
+      false,
+      0.0,
+      13049
+    ],
+    "mlp": [
+      "mlp",
+      false,
+      0.1,
+      12853
+    ]
+  }
+}
