@@ -94,18 +94,23 @@ def points():
 
 def live_cactus(directory):
     report = json.loads((directory / "live_results.json").read_text())
+    return draw_live_cactus(directory / "cactus.png", report, read_table(ROOT / "standalone/reference.csv.gz"),
+                            read_table(directory / "live.csv.gz"), "2026 single-engine runs")
+
+
+def draw_live_cactus(destination, report, reference, live, label):
     limit = report["budget_s"]
     times = {s: [] for s in ("z3", "cvc5", "yices2", "selector")}
-    for r in read_table(ROOT / "standalone/reference.csv.gz"):
+    for r in reference:
         wall = float(r["seconds"])
         if r["status"] in ("sat", "unsat") and wall <= limit:
             times[r["solver"]].append(wall)
-    for r in read_table(directory / "live.csv.gz"):
+    for r in live:
         wall = float(r["elapsed_s"])
         if r["answer"] in ("sat", "unsat") and wall <= limit:
             times["selector"].append(wall)
     fig, ax = plt.subplots(figsize=(7.4, 4.5), layout="constrained")
-    for name, label, color, style in (
+    for name, solver_label, color, style in (
         ("z3", "Z3", "#365782", "--"),
         ("cvc5", "cvc5", "#a5482e", "-."),
         ("yices2", "Yices2", "#685b80", ":"),
@@ -115,13 +120,13 @@ def live_cactus(directory):
         if len(observed) != report["timing_all_instances"][name]["solved"]:
             raise ValueError(f"inconsistent solved count for {name}")
         ax.step(range(1, len(observed) + 1), observed, where="post", color=color, ls=style,
-                lw=2 if name == "selector" else 1.5, label=f"{label} ({len(observed):,})")
+                lw=2 if name == "selector" else 1.5, label=f"{solver_label} ({len(observed):,})")
     ax.set(yscale="log", xlabel="Instances solved", ylabel="Elapsed time per solved instance (s)",
-           title=f"2026 single-engine runs on {report['total']:,} formulas · {limit:,.0f} s limit")
+           title=f"{label} on {report['total']:,} formulas · {limit:,.0f} s limit")
     ax.grid(axis="y", color="#dce2e3", lw=0.7)
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(loc="upper left", frameon=False)
-    fig.savefig(directory / "cactus.png", dpi=160, facecolor="white")
+    fig.savefig(destination, dpi=160, facecolor="white")
     plt.close(fig)
 
 

@@ -6,7 +6,7 @@
 
 训练时，每题有三个成功位。例如 `[1,1,0]` 同时奖励选 Z3 和选 cvc5。训练和实求调用同一预处理，统计公式规模、算术次数、变量界、重复乘积和匿名子表达式。决策树、随机森林、XGBoost、MLP 等根据这些特征估计候选的成功情况，按历史源程序留出中的集合命中数选型。聚类实验还检查同一结构组在训练和测试时是否偏好同一个求解器。不同实验分别留出源程序、整个家族或下一届的新公式。[共享特征实现](smtselect/coverage/single_features.py) · [成功集合与训练方法](studies/coverage/matched/SET_LABELS.md) · [聚类与 MachSMT 对照](studies/fastest/README.md)
 
-**2026 年 1,329 道跨年新题，单引擎时限 1200 秒。** 三个候选分别实跑全部公式，合计能解 1,108 道。默认策略命中 **1,066/1,108（96.21%）**，比固定 Z3 的 1,022 道多 **44** 道。固定 Yices2 解出 1,013 道，cvc5 解出 731 道。模型补回 Z3 未解的 64 道，同时漏掉 Z3 可解的 20 道，距并集还有 42 道。训练时进一步剔除所有同源程序后，单选命中 **1,036/1,108（93.50%）**，仍比最强固定求解器多 14 道。两套模型和逐题选择均在公布这些单引擎成绩前冻结。[默认模型逐题结果](studies/coverage/single/window_temporal/results.json) · [源程序完全隔离](studies/coverage/single/window_cold/results.json) · [三方原始测量](studies/coverage/standalone/reference.csv.gz)
+**2026 年 1,329 道跨年新题，单引擎时限 1200 秒。** 三个候选分别实跑全部公式，合计能解 1,108 道。首轮部署的策略命中 **1,066/1,108（96.21%）**，比固定 Z3 的 1,022 道多 **44** 道。固定 Yices2 解出 1,013 道，cvc5 解出 731 道。模型补回 Z3 未解的 64 道，同时漏掉 Z3 可解的 20 道，距并集还有 42 道。训练时进一步剔除所有同源程序后，单选命中 **1,036/1,108（93.50%）**，仍比最强固定求解器多 14 道。两套模型和逐题选择均在公布这些单引擎成绩前冻结。[默认模型逐题结果](studies/coverage/single/window_temporal/results.json) · [源程序完全隔离](studies/coverage/single/window_cold/results.json) · [三方原始测量](studies/coverage/standalone/reference.csv.gz)
 
 随后从原文件重做预处理并实际求解，1,329 题各启动一个求解器。实际解出参考并集中的 **1,064/1,108（96.03%）**，比固定 Z3 多 **42** 道。另有 2 道参考运行三者均超时的题本次给出正确答案，实际共解出 1,066 道。全部测试题平均 PAR-2 为 **487.73 秒**，三个固定候选中最低为 Yices2 的 **578.54 秒**。[线上逐题记录](studies/coverage/single/window_temporal/live.csv.gz) · [实求统计](studies/coverage/single/window_temporal/live_results.json) · [Cactus 图](studies/coverage/single/window_temporal/cactus.png)
 
