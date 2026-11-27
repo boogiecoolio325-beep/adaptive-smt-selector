@@ -15,14 +15,18 @@ from .score import outcome
 def score():
     verify_freeze()
     features = read_table(DIR / "test_features.csv.gz")
-    predictions = read_table(DIR / "predictions.csv.gz")
-    trials = read_table(DIR / "live_runs.csv.gz")
+    grade(DIR, features)
+
+
+def grade(directory, features):
+    predictions = read_table(directory / "predictions.csv.gz")
+    trials = read_table(directory / "live_runs.csv.gz")
     names = [r["instance"] for r in predictions]
     if names != [r["instance"] for r in features]:
         raise ValueError("held population differs from the decision lock")
     by_id = defaultdict(list)
     answers = defaultdict(set)
-    for r in read_table(DIR / "test_base_runs.csv.gz"):
+    for r in read_table(directory / "test_base_runs.csv.gz"):
         if r["result"] in ("sat", "unsat"):
             answers[r["instance"]].add(r["result"])
     for r in trials:
@@ -54,7 +58,7 @@ def score():
             raise ValueError("contradictory live and reference answers")
         live.append(sum(t["answer"] in ("sat", "unsat") for t in series) >= 2)
     live = np.array(live)
-    t = source(DIR / "test_base_runs.csv.gz", features)
+    t = source(directory / "test_base_runs.csv.gz", features)
     valid = t <= LIMIT
     union = valid.any(axis=1)
     fixed = t + np.array([float(r["base_preparation_s"]) for r in features])[:, None] <= LIMIT
@@ -83,7 +87,7 @@ def score():
         attempts={str(i): sum(int(t["started"]) == i for t in trials) for i in (0, 1)},
     )
     with writer(
-        DIR / "outcomes.csv.gz",
+        directory / "outcomes.csv.gz",
         [
             "instance",
             "population",
@@ -98,7 +102,7 @@ def score():
             out.writerow(
                 dict(
                     instance=names[i],
-                    population=r["population"],
+                    population=populations[i],
                     representation=r["representation"],
                     solver=r["solver"],
                     live_solved=int(live[i]),
@@ -106,7 +110,7 @@ def score():
                     solving_candidates="|".join(s for j, s in enumerate(LOCAL) if valid[i, j]),
                 )
             )
-    put_json(DIR / "results.json", doc)
+    put_json(directory / "results.json", doc)
     print(json.dumps(doc["all"]), flush=True)
 
 

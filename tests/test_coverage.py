@@ -71,6 +71,76 @@ class RewriteTests(unittest.TestCase):
 
 
 class SingleChoiceCoverage(unittest.TestCase):
+    def test_default_selects_a_single_solver_after_shared_preprocessing(self):
+        line = subprocess.check_output(
+            [sys.executable, "-m", "smtselect", "examples/product.smt2"], text=True
+        )
+        choice = json.loads(line)
+        self.assertEqual(choice["profile"], "temporal26")
+        self.assertIn(choice["solver"], ("Z3-alpha2-base", "cvc5", "Yices2"))
+        self.assertNotIn("stages", choice)
+
+    def test_reconstructed_input_order_and_coverage(self):
+        from smtselect.coverage.scrambled_train import DIR as root, PROFILES, arrays
+        from smtselect.coverage.motif_data import evaluation
+        from smtselect.coverage.scrambled import features
+
+        h = b"(set-logic QF_NIA)(declare-const x Int)"
+        a = b"(assert (= (* x x) 4))"
+        b = b"(assert (or (> x 5) (< x 0)))"
+        self.assertFalse(
+            np.array_equal(features(h + a + b + b"(check-sat)")[1], features(h + b + a + b"(check-sat)")[1])
+        )
+        for profile in PROFILES:
+            d = root / profile
+            train, held, _, _, _, _, _, zt, _ = arrays(profile)
+            self.assertFalse(set(train) & set(held))
+            bundle = joblib.load(d / "model.joblib")
+            picks = bundle["ordered"].predict(zt[bundle["view"]])
+            rows = read_table(d / "predictions.csv.gz")
+            self.assertEqual([bundle["solvers"][j] for j in picks], [r["solver"] for r in rows])
+            wall, ans, _ = evaluation("graph25" if profile == "order25" else "graph26", held)
+            cost = np.array([float(r["preparation_s"]) + float(r["inference_s"]) for r in rows])
+            i = np.arange(len(rows))
+            result = json.loads((d / "results.json").read_text())["selector"]
+            self.assertEqual(result["solved"], (ans[i, picks] & (wall[i, picks] + cost <= 1200.0)).sum())
+            self.assertEqual(result["union"], (ans & (wall <= 1200.0)).any(axis=1).sum())
+
+    def test_further_blind_panel_is_isolated_and_scored_on_live_calls(self):
+        from collections import defaultdict
+        from smtselect.coverage.algebra_data import DIR as algebra
+        from smtselect.coverage.robust_data import DIR as robust, check
+        from smtselect.coverage.robust_train import matrix
+        from smtselect.fastest.profiles import collapse_local
+
+        previous = read_table(algebra / "test_features.csv.gz")
+        dev = read_table(algebra / "development_features.csv.gz")
+        new = read_table(robust / "new_features.csv.gz")
+        self.assertFalse({r["family"] for r in dev} & {r["family"] for r in new})
+        for c in ("instance", "formula_sha256", "structure_sha256", "base_sha256"):
+            self.assertFalse({r[c] for r in dev + previous} & {r[c] for r in new})
+        d = robust / "robust_local"
+        check(d)
+        model = joblib.load(d / "model.joblib")
+        selected = read_table(d / "predictions.csv.gz")
+        picks = model["robust"].predict(matrix(new))
+        self.assertEqual([r["solver"] for r in selected], [model["solvers"][j] for j in picks])
+        success = defaultdict(list)
+        for r in read_table(d / "live_runs.csv.gz"):
+            self.assertIn(r["started"], ("0", "1"))
+            success[r["instance"]].append((r["solver"], r["answer"] in ("sat", "unsat")))
+        stable = set()
+        for r in selected:
+            visits = success[r["instance"]]
+            self.assertEqual(len(visits), 3)
+            self.assertEqual({v[0] for v in visits}, {r["solver"]})
+            if sum(v[1] for v in visits) >= 2:
+                stable.add(r["instance"])
+        base = collapse_local(d / "test_base_runs.csv.gz")
+        union = {k for k, v in base.items() if any(s in ("sat", "unsat") for s, t in v.values())}
+        result = json.loads((d / "results.json").read_text())["all"]["selector"]
+        self.assertEqual((result["solved"], result["union"]), (len(stable & union), len(union)))
+
     def test_partial_label_gradient_rewards_any_successful_solver(self):
         from scipy.special import softmax
         from smtselect.coverage.multitask import partial_gradient
@@ -306,7 +376,7 @@ class SingleChoiceCoverage(unittest.TestCase):
                     {s: [sys.executable, str(helper), str(events), s] for s in ("z3", "cvc5", "yices2")}
                 )
             )
-            for profile in ("panel", "rewrite"):
+            for profile in ("panel", "rewrite", "algebra", "robust_local"):
                 before = len(events.read_text().splitlines()) if events.exists() else 0
                 line = subprocess.check_output(
                     [
