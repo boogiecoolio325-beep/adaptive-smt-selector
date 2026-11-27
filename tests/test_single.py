@@ -117,6 +117,14 @@ class SingleEngineTests(unittest.TestCase):
         np.testing.assert_equal(g, g2)
         self.assertEqual(sha, sha2)
 
+    def test_live_and_training_precision_match_before_feature_transforms(self):
+        from smtselect.coverage.single_model import design
+
+        raw, counts, _ = features(Path("examples/product.smt2").read_bytes())
+        native = design(raw[None, :], counts[None, :])
+        training = design(raw.astype(np.float32)[None, :], counts[None, :])
+        np.testing.assert_array_equal(native.view(np.uint32), training.view(np.uint32))
+
     def test_input_cannot_replace_the_registered_engine(self):
         from smtselect.features import formula_input
 

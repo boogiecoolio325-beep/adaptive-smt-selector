@@ -17,6 +17,9 @@ from .motifs import WIDTH
 
 
 def design(x, counts):
+    # Serialized training rows enter as float32. Round native rows at the same
+    # point so log and ratio features fall on the same side of tree thresholds.
+    x = np.asarray(x, dtype=np.float32)
     n = len(x)
     raw = official_model.transform(x[:, : len(FEATURES)])
     geometry = algebra_model.design(x[:, len(FEATURES) :])
