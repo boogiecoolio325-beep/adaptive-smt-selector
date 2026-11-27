@@ -1,6 +1,6 @@
 {
-  "Z3-alpha2-base": ["z3"],
-  "Z3-alpha-base": ["z3"],
-  "cvc5": ["starexec_run_sq"],
+  "Z3-alpha2-base": ["z3", "tactic.default_tactic=(then simplify propagate-values solve-eqs elim-uncnstr simplify smt)"],
+  "Z3-alpha-base": ["z3", "tactic.default_tactic=(then simplify propagate-values solve-eqs elim-uncnstr simplify smt)"],
+  "cvc5": ["cvc5", "-L", "smt2.6", "--no-incremental", "--no-type-checking", "--no-interactive", "--fp-exp", "--no-use-portfolio"],
   "Yices2": ["yices_smt2", "--mcsat-l2o"]
 }

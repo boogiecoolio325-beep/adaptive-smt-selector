@@ -6,7 +6,7 @@
 
 训练和部署共享公式预处理。项目比较语法计数、规范化前后的 38 项结构特征、非线性乘积和布尔结构，另实现 MachSMT 的成对比较器与经验成本模型。按家族划分训练和测试，可直接查看每个结构组在两个集合上的实际求解器偏好。[聚类与 MachSMT 实验](studies/fastest/README.md) · [独立本机实验的封存记录](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/e1e99bbd88b2dbcd0883d17e2ae4b333b4ae43eb)
 
-使用全部合格的 2025 年历史数据预测 2026 年 1329 个新实例，单选随机森林覆盖三方并集中的 **1088/1127（96.54%）**，最佳固定 Z3 为 **1039/1127（92.19%）**。模型补解 55 题、漏掉 Z3 能解的 6 题，距并集还有 39 题。这个跨年场景允许同一源程序产生不同查询。额外排除共同源程序后，单选为 **1047/1127**。两种划分均按公式与结构去重，模型参数由开发集选取。[全部单选对照](studies/coverage/README.md) · [逐题记录](studies/coverage/official/temporal26/predictions.csv.gz)
+竞赛条目回放中，随机森林覆盖 2026 年三方并集的 **1088/1127（96.54%）**，固定 Z3 为 **1039/1127**。核查官方 cvc5 提交发现，其启动脚本显式启用 `--use-portfolio`。这组成绩描述的是选择一个竞赛条目的效果。项目实求使用显式关闭该选项的 cvc5，可单独核验完全禁用候选调度的结果。5 秒本机测试使用直接执行的三个二进制，cvc5 的默认 portfolio 选项经查询为 false。[严格执行与归档回放](studies/coverage/README.md) · [官方 cvc5 运行包](https://zenodo.org/records/20571963) · [实求命令](examples/commands.json)
 
 ## 使用
 
@@ -21,7 +21,7 @@ python3 -m venv .venv
 .venv/bin/python -m smtselect --coverage rewrite --run examples/commands-fastest-local.json examples/product.smt2
 ```
 
-只预测时无需安装外部求解器。使用 `--run` 时将配置中的命令指向对应版本，程序把实际输入文件追加到参数数组末尾。带斜杠的命令相对路径以配置文件所在目录为起点。[本机 5 秒命令表](examples/commands-fastest-local.json) · [SMT-COMP 2026 命令表](examples/commands.json)
+只预测时无需安装外部求解器。使用 `--run` 时将配置中的命令指向对应版本，程序把实际输入文件追加到参数数组末尾。带斜杠的命令相对路径以配置文件所在目录为起点。[本机 5 秒命令表](examples/commands-fastest-local.json) · [2026 二进制的单配置命令表](examples/commands.json)
 
 ## 历史对照
 

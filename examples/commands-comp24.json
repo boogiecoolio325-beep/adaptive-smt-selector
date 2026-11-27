@@ -1,5 +1,5 @@
 {
-  "Z3-alpha": ["z3alpha.py"],
-  "cvc5": ["starexec_run_sq"],
+  "Z3-alpha": ["z3", "tactic.default_tactic=(then simplify propagate-values solve-eqs elim-uncnstr simplify smt)"],
+  "cvc5": ["cvc5", "--no-use-portfolio"],
   "Yices2": ["yices_smt2"]
 }

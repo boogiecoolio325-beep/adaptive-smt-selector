@@ -1,0 +1,163 @@
+{
+  "all": {
+    "total": 486,
+    "selector": {
+      "solved": 269,
+      "union": 313,
+      "missing": 44,
+      "coverage": 0.8594249201277955
+    },
+    "fixed": {
+      "z3": {
+        "solved": 246,
+        "union": 313,
+        "missing": 67,
+        "coverage": 0.7859424920127795
+      },
+      "cvc5": {
+        "solved": 136,
+        "union": 313,
+        "missing": 177,
+        "coverage": 0.43450479233226835
+      },
+      "yices2": {
+        "solved": 278,
+        "union": 313,
+        "missing": 35,
+        "coverage": 0.8881789137380192
+      }
+    },
+    "best_fixed": "yices2",
+    "fixed_solver_only": {
+      "z3": 247,
+      "cvc5": 136,
+      "yices2": 280
+    },
+    "gained_over_best_fixed": 15,
+    "lost_to_best_fixed": 24,
+    "live_successes_outside_union": 0
+  },
+  "populations": {
+    "prospective": {
+      "total": 486,
+      "selector": {
+        "solved": 269,
+        "union": 313,
+        "missing": 44,
+        "coverage": 0.8594249201277955
+      },
+      "fixed": {
+        "z3": {
+          "solved": 246,
+          "union": 313,
+          "missing": 67,
+          "coverage": 0.7859424920127795
+        },
+        "cvc5": {
+          "solved": 136,
+          "union": 313,
+          "missing": 177,
+          "coverage": 0.43450479233226835
+        },
+        "yices2": {
+          "solved": 278,
+          "union": 313,
+          "missing": 35,
+          "coverage": 0.8881789137380192
+        }
+      },
+      "best_fixed": "yices2",
+      "fixed_solver_only": {
+        "z3": 247,
+        "cvc5": 136,
+        "yices2": 280
+      },
+      "gained_over_best_fixed": 15,
+      "lost_to_best_fixed": 24,
+      "live_successes_outside_union": 0
+    }
+  },
+  "family": {
+    "20170427-VeryMax": {
+      "total": 384,
+      "selector": {
+        "solved": 255,
+        "union": 288,
+        "missing": 33,
+        "coverage": 0.8854166666666666
+      },
+      "fixed": {
+        "z3": {
+          "solved": 233,
+          "union": 288,
+          "missing": 55,
+          "coverage": 0.8090277777777778
+        },
+        "cvc5": {
+          "solved": 131,
+          "union": 288,
+          "missing": 157,
+          "coverage": 0.4548611111111111
+        },
+        "yices2": {
+          "solved": 254,
+          "union": 288,
+          "missing": 34,
+          "coverage": 0.8819444444444444
+        }
+      },
+      "best_fixed": "yices2",
+      "fixed_solver_only": {
+        "z3": 234,
+        "cvc5": 131,
+        "yices2": 256
+      },
+      "gained_over_best_fixed": 15,
+      "lost_to_best_fixed": 14,
+      "live_successes_outside_union": 0
+    },
+    "20220315-MathProblems": {
+      "total": 102,
+      "selector": {
+        "solved": 14,
+        "union": 25,
+        "missing": 11,
+        "coverage": 0.56
+      },
+      "fixed": {
+        "z3": {
+          "solved": 13,
+          "union": 25,
+          "missing": 12,
+          "coverage": 0.52
+        },
+        "cvc5": {
+          "solved": 5,
+          "union": 25,
+          "missing": 20,
+          "coverage": 0.2
+        },
+        "yices2": {
+          "solved": 24,
+          "union": 25,
+          "missing": 1,
+          "coverage": 0.96
+        }
+      },
+      "best_fixed": "yices2",
+      "fixed_solver_only": {
+        "z3": 13,
+        "cvc5": 5,
+        "yices2": 24
+      },
+      "gained_over_best_fixed": 0,
+      "lost_to_best_fixed": 10,
+      "live_successes_outside_union": 0
+    }
+  },
+  "calls": 1458,
+  "attempts": {
+    "0": 5,
+    "1": 1453
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "solvers": {
+    "z3": {
+      "sha256": "fc83cb9a52879dbd6e31ef2a9414ec3fe20a8ff2b2ac088323f4a5d084d1dc41",
+      "options": [
+        "tactic.default_tactic=(then simplify propagate-values solve-eqs elim-uncnstr simplify smt)"
+      ],
+      "version": "Z3 version 4.16.0 - 64 bit"
+    },
+    "cvc5": {
+      "sha256": "4c62d48fee2f3ad1addefcd59ced56d12ff118236bf0be77a916a3bea15c9bf8",
+      "options": [
+        "-L",
+        "smt2.6",
+        "--no-incremental",
+        "--no-type-checking",
+        "--no-interactive",
+        "--fp-exp",
+        "--no-use-portfolio"
+      ],
+      "version": "cvc5 1.3.5.dev+smtcomp2026@6f2bc5606 [git 6f2bc5606 on branch smtcomp2026]"
+    },
+    "yices2": {
+      "sha256": "a643da127cec5e392a271a0cbad84d54e4158816da6be96761f9c8763d484811",
+      "options": [
+        "--mcsat-l2o"
+      ],
+      "version": "Yices 2.7.0"
+    }
+  },
+  "max_wall_s": 1200.0,
+  "address_space_bytes": 4294967296,
+  "source_model_sha256": "c6bd3ac822713fa4ce6d824329bf886722667283e1101fdbdd0ef9cf0af0c469",
+  "cvc5_archive_sha256": "ceb49bc7b2d6b0c221b7e1b1d201c9ae0c0ae10cf0cdd43f8700167c62b99ee1"
+}
