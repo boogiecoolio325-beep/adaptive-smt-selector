@@ -98,7 +98,7 @@ def summarize_split(dev, test, profile):
     }
 
 
-def validation(option, z, t, prep, group, splits, caps=None):
+def validation(option, z, t, prep, group, splits, caps=None, membership=False):
     kind, aux = option
     n = len(t)
     learned = kind != "fixed"
@@ -113,10 +113,12 @@ def validation(option, z, t, prep, group, splits, caps=None):
             train_t = t[tr] * (300.0 / caps[tr, None])
             train_prep = prep[tr] * (300.0 / caps[tr])
             cutoff = caps[va]
+        if membership:
+            train_prep = np.zeros(len(tr))
         policy = single_model.fit(kind, aux, z[tr], train_t, train_prep, group[tr])
         values = policy.scores(z[va])
         infer = 0.0
-        if policy.kind != "fixed":
+        if policy.kind != "fixed" and not membership:
             start = perf_counter()
             policy.choose(z[va[:1]])
             infer = perf_counter() - start
@@ -124,12 +126,14 @@ def validation(option, z, t, prep, group, splits, caps=None):
             biased = values.copy()
             biased[:, policy.anchor] += b + 1e-9
             pred = biased.argmax(axis=1)
-            elapsed = t[va, pred] + (prep[va] + infer if policy.kind != "fixed" else 0.0)
+            elapsed = t[va, pred] + (prep[va] + infer if policy.kind != "fixed" and not membership else 0.0)
             actual[b][va] = elapsed <= cutoff
     return [(kind, aux, b, int(v.sum())) for b, v in actual.items()]
 
 
-def save_policy(profile, dev, test, hists, test_hists, times, workers, cap=300.0, variable_caps=None):
+def save_policy(
+    profile, dev, test, hists, test_hists, times, workers, cap=300.0, variable_caps=None, membership=False
+):
     path = DIR / profile
     path.mkdir(parents=True, exist_ok=True)
     x = matrix(dev)
@@ -154,7 +158,7 @@ def save_policy(profile, dev, test, hists, test_hists, times, workers, cap=300.0
     options = [(k, a) for k in KINDS for a in ((False,) if k == "fixed" else (False, True))]
 
     def evaluate(option):
-        return validation(option, z, times, costs, group, splits, variable_caps)
+        return validation(option, z, times, costs, group, splits, variable_caps, membership)
 
     with ThreadPoolExecutor(workers) as pool:
         scores = [r for rows in pool.map(evaluate, options) for r in rows]
@@ -162,6 +166,8 @@ def save_policy(profile, dev, test, hists, test_hists, times, workers, cap=300.0
     kind, aux, bias, _ = winner
     train_times = times if variable_caps is None else times * (300.0 / variable_caps[:, None])
     train_prep = costs if variable_caps is None else costs * (300.0 / variable_caps)
+    if membership:
+        train_prep = np.zeros(len(times))
     rule = single_model.fit(kind, aux, z, train_times, train_prep, group)
     rule.bias = bias
     desc = f"{kind}/aux{int(aux)}/bias{bias:g}"

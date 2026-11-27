@@ -13,10 +13,9 @@ from .motifs import WIDTH
 from .single_model import SinglePolicy
 
 
-def targets(times, overhead):
-    adjusted = times + overhead[:, None]
-    early = (adjusted <= 300.0).astype(float)
-    final = (adjusted <= 1200.0).astype(float)
+def targets(times):
+    early = (times <= 300.0).astype(float)
+    final = (times <= 1200.0).astype(float)
     return early, final - early, final
 
 

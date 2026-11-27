@@ -35,7 +35,7 @@ def train(profile, workers):
     rt = align(dev, runs)
     hx = checked_counts("matched", rows)[[index[r["instance"]] for r in dev]]
     ht = checked_counts("later", test)
-    save_policy(profile, dev, test, hx, ht, rt, workers, cap, np.full(len(dev), cap))
+    save_policy(profile, dev, test, hx, ht, rt, workers, cap, np.full(len(dev), cap), membership=True)
 
 
 if __name__ == "__main__":

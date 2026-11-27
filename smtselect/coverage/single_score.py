@@ -81,11 +81,16 @@ def grade(predictions, runs, cutoffs, official=False):
     for limit in cutoffs:
         fixed = t <= limit
         union = fixed.any(axis=1)
+        member = fixed[rows, selected]
         answered = t[rows, selected] + overhead <= limit
         best = int(fixed.sum(axis=0).argmax())
         detail = dict(
             total=len(t),
+            prediction=outcome(member, union),
             selector=outcome(answered, union),
+            outside_union=int((~union).sum()),
+            membership_gained_over_best_fixed=int((member & ~fixed[:, best]).sum()),
+            membership_lost_to_best_fixed=int((~member & fixed[:, best]).sum()),
             best_fixed=SOLVERS[best],
             fixed={s: outcome(fixed[:, i], union) for i, s in enumerate(SOLVERS)},
             gained_over_best_fixed=int((answered & ~fixed[:, best]).sum()),
@@ -101,6 +106,19 @@ def grade(predictions, runs, cutoffs, official=False):
                 for i, s in enumerate(SOLVERS)
             },
         )
+        set_id = fixed @ np.array([1, 2, 4], int)
+        detail["by_solvable_set"] = {}
+        for bits in range(8):
+            members = [s for j, s in enumerate(SOLVERS) if bits & (1 << j)]
+            subset = set_id == bits
+            detail["by_solvable_set"]["|".join(members) or "none"] = dict(
+                instances=int(subset.sum()),
+                eligible=int(subset.sum()) if bits else 0,
+                correct_choice=int(member[subset].sum()),
+                wrong_choice=int((union & ~member & subset).sum()),
+                solved_within_shared_budget=int(answered[subset].sum()),
+                choices={s: int((subset & (selected == j)).sum()) for j, s in enumerate(SOLVERS)},
+            )
         if official and limit == 1200.0:
             same = np.array([r["instance"] in official_solved for r in predictions])
             detail["historical_competition_union"] = {
@@ -118,6 +136,7 @@ def grade(predictions, runs, cutoffs, official=False):
                 detail["clusters"][label] = dict(
                     samples=int(mask.sum()),
                     union=int(union[mask].sum()),
+                    correct_choice=int(member[mask].sum()),
                     solved=int(answered[mask].sum()),
                     fixed=fixed[mask].sum(axis=0).tolist(),
                 )
@@ -128,6 +147,7 @@ def grade(predictions, runs, cutoffs, official=False):
         detail["families"] = {
             f: dict(
                 total=int((families == f).sum()),
+                prediction=outcome(member[families == f], union[families == f]),
                 selector=outcome(answered[families == f], union[families == f]),
                 fixed=fixed[families == f].sum(axis=0).tolist(),
             )
@@ -140,6 +160,8 @@ def grade(predictions, runs, cutoffs, official=False):
                     instance=r["instance"],
                     budget_s=int(limit),
                     solver=r["solver"],
+                    correct_choice=int(member[i]),
+                    prediction_eligible=int(union[i]),
                     solved=int(answered[i]),
                     in_union=int(union[i]),
                     overhead_s=overhead[i],

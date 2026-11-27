@@ -33,7 +33,7 @@ def select():
     put_json(
         FILE,
         {
-            "selection": "covered full-budget developmental instances in four source-held folds",
+            "selection": "chosen solver belongs to the successful solver set in four source-held full-budget folds",
             "time_budget_s": 1200,
             **details,
         },

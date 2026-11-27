@@ -29,6 +29,7 @@
     "3": {
       "samples": 32,
       "union": 16,
+      "correct_choice": 15,
       "solved": 15,
       "fixed": [
         16,
@@ -93,6 +94,7 @@
     "5": {
       "samples": 973,
       "union": 315,
+      "correct_choice": 182,
       "solved": 182,
       "fixed": [
         182,
@@ -157,6 +159,7 @@
     "6": {
       "samples": 529,
       "union": 331,
+      "correct_choice": 270,
       "solved": 270,
       "fixed": [
         293,
@@ -221,6 +224,7 @@
     "9": {
       "samples": 13726,
       "union": 10973,
+      "correct_choice": 9945,
       "solved": 9944,
       "fixed": [
         10128,
@@ -285,6 +289,7 @@
     "10": {
       "samples": 21,
       "union": 17,
+      "correct_choice": 15,
       "solved": 15,
       "fixed": [
         15,
@@ -349,6 +354,7 @@
     "11": {
       "samples": 27,
       "union": 25,
+      "correct_choice": 22,
       "solved": 22,
       "fixed": [
         22,
@@ -413,6 +419,7 @@
     "12": {
       "samples": 96,
       "union": 32,
+      "correct_choice": 29,
       "solved": 29,
       "fixed": [
         29,
@@ -477,6 +484,7 @@
     "13": {
       "samples": 1,
       "union": 0,
+      "correct_choice": 0,
       "solved": 0,
       "fixed": [
         0,
@@ -541,6 +549,7 @@
     "17": {
       "samples": 2,
       "union": 2,
+      "correct_choice": 1,
       "solved": 1,
       "fixed": [
         2,
@@ -605,6 +614,7 @@
     "20": {
       "samples": 6045,
       "union": 5124,
+      "correct_choice": 4689,
       "solved": 4689,
       "fixed": [
         4906,
@@ -669,6 +679,7 @@
     "21": {
       "samples": 629,
       "union": 425,
+      "correct_choice": 339,
       "solved": 339,
       "fixed": [
         315,
@@ -733,6 +744,7 @@
     "22": {
       "samples": 10,
       "union": 6,
+      "correct_choice": 6,
       "solved": 6,
       "fixed": [
         6,

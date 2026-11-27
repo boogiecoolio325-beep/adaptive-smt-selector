@@ -1,0 +1,124 @@
+{
+  "total": 22091,
+  "union": 17266,
+  "full_correct_choice": 15513,
+  "matched_full": 15512,
+  "retrained": [
+    {
+      "kept": [
+        "raw_dag",
+        "algebra",
+        "neighborhoods"
+      ],
+      "correct_choice": 15513,
+      "prediction_coverage": 0.8984709834356539,
+      "solved": 15512,
+      "coverage": 0.8984130661415499,
+      "gain_against_full": 0,
+      "loss_against_full": 0
+    },
+    {
+      "kept": [
+        "raw_dag"
+      ],
+      "correct_choice": 14669,
+      "prediction_coverage": 0.8495887872118615,
+      "solved": 14668,
+      "coverage": 0.8495308699177574,
+      "gain_against_full": 696,
+      "loss_against_full": 1540
+    },
+    {
+      "kept": [
+        "raw_dag",
+        "algebra"
+      ],
+      "correct_choice": 13380,
+      "prediction_coverage": 0.7749333951117804,
+      "solved": 13379,
+      "coverage": 0.7748754778176764,
+      "gain_against_full": 509,
+      "loss_against_full": 2642
+    },
+    {
+      "kept": [
+        "raw_dag",
+        "neighborhoods"
+      ],
+      "correct_choice": 15671,
+      "prediction_coverage": 0.9076219159040889,
+      "solved": 15670,
+      "coverage": 0.9075639986099849,
+      "gain_against_full": 732,
+      "loss_against_full": 574
+    },
+    {
+      "kept": [
+        "algebra",
+        "neighborhoods"
+      ],
+      "correct_choice": 15432,
+      "prediction_coverage": 0.8937796826132283,
+      "solved": 15431,
+      "coverage": 0.8937217653191243,
+      "gain_against_full": 565,
+      "loss_against_full": 646
+    }
+  ],
+  "within_test_family_permutation": {
+    "raw_dag": {
+      "correct_choice": [
+        15482,
+        15516,
+        15504,
+        15463,
+        15531
+      ],
+      "average_extra_prediction_misses": 13.799999999999272,
+      "solved": [
+        15481,
+        15515,
+        15504,
+        15461,
+        15530
+      ],
+      "average_extra_misses": 13.799999999999272
+    },
+    "algebra": {
+      "correct_choice": [
+        15507,
+        15465,
+        15486,
+        15472,
+        15473
+      ],
+      "average_extra_prediction_misses": 32.399999999999636,
+      "solved": [
+        15506,
+        15464,
+        15485,
+        15471,
+        15472
+      ],
+      "average_extra_misses": 32.399999999999636
+    },
+    "neighborhoods": {
+      "correct_choice": [
+        15412,
+        15392,
+        15434,
+        15393,
+        15382
+      ],
+      "average_extra_prediction_misses": 110.39999999999964,
+      "solved": [
+        15411,
+        15391,
+        15433,
+        15393,
+        15381
+      ],
+      "average_extra_misses": 110.20000000000073
+    }
+  }
+}

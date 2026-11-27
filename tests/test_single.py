@@ -26,6 +26,10 @@ class SingleEngineTests(unittest.TestCase):
         summary, detail = grade(pred, runs, (10.0,))
         score = summary["10"]
         self.assertEqual((score["selector"]["solved"], score["selector"]["union"]), (1, 3))
+        self.assertEqual(score["prediction"]["solved"], 2)
+        self.assertEqual(score["by_solvable_set"]["z3|cvc5"]["correct_choice"], 1)
+        self.assertEqual(score["by_solvable_set"]["z3"]["wrong_choice"], 1)
+        self.assertEqual(score["by_solvable_set"]["none"]["wrong_choice"], 0)
         self.assertEqual(score["lost_to_overhead"], 1)
         self.assertEqual(score["hindsight_one_solver_per_cluster_ceiling"], 2)
         self.assertEqual(score["gained_over_best_fixed"] - score["lost_to_best_fixed"], -1)
@@ -56,9 +60,9 @@ class SingleEngineTests(unittest.TestCase):
         from smtselect.coverage.window_model import targets, probabilities, DeadlinePolicy
 
         times = np.array([[2.0, 505.0, np.inf], [300.0, 1199.0, 5.0]])
-        early, late, final = targets(times, np.array([0.0, 2.0]))
-        np.testing.assert_array_equal(early, [[1, 0, 0], [0, 0, 1]])
-        np.testing.assert_array_equal(late, [[0, 1, 0], [1, 0, 0]])
+        early, late, final = targets(times)
+        np.testing.assert_array_equal(early, [[1, 0, 0], [1, 0, 1]])
+        np.testing.assert_array_equal(late, [[0, 1, 0], [0, 1, 0]])
         np.testing.assert_array_equal(early + late, final)
         np.testing.assert_equal(probabilities(early, late, None, "two_windows"), final)
 

@@ -32,7 +32,6 @@ class Sample:
     rows: list
     z: np.ndarray
     t: np.ndarray
-    cost: np.ndarray
     groups: np.ndarray
     limits: np.ndarray
 
@@ -47,7 +46,6 @@ def sample(source, all_rows, kept, times, caps):
         kept,
         design(matrix(kept), hist),
         times,
-        np.array([float(r["feature_s"]) for r in kept]),
         np.array([origin(r["instance"]) for r in kept]),
         caps,
     )
@@ -100,7 +98,7 @@ def components(
     if not len(long):
         raise ValueError("at least one full-budget historical example is required")
     anchor = int((local.t[long] <= 1200).sum(axis=0).argmax())
-    _, late, final = window_model.targets(local.t[long], local.cost[long])
+    _, late, final = window_model.targets(local.t[long])
     wl = group_weights(local.groups[long])
     direct = window_model.head(kind, local.z[long], final, wl, anchor) if need_direct else None
     delayed = window_model.head(kind, local.z[long], late, wl, anchor) if need_late else None
@@ -108,7 +106,7 @@ def components(
     if early_needed:
         x = local.z[lrows]
         # Short runs only provide early targets. No imputed late outcome enters either long head.
-        y = (local.t[lrows] + local.cost[lrows, None] <= 300.0).astype(float)
+        y = (local.t[lrows] <= 300.0).astype(float)
         w = group_weights(local.groups[lrows])
         for use_archive in source_flags:
             if use_archive and len(orows):
@@ -122,7 +120,7 @@ def components(
 
 
 def t_early(data, rows):
-    return (data.t[rows] + data.cost[rows, None] <= 300.0).astype(float)
+    return (data.t[rows] <= 300.0).astype(float)
 
 
 def options(kind):
@@ -143,23 +141,11 @@ def validate(kind, local, old, folds):
         for key in options(kind):
             _, mode, use_old = key
             full = window_model.probabilities(early[use_old], late, direct, mode)
-            rule = window_model.DeadlinePolicy(
-                kind,
-                a,
-                mode,
-                0.0,
-                e[use_old] if mode != "direct" else None,
-                l if mode in ("combined", "two_windows") else None,
-                d if mode in ("combined", "direct") else None,
-            )
-            start = perf_counter()
-            rule.choose(local.z[val[:1]])
-            inference = perf_counter() - start
             for bias in BIASES:
                 m = full.copy()
                 m[:, a] += bias + 1e-9
                 pred = m.argmax(axis=1)
-                ok = local.t[val][ids, pred] + local.cost[val] + inference <= 1200.0
+                ok = local.t[val][ids, pred] <= 1200.0
                 scores[(*key, bias)] += int(ok.sum())
     return scores
 
@@ -264,6 +250,7 @@ def train(profile, cache, workers):
         dict(
             winner=list(winner),
             covered=scores[winner],
+            criterion="chosen solver belongs to the full-budget success set",
             columns=["method", "window", "use_archive", "anchor_bias", "covered"],
             rows=[[*k, v] for k, v in scores.items()],
         ),

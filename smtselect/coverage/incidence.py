@@ -118,7 +118,6 @@ def add_sample(sample, lookup):
     rows = [lookup[r["instance"], r["formula_sha256"]] for r in sample.rows]
     values = np.array([[float(r[n]) for n in NAMES] for r in rows])
     sample.z = augment(sample.z, values)
-    sample.cost += np.array([float(r["feature_s"]) for r in rows])
 
 
 if __name__ == "__main__":

@@ -1,12 +1,21 @@
 {
   "300": {
     "total": 22091,
+    "prediction": {
+      "solved": 15513,
+      "union": 17266,
+      "missing": 1753,
+      "coverage": 0.8984709834356539
+    },
     "selector": {
       "solved": 15512,
       "union": 17266,
       "missing": 1754,
       "coverage": 0.8984130661415499
     },
+    "outside_union": 4825,
+    "membership_gained_over_best_fixed": 673,
+    "membership_lost_to_best_fixed": 1074,
     "best_fixed": "z3",
     "fixed": {
       "z3": {
@@ -57,10 +66,109 @@
         "coverage": 0.5005675368898979
       }
     },
+    "by_solvable_set": {
+      "none": {
+        "instances": 4825,
+        "eligible": 0,
+        "correct_choice": 0,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 0,
+        "choices": {
+          "z3": 2546,
+          "cvc5": 212,
+          "yices2": 2067
+        }
+      },
+      "z3": {
+        "instances": 1181,
+        "eligible": 1181,
+        "correct_choice": 614,
+        "wrong_choice": 567,
+        "solved_within_shared_budget": 614,
+        "choices": {
+          "z3": 614,
+          "cvc5": 126,
+          "yices2": 441
+        }
+      },
+      "cvc5": {
+        "instances": 159,
+        "eligible": 159,
+        "correct_choice": 1,
+        "wrong_choice": 158,
+        "solved_within_shared_budget": 1,
+        "choices": {
+          "z3": 138,
+          "cvc5": 1,
+          "yices2": 20
+        }
+      },
+      "z3|cvc5": {
+        "instances": 493,
+        "eligible": 493,
+        "correct_choice": 318,
+        "wrong_choice": 175,
+        "solved_within_shared_budget": 318,
+        "choices": {
+          "z3": 274,
+          "cvc5": 44,
+          "yices2": 175
+        }
+      },
+      "yices2": {
+        "instances": 881,
+        "eligible": 881,
+        "correct_choice": 442,
+        "wrong_choice": 439,
+        "solved_within_shared_budget": 441,
+        "choices": {
+          "z3": 375,
+          "cvc5": 64,
+          "yices2": 442
+        }
+      },
+      "z3|yices2": {
+        "instances": 4303,
+        "eligible": 4303,
+        "correct_choice": 3971,
+        "wrong_choice": 332,
+        "solved_within_shared_budget": 3971,
+        "choices": {
+          "z3": 2075,
+          "cvc5": 332,
+          "yices2": 1896
+        }
+      },
+      "cvc5|yices2": {
+        "instances": 312,
+        "eligible": 312,
+        "correct_choice": 230,
+        "wrong_choice": 82,
+        "solved_within_shared_budget": 230,
+        "choices": {
+          "z3": 82,
+          "cvc5": 3,
+          "yices2": 227
+        }
+      },
+      "z3|cvc5|yices2": {
+        "instances": 9937,
+        "eligible": 9937,
+        "correct_choice": 9937,
+        "wrong_choice": 0,
+        "solved_within_shared_budget": 9937,
+        "choices": {
+          "z3": 6209,
+          "cvc5": 705,
+          "yices2": 3023
+        }
+      }
+    },
     "clusters": {
       "3": {
         "samples": 32,
         "union": 16,
+        "correct_choice": 15,
         "solved": 15,
         "fixed": [
           16,
@@ -73,6 +181,7 @@
       "5": {
         "samples": 973,
         "union": 315,
+        "correct_choice": 182,
         "solved": 182,
         "fixed": [
           182,
@@ -85,6 +194,7 @@
       "6": {
         "samples": 529,
         "union": 331,
+        "correct_choice": 270,
         "solved": 270,
         "fixed": [
           293,
@@ -97,6 +207,7 @@
       "9": {
         "samples": 13726,
         "union": 10973,
+        "correct_choice": 9945,
         "solved": 9944,
         "fixed": [
           10128,
@@ -109,6 +220,7 @@
       "10": {
         "samples": 21,
         "union": 17,
+        "correct_choice": 15,
         "solved": 15,
         "fixed": [
           15,
@@ -121,6 +233,7 @@
       "11": {
         "samples": 27,
         "union": 25,
+        "correct_choice": 22,
         "solved": 22,
         "fixed": [
           22,
@@ -133,6 +246,7 @@
       "12": {
         "samples": 96,
         "union": 32,
+        "correct_choice": 29,
         "solved": 29,
         "fixed": [
           29,
@@ -145,6 +259,7 @@
       "13": {
         "samples": 1,
         "union": 0,
+        "correct_choice": 0,
         "solved": 0,
         "fixed": [
           0,
@@ -157,6 +272,7 @@
       "17": {
         "samples": 2,
         "union": 2,
+        "correct_choice": 1,
         "solved": 1,
         "fixed": [
           2,
@@ -169,6 +285,7 @@
       "20": {
         "samples": 6045,
         "union": 5124,
+        "correct_choice": 4689,
         "solved": 4689,
         "fixed": [
           4906,
@@ -181,6 +298,7 @@
       "21": {
         "samples": 629,
         "union": 425,
+        "correct_choice": 339,
         "solved": 339,
         "fixed": [
           315,
@@ -193,6 +311,7 @@
       "22": {
         "samples": 10,
         "union": 6,
+        "correct_choice": 6,
         "solved": 6,
         "fixed": [
           6,
@@ -207,6 +326,12 @@
     "families": {
       "20170427-VeryMax": {
         "total": 20790,
+        "prediction": {
+          "solved": 15303,
+          "union": 16866,
+          "missing": 1563,
+          "coverage": 0.9073283528993241
+        },
         "selector": {
           "solved": 15302,
           "union": 16866,
@@ -221,6 +346,12 @@
       },
       "20220315-MathProblems": {
         "total": 1100,
+        "prediction": {
+          "solved": 75,
+          "union": 245,
+          "missing": 170,
+          "coverage": 0.30612244897959184
+        },
         "selector": {
           "solved": 75,
           "union": 245,
@@ -235,6 +366,12 @@
       },
       "LCTES": {
         "total": 2,
+        "prediction": {
+          "solved": 1,
+          "union": 2,
+          "missing": 1,
+          "coverage": 0.5
+        },
         "selector": {
           "solved": 1,
           "union": 2,
@@ -249,6 +386,12 @@
       },
       "UltimateLassoRanker": {
         "total": 32,
+        "prediction": {
+          "solved": 32,
+          "union": 32,
+          "missing": 0,
+          "coverage": 1.0
+        },
         "selector": {
           "solved": 32,
           "union": 32,
@@ -263,6 +406,12 @@
       },
       "leipzig": {
         "total": 167,
+        "prediction": {
+          "solved": 102,
+          "union": 121,
+          "missing": 19,
+          "coverage": 0.8429752066115702
+        },
         "selector": {
           "solved": 102,
           "union": 121,

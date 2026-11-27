@@ -1,0 +1,124 @@
+{
+  "total": 4679,
+  "union": 3612,
+  "full_correct_choice": 3461,
+  "matched_full": 3460,
+  "retrained": [
+    {
+      "kept": [
+        "raw_dag",
+        "algebra",
+        "neighborhoods"
+      ],
+      "correct_choice": 3461,
+      "prediction_coverage": 0.9581949058693244,
+      "solved": 3460,
+      "coverage": 0.9579180509413068,
+      "gain_against_full": 0,
+      "loss_against_full": 0
+    },
+    {
+      "kept": [
+        "raw_dag"
+      ],
+      "correct_choice": 3447,
+      "prediction_coverage": 0.9543189368770764,
+      "solved": 3446,
+      "coverage": 0.9540420819490587,
+      "gain_against_full": 25,
+      "loss_against_full": 39
+    },
+    {
+      "kept": [
+        "raw_dag",
+        "algebra"
+      ],
+      "correct_choice": 3449,
+      "prediction_coverage": 0.9548726467331119,
+      "solved": 3448,
+      "coverage": 0.9545957918050941,
+      "gain_against_full": 18,
+      "loss_against_full": 30
+    },
+    {
+      "kept": [
+        "raw_dag",
+        "neighborhoods"
+      ],
+      "correct_choice": 3468,
+      "prediction_coverage": 0.9601328903654485,
+      "solved": 3467,
+      "coverage": 0.9598560354374308,
+      "gain_against_full": 23,
+      "loss_against_full": 16
+    },
+    {
+      "kept": [
+        "algebra",
+        "neighborhoods"
+      ],
+      "correct_choice": 3458,
+      "prediction_coverage": 0.9573643410852714,
+      "solved": 3457,
+      "coverage": 0.9570874861572536,
+      "gain_against_full": 11,
+      "loss_against_full": 14
+    }
+  ],
+  "within_test_family_permutation": {
+    "raw_dag": {
+      "correct_choice": [
+        3453,
+        3459,
+        3463,
+        3456,
+        3456
+      ],
+      "average_extra_prediction_misses": 3.599999999999909,
+      "solved": [
+        3452,
+        3458,
+        3462,
+        3455,
+        3455
+      ],
+      "average_extra_misses": 3.599999999999909
+    },
+    "algebra": {
+      "correct_choice": [
+        3417,
+        3423,
+        3425,
+        3428,
+        3441
+      ],
+      "average_extra_prediction_misses": 34.19999999999982,
+      "solved": [
+        3416,
+        3422,
+        3424,
+        3427,
+        3440
+      ],
+      "average_extra_misses": 34.19999999999982
+    },
+    "neighborhoods": {
+      "correct_choice": [
+        3329,
+        3316,
+        3345,
+        3346,
+        3342
+      ],
+      "average_extra_prediction_misses": 125.40000000000009,
+      "solved": [
+        3328,
+        3315,
+        3344,
+        3345,
+        3341
+      ],
+      "average_extra_misses": 125.40000000000009
+    }
+  }
+}
