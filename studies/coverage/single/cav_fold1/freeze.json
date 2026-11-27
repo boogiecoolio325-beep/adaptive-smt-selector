@@ -1,0 +1,8 @@
+{
+  "training.csv.gz": "5fe8223d5f2eab986a70e0225ba28863d311b17ea00a8e70028f0b526fcfc072",
+  "isolation.json": "b56e9923838569961f705f8d09eccdb3aa3295568a161bf689aac625c3b21ca5",
+  "validation.json": "ee3bc24dbcc39ac655bbea3d7087d766f8c2dad02a58dc3f7b0325c41a75c500",
+  "cluster_training.json": "068fa05017998c78bcf41c6a4e22747f460ad9ecc7d96126cb322aba8c29f966",
+  "model.joblib": "94ae85a2be59cc741c875b21b0499beed48c81599e980a7b697c2bdc2952cc1e",
+  "predictions.csv.gz": "00551fa03665d70d958ee9d6b4cf34bad570b2a1f4b823e16d95e64d6910eb39"
+}
