@@ -1,0 +1,14 @@
+{
+  "first_union": 1108,
+  "second_union_among_first_union": 1108,
+  "already_verified_witnesses": 1064,
+  "full_repeat_panels": 44,
+  "shared_successful_solver": 1108,
+  "disjoint_successful_sets": 0,
+  "second_union_empty": 0,
+  "eligible_instance_rounds": 2216,
+  "maximum_deterministic_hits": 2216,
+  "maximum_fraction": 1.0,
+  "selected_hits": 2134,
+  "selected_fraction": 0.9629963898916968
+}
