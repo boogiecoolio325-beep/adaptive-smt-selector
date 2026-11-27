@@ -17,6 +17,7 @@ from threadpoolctl import threadpool_limits
 
 from smtselect.data import digest
 from smtselect.fastest.local import physical_cpus
+from smtselect.metrics import Replay, performance
 from smtselect.runner import execute
 from smtselect.study.data import read_table, writer, put_json
 from .score import outcome
@@ -177,6 +178,16 @@ def score(profile):
     union = fixed.any(axis=1)
     member = fixed[np.arange(len(live)), [SOLVERS.index(r["solver"]) for r in live]]
     best = int(fixed.sum(axis=0).argmax())
+    measured_wall = {(r["instance"], r["solver"]): float(r["seconds"]) for r in reference}
+
+    def timing(success, times):
+        wall = np.minimum(times, LIMIT)
+        return performance(Replay(success, wall, np.where(success, wall, 2 * LIMIT)))
+
+    timings = {"selector": timing(solved, [float(r["elapsed_s"]) for r in live])}
+    for j, solver in enumerate(SOLVERS):
+        times = [measured_wall[r["instance"], solver] for r in live]
+        timings[solver] = timing(fixed[:, j], times)
     summary = dict(
         total=len(live),
         budget_s=LIMIT,
@@ -192,6 +203,7 @@ def score(profile):
         rescued_over_best_fixed=int((solved & union & ~fixed[:, best]).sum()),
         lost_to_best_fixed=int((~solved & fixed[:, best]).sum()),
         launches=sum(int(r["launched"]) for r in live),
+        timing_all_instances=timings,
     )
     put_json(path / "live_results.json", summary)
     print(summary, flush=True)

@@ -72,13 +72,21 @@ class RewriteTests(unittest.TestCase):
 
 class SingleChoiceCoverage(unittest.TestCase):
     def test_default_selects_a_single_solver_after_shared_preprocessing(self):
-        line = subprocess.check_output(
-            [sys.executable, "-m", "smtselect", "examples/product.smt2"], text=True
-        )
-        choice = json.loads(line)
-        self.assertEqual(choice["profile"], "temporal26")
-        self.assertIn(choice["solver"], ("Z3-alpha2-base", "cvc5", "Yices2"))
-        self.assertNotIn("stages", choice)
+        deployment = json.loads((ROOT / "single/deployment.json").read_text())
+
+        def predict(*options):
+            line = subprocess.check_output(
+                [sys.executable, "-m", "smtselect", *options, "examples/product.smt2"], text=True
+            )
+            choice = json.loads(line)
+            self.assertIn(choice["solver"], ("z3", "cvc5", "yices2"))
+            self.assertNotIn("stages", choice)
+            return choice["profile"], choice["solver"]
+
+        default = predict()
+        self.assertEqual(default[0], deployment["primary"]["profile"])
+        self.assertEqual(default, predict("--coverage", "primary"))
+        self.assertEqual(predict("--coverage", "unseen_program")[0], deployment["unseen_program"]["profile"])
 
     def test_reconstructed_input_order_and_coverage(self):
         from smtselect.coverage.scrambled_train import DIR as root, PROFILES, arrays

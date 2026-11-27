@@ -52,7 +52,7 @@ def main():
     if args.fixed_plan or args.plan or args.joint_plan:
         parser.error("the selector returns exactly one solver per input. Inspect archived schedules with smtselect.study.legacy_plan")
     if not any((args.coverage, args.fastest, args.model)):
-        args.coverage = "temporal26"
+        args.coverage = "primary"
     if args.routing and not args.fastest:
         parser.error("--routing requires --fastest")
     if args.coverage:

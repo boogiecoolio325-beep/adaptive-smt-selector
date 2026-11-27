@@ -12,7 +12,7 @@
 
 ## 使用
 
-从仓库根目录运行。默认策略为 `temporal26`，使用求解前已经公开的上一届完整合格训练集，针对 1200 秒运行预算训练。`--coverage cross26` 可重现原来只用部分开发家族的默认配置。本机 5 秒盲测用 `--coverage rewrite` 重现。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。默认预处理首次使用时通过 C++17 编译器编译结构提取模块，后续调用复用缓存。
+从仓库根目录运行。默认使用 `--coverage primary`，对应在查看 2026 单引擎实测成绩前冻结的 `window_temporal`。训练使用相同求解器版本的历史实测，并以较低权重利用 CAV 旧版本的运行记录，按源程序留出验证。部署预算为 1200 秒。若要求历史训练样本与本次测试连源程序也完全不同，使用 `--coverage unseen_program`，对应独立训练的 `window_cold`。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。预处理首次使用时通过 C++17 编译器编译结构提取模块，后续调用复用缓存。[部署选择记录](studies/coverage/single/deployment.json)
 
 ```bash
 python3 -m venv .venv
@@ -20,8 +20,7 @@ python3 -m venv .venv
 .venv/bin/python -m smtselect examples/product.smt2
 .venv/bin/python -m smtselect.coverage.install_solvers
 .venv/bin/python -m smtselect --run .cache/solvers-2026/commands.json examples/product.smt2
-.venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
-.venv/bin/python -m smtselect --coverage rewrite --run examples/commands-fastest-local.json examples/product.smt2
+.venv/bin/python -m smtselect --coverage unseen_program examples/product.smt2
 ```
 
 只预测时无需安装外部求解器。在 x86-64 Linux 上执行安装命令会从作者公开的 SMT-COMP 归档提取经过 SHA-256 核对的三个二进制，并在项目缓存中生成命令表，自带逐进程 4 GiB 地址空间上限。已经下载的相同版本可重复使用。若使用自己的求解器安装，可按示例指定可执行文件和参数，程序把实际输入路径追加到参数数组末尾。[安装与校验实现](smtselect/coverage/install_solvers.py) · [2026 单配置命令表](examples/commands.json)

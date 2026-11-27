@@ -8,6 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
+from smtselect.study.data import read_table
 from .features import ROOT
 
 
@@ -82,6 +83,39 @@ def points():
     return sorted(rows, key=lambda r: not r[0].startswith("Single engine"))
 
 
+def live_cactus(directory):
+    report = json.loads((directory / "live_results.json").read_text())
+    limit = report["budget_s"]
+    times = {s: [] for s in ("z3", "cvc5", "yices2", "selector")}
+    for r in read_table(ROOT / "standalone/reference.csv.gz"):
+        wall = float(r["seconds"])
+        if r["status"] in ("sat", "unsat") and wall <= limit:
+            times[r["solver"]].append(wall)
+    for r in read_table(directory / "live.csv.gz"):
+        wall = float(r["elapsed_s"])
+        if r["answer"] in ("sat", "unsat") and wall <= limit:
+            times["selector"].append(wall)
+    fig, ax = plt.subplots(figsize=(7.4, 4.5), layout="constrained")
+    for name, label, color, style in (
+        ("z3", "Z3", "#365782", "--"),
+        ("cvc5", "cvc5", "#a5482e", "-."),
+        ("yices2", "Yices2", "#685b80", ":"),
+        ("selector", "Single choice", "#00776d", "-"),
+    ):
+        observed = sorted(times[name])
+        if len(observed) != report["timing_all_instances"][name]["solved"]:
+            raise ValueError(f"inconsistent solved count for {name}")
+        ax.step(range(1, len(observed) + 1), observed, where="post", color=color, ls=style,
+                lw=2 if name == "selector" else 1.5, label=f"{label} ({len(observed):,})")
+    ax.set(yscale="log", xlabel="Instances solved", ylabel="Elapsed time per solved instance (s)",
+           title=f"2026 single-engine runs on {report['total']:,} formulas · {limit:,.0f} s limit")
+    ax.grid(axis="y", color="#dce2e3", lw=0.7)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="upper left", frameon=False)
+    fig.savefig(directory / "cactus.png", dpi=160, facecolor="white")
+    plt.close(fig)
+
+
 def plot():
     rows = points()
     fig, ax = plt.subplots(figsize=(10.7, 1.65 + len(rows) * 0.43), layout="constrained")
@@ -120,6 +154,11 @@ def plot():
     fig.legend(handles=legend, loc="outside lower center", ncol=2, frameon=False, fontsize=9)
     fig.savefig(ROOT / "union-coverage.png", dpi=160, facecolor="white")
     plt.close(fig)
+    deployment = ROOT / "single/deployment.json"
+    if deployment.exists():
+        directory = deployment.parent / json.loads(deployment.read_text())["primary"]["profile"]
+        if (directory / "live_results.json").exists():
+            live_cactus(directory)
 
 
 if __name__ == "__main__":

@@ -70,6 +70,10 @@ class SingleEngineTests(unittest.TestCase):
         self.assertEqual(report["reference_hits_missing_in_live"], 1)
         self.assertEqual(report["reference_misses_solved_in_live_union"], 1)
         self.assertEqual(report["successes_outside_reference"], 1)
+        timing = report["timing_all_instances"]
+        self.assertEqual(timing["selector"]["solved"], 3)
+        self.assertEqual(timing["selector"]["mean_par2_s"], (3 * 2 + 2400) / 4)
+        self.assertEqual(timing["z3"]["mean_par2_s"], (2 + 2 * 2400) / 4)
 
     def test_incidence_graph_tracks_variable_identity_across_atoms(self):
         from smtselect.coverage.incidence import features as incidence, NAMES
