@@ -15,10 +15,20 @@ def load_commands(config, mapping):
         if not isinstance(args, list) or not args or not all(isinstance(s, str) and s for s in args):
             raise ValueError(f"expected a nonempty argument list for {solver}")
         executable = args[0]
-        portfolio_flag = any(a.split("=", 1)[0] == "--use-portfolio" and
-                             a.lower() not in ("--use-portfolio=false", "--use-portfolio=0")
-                             for a in args[1:])
-        if Path(executable).name == "starexec_run_sq" or portfolio_flag:
+        portfolio_flag = any(
+            a.split("=", 1)[0] == "--use-portfolio"
+            and a.lower() not in ("--use-portfolio=false", "--use-portfolio=0")
+            for a in args[1:]
+        )
+        explicit_schedule = any(
+            a == "-parallel"
+            or (
+                a.startswith("tactic.default_tactic=")
+                and any(op in a for op in ("or-else", "par-or", "par-then"))
+            )
+            for a in args[1:]
+        )
+        if Path(executable).name == "starexec_run_sq" or portfolio_flag or explicit_schedule:
             raise ValueError(f"{solver} must use a single-engine command")
         if "/" in executable and not Path(executable).is_absolute():
             executable = str((config.parent / executable).resolve())
@@ -27,8 +37,9 @@ def load_commands(config, mapping):
 
 
 def run_stage(argv, deadline):
-    with subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, start_new_session=True) as proc:
+    with subprocess.Popen(
+        argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, start_new_session=True
+    ) as proc:
         try:
             stdout, stderr = proc.communicate(timeout=max(0.0, deadline - perf_counter()))
         except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
@@ -60,6 +71,26 @@ def execute(stages, commands, path, start, budget):
     attempts = []
     answer = "unknown"
     if now < deadline:
+        # Static learned policies already parse the file. Fixed policies also enforce the
+        # same configuration when the input explicitly requests a tactic or a portfolio.
+        source = Path(path)
+        if source.is_file():
+            raw = source.read_bytes()
+            if any(
+                marker in raw.lower()
+                for marker in (
+                    b":use-portfolio",
+                    b":tactic.default_tactic",
+                    b":parallel.enable",
+                    b":smt.threads",
+                    b"check-sat-using",
+                )
+            ):
+                from .features import formula_input
+
+                formula_input(raw)
+        if perf_counter() >= deadline:
+            return dict(answer=answer, elapsed_s=round(perf_counter() - start, 6), attempts=attempts)
         status, detail = run_stage([*commands[solver], absolute], deadline)
         finished = perf_counter()
         if finished > deadline and status in ("sat", "unsat"):

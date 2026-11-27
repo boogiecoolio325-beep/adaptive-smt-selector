@@ -19,7 +19,9 @@ from .runner import execute, load_commands
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib"
 COVERAGE_GROUPS = {
     "": ("comp22", "comp23", "comp24", "cav25", "local", "panel", "rewrite", "algebra"),
-    "single": ("single_family", "single_program", "single_temporal", "single_cold"),
+    "single": ("single_family", "single_program", "single_temporal", "single_cold",
+               "matched300", "matched1200", "matched300_cold", "matched1200_cold",
+               "window_temporal", "window_cold"),
     "official": ("family25", "cross26", "temporal26", "program26"),
     "motifs": ("graph25", "graph26", "rolling26"),
     "multitask": ("neural25", "neural26", "neural_program26"),

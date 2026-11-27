@@ -160,6 +160,21 @@ def score(source):
     res, rows = grade(
         predictions, runs, (300.0,) if original else (60.0, 300.0, 1200.0), official=not original
     )
+    cluster_file = path / "cluster_training.json"
+    if cluster_file.exists():
+        learned = json.loads(cluster_file.read_text())
+        for summary in res.values():
+            groups = summary.get("clusters", {})
+            votes = [np.array(v["successes"]) for v in learned.values()]
+            anchor = int(np.sum(votes, axis=0).argmax())
+            coverage = 0
+            for g, result in groups.items():
+                n = np.array(learned[g]["successes"]) if g in learned else np.zeros(3)
+                j = anchor if n[anchor] == n.max() else int(n.argmax())
+                result["training_support"] = learned.get(g, {}).get("count", 0)
+                result["training_favorite"] = SOLVERS[j]
+                coverage += result["fixed"][j]
+            summary["training_cluster_favorite_solved_before_overhead"] = int(coverage)
     put_json(path / "results.json", res)
     with writer(path / "outcomes.csv.gz", list(rows[0])) as out:
         out.writerows(rows)

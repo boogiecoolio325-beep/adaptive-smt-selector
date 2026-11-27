@@ -33,6 +33,28 @@ class SingleEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "three independent"):
             grade(pred, runs[:-1], (10.0,))
 
+    def test_late_completion_and_one_action_from_two_probabilities(self):
+        from smtselect.coverage.window_model import targets, probabilities, DeadlinePolicy
+
+        times = np.array([[2.0, 505.0, np.inf], [300.0, 1199.0, 5.0]])
+        early, late, final = targets(times, np.array([0.0, 2.0]))
+        np.testing.assert_array_equal(early, [[1, 0, 0], [0, 0, 1]])
+        np.testing.assert_array_equal(late, [[0, 1, 0], [1, 0, 0]])
+        np.testing.assert_array_equal(early + late, final)
+        np.testing.assert_equal(probabilities(early, late, None, "two_windows"), final)
+
+        class Head:
+            def __init__(self, s):
+                self.s = s
+
+            def scores(self, z):
+                return np.tile(self.s, (len(z), 1))
+
+        p = DeadlinePolicy(
+            "forest", 0, "two_windows", 0.0, early=Head([0.25, 0.75, 0.2]), late=Head([0.6, 0.01, 0.05])
+        )
+        np.testing.assert_equal(p.choose(np.ones((3, 2))), [0, 0, 0])
+
     def test_held_content_and_programs_excluded_without_dropping_test_rows(self):
         def row(path, ids):
             return dict(zip(ID_FIELDS, (path, *ids)))
@@ -56,6 +78,17 @@ class SingleEngineTests(unittest.TestCase):
         np.testing.assert_equal(x, x2)
         np.testing.assert_equal(g, g2)
         self.assertEqual(sha, sha2)
+
+    def test_input_cannot_replace_the_registered_engine(self):
+        from smtselect.features import formula_input
+
+        raw = Path("examples/product.smt2").read_bytes()
+        for command in (b"(set-option :use-portfolio true)", b"(set-option :tactic.default_tactic qfnia)"):
+            with self.assertRaisesRegex(ValueError, "single-engine"):
+                formula_input(raw.replace(b"(set-logic QF_NIA)", b"(set-logic QF_NIA)" + command))
+        formula_input(
+            raw.replace(b"(set-logic QF_NIA)", b"(set-logic QF_NIA)(set-option :use-portfolio false)")
+        )
 
     def test_example_commands_use_the_registered_engine_settings(self):
         configs = json.loads(Path("examples/commands.json").read_text())

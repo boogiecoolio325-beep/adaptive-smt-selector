@@ -36,6 +36,9 @@ _FORMULA = {b"assert", b"declare-const", b"declare-fun", b"define-fun", b"define
 _IGNORED = {b"set-info", b"set-option", b"get-info", b"get-model", b"get-value",
             b"get-option", b"get-assertions", b"get-assignment", b"echo"}
 
+_ENGINE_OPTION = re.compile(rb"\(\s*set-option\s+:(use-portfolio|tactic\.default_tactic|parallel\.enable|smt\.threads)\s+([^)]*)", re.I)
+
+
 def formula_input(raw):
     """Keep declarations, definitions, and assertions from one QF_NIA query."""
     raw = _COMMENTS.sub(lambda m: b" " if m[0].startswith(b";") else m[0], raw)
@@ -70,6 +73,12 @@ def formula_input(raw):
                 if logic or not re.fullmatch(rb"\(\s*set-logic\s+QF_NIA\s*\)", cmd):
                     raise ValueError("expected one (set-logic QF_NIA)")
                 logic = True
+            elif head == b"set-option":
+                option = _ENGINE_OPTION.match(cmd)
+                if option and option[2].strip().lower() not in (
+                    (b"1",) if option[1].lower() == b"smt.threads" else (b"false",)
+                ):
+                    raise ValueError("the input overrides the selected single-engine configuration")
             elif head == b"check-sat":
                 queries += 1
                 if queries > 1 or not re.fullmatch(rb"\(\s*check-sat\s*\)", cmd):

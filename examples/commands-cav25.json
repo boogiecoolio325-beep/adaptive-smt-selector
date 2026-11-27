@@ -1,5 +1,6 @@
 {
   "z3": ["z3", "tactic.default_tactic=(then simplify propagate-values solve-eqs elim-uncnstr simplify smt)"],
   "cvc5": ["cvc5", "--no-use-portfolio"],
+  "yices2": ["yices2-new"],
   "yices2-new": ["yices2-new"]
 }
