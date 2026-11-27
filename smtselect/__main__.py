@@ -35,11 +35,20 @@ def select(bundle, path, plan=False):
     }
     if plan:
         stages = []
-        probe = bundle["probe"]
-        if probe is not None and probe[0] != ranking[0]:
-            stages.append({"solver": names[probe[0]], "max_wall_s": probe[1]})
-        stages.append({"solver": solver, "max_wall_s": "remaining"})
-        result.update(total_budget_s=bundle["limit_s"], stages=stages)
+        main = ranking[0]
+        prefix = bundle.get("prefix")
+        if prefix is None:
+            probe = bundle.get("probe")
+            prefix = [] if probe is None else [probe]
+        if bundle.get("use_joint"):
+            schedule = bundle["schedule_model"]
+            main, prefix = schedule.plans[schedule.choose(x)[0]]
+        for index, duration in prefix:
+            if index != main:
+                stages.append({"solver": names[index], "max_wall_s": duration})
+        stages.append({"solver": names[main], "max_wall_s": "remaining"})
+        result.update(total_budget_s=bundle["limit_s"], stages=stages, plan_main=names[main],
+                      inference_s=round(perf_counter() - parsed, 6))
     return result
 
 

@@ -1,0 +1,21 @@
+{
+  "cross_partition_overlaps": {
+    "instance": 0,
+    "formula_sha256": 0,
+    "structure_sha256": 0,
+    "family": 0
+  },
+  "overlapping_test_paths_across_archives": 4250,
+  "distinct_test_paths": 8542,
+  "distinct_development_paths": 1762,
+  "historical_test_overlaps_with_new_development": [
+    0,
+    0,
+    0
+  ],
+  "all_historical_overlaps_with_new_test": [
+    0,
+    0,
+    0
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "cav25": {
+    "per_solver": {
+      "z3": 25310,
+      "cvc5": 25358,
+      "yices2-new": 25358
+    },
+    "complete": 25310,
+    "incomplete": 48,
+    "development_families": {
+      "2019-ezsmt": 8,
+      "20210219-Dartagnan": 144,
+      "AProVE": 1277,
+      "LassoRanker": 70,
+      "UltimateAutomizer": 7,
+      "calypto": 152,
+      "mcm": 60
+    },
+    "test_families": {
+      "20170427-VeryMax": 7954,
+      "20220315-MathProblems": 486,
+      "LCTES": 2,
+      "UltimateLassoRanker": 14,
+      "leipzig": 86
+    }
+  },
+  "comp24": {
+    "per_solver": {
+      "Z3-alpha": 12274,
+      "cvc5": 12274,
+      "Yices2": 12274
+    },
+    "complete": 12274,
+    "incomplete": 0,
+    "development_families": {
+      "2019-ezsmt": 2,
+      "20210219-Dartagnan": 77,
+      "20230321-UltimateAutomizerSvcomp2023": 21,
+      "20230328-sqrtmodinv-hoenicke": 12,
+      "AProVE": 346,
+      "LassoRanker": 30,
+      "UltimateAutomizer": 3,
+      "calypto": 73,
+      "mcm": 43
+    },
+    "test_families": {
+      "20170427-VeryMax": 3961,
+      "20220315-MathProblems": 245,
+      "LCTES": 1,
+      "UltimateLassoRanker": 7,
+      "leipzig": 36
+    }
+  },
+  "development": {
+    "accepted": 1762,
+    "exclusions": {
+      "within_partition": 310,
+      "historical_hash_or_structure": 45
+    }
+  },
+  "test": {
+    "accepted": 8542,
+    "exclusions": {
+      "historical_hash_or_structure": 926,
+      "within_partition": 302
+    }
+  },
+  "complete_in_either_source": 25369,
+  "excluded_by_historical_path": 13482,
+  "old_paths": 13710,
+  "old_test_paths": 2918
+}
