@@ -1,0 +1,23 @@
+{
+  "frozen_commit": "49561af42b73dcdb1346de700242a9a1ef401f0b",
+  "roles": {
+    "primary": {
+      "profile": "window_temporal",
+      "instances": 1329,
+      "same_input_ids": true,
+      "identical_actions": 1329,
+      "same_historical_validation": true,
+      "same_training_manifest": true,
+      "same_model_bytes": true
+    },
+    "unseen_program": {
+      "profile": "window_cold",
+      "instances": 1329,
+      "same_input_ids": true,
+      "identical_actions": 1329,
+      "same_historical_validation": true,
+      "same_training_manifest": true,
+      "same_model_bytes": true
+    }
+  }
+}

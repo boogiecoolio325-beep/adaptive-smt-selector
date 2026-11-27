@@ -46,7 +46,12 @@
 
 ## 使用与复算
 
+在独立工作副本中，仅使用仓库提供的历史特征和运行记录重新拟合两个 2026 模型。两个模型的权重文件逐字节一致，历史折验证、训练清单和每个模型的全部 1,329 个选择也一致。再从原始公式运行线上预处理，默认策略选了 666 次 Z3、91 次 cvc5、572 次 Yices2，全部与冻结选择相符。[独立重训记录](deployment_refit.json) · [默认策略原文件复核](window_temporal/online_verification.json) · [隔离源程序策略原文件复核](window_cold/online_verification.json)
+
 ```bash
+.venv/bin/python -m smtselect examples/product.smt2
+.venv/bin/python -m smtselect.coverage.single_score score --source primary unseen_program
+.venv/bin/python -m smtselect.coverage.single_live score --source primary
 .venv/bin/python -m smtselect --coverage single_program examples/product.smt2
 .venv/bin/python -m smtselect --coverage single_program --run examples/commands-cav25.json examples/product.smt2
 .venv/bin/python -m smtselect.coverage.single_score score --source single_family single_program
