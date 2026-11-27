@@ -1,0 +1,100 @@
+{
+  "selection": "chosen solver belongs to the successful solver set in four source-held full-budget folds",
+  "time_budget_s": 1200,
+  "primary": {
+    "profile": "window_temporal",
+    "originally_registered_window_choice": "window_temporal",
+    "candidates": {
+      "window_temporal": {
+        "training_covered": 507,
+        "validation_instances": 768,
+        "validation_union": 559,
+        "training_selected_fixed_covered": 448,
+        "estimator": [
+          "boost",
+          "early",
+          true,
+          0.0
+        ],
+        "model_sha256": "ecda316d26a0f9ffac16fb777af031d19e4d06b2d152ec00a5485fafefef88bf",
+        "predictions_sha256": "fdc2a38d2270ca4a7a109120d7af9195ca6fd5b5c57937087f72f1be1c472b5c"
+      },
+      "incidence_temporal": {
+        "training_covered": 497,
+        "validation_instances": 768,
+        "validation_union": 559,
+        "training_selected_fixed_covered": 448,
+        "estimator": [
+          "boost",
+          "combined",
+          true,
+          0.0
+        ],
+        "model_sha256": "93ab469e7a20b31f00372a122076ccbd40f0f3ea39249f91ae21876f86448938",
+        "predictions_sha256": "7bb7ec8cc65f62d37dbe9bfe4fda59fbb26e77e0410e8b5ce4f6375f6ab3b771"
+      },
+      "pair_gate_temporal": {
+        "training_covered": 495,
+        "validation_instances": 768,
+        "validation_union": 559,
+        "training_selected_fixed_covered": 448,
+        "estimator": [
+          "extra",
+          0.0,
+          false,
+          0.5
+        ],
+        "model_sha256": "4c777b3e7368a715d65bd8ec4f8885e0ee59b76446af1b7236bd275e131c27d1",
+        "predictions_sha256": "e05c14b396bddeb3cf778d98fd0a39da298143be9488be4968c4e0fb472e1f91"
+      }
+    }
+  },
+  "unseen_program": {
+    "profile": "window_cold",
+    "originally_registered_window_choice": "window_cold",
+    "candidates": {
+      "window_cold": {
+        "training_covered": 189,
+        "validation_instances": 253,
+        "validation_union": 195,
+        "training_selected_fixed_covered": 180,
+        "estimator": [
+          "extra",
+          "direct",
+          false,
+          0.0
+        ],
+        "model_sha256": "a9efa7f82fddf6495259aac0af4a25362d89f0789322421a50b2a59f6e9a5b58",
+        "predictions_sha256": "80a3db844a32071620059b12bf16775a01c46570cb78a307b3d6677fa99fc468"
+      },
+      "incidence_cold": {
+        "training_covered": 187,
+        "validation_instances": 253,
+        "validation_union": 195,
+        "training_selected_fixed_covered": 180,
+        "estimator": [
+          "boost",
+          "early",
+          false,
+          0.0
+        ],
+        "model_sha256": "30995be582c2248ba5a4a3742269c5703a28517490f35f5c54942844e37c05a4",
+        "predictions_sha256": "6d4275dc5ca99b70d4ed8fb112d47f08e2472ac53645f44dd9baf4aaf3b1088f"
+      },
+      "pair_gate_cold": {
+        "training_covered": 185,
+        "validation_instances": 253,
+        "validation_union": 195,
+        "training_selected_fixed_covered": 180,
+        "estimator": [
+          "extra",
+          1.0,
+          false,
+          0.5
+        ],
+        "model_sha256": "430db0df2a4df3f381ac4bad28963491a87f8717018fa859acb281cd8c655eb0",
+        "predictions_sha256": "08632b63d2cc43cd27fc380aff242064d8bcc28b5bacf99321b140898ab8f081"
+      }
+    }
+  }
+}

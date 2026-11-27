@@ -1,0 +1,53 @@
+{
+  "matched": {
+    "development": {
+      "samples": 4096,
+      "families": 14,
+      "programs": 828
+    },
+    "test": {
+      "samples": 1329,
+      "families": 12,
+      "programs": 379
+    },
+    "shared_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 277,
+    "grouping": "program"
+  },
+  "auxiliary": {
+    "development": {
+      "samples": 16621,
+      "families": 12,
+      "programs": 1126
+    },
+    "test": {
+      "samples": 1329,
+      "families": 12,
+      "programs": 379
+    },
+    "shared_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 297,
+    "grouping": "program"
+  },
+  "long_rows": 768,
+  "short_rows": 3328,
+  "between_sources": {
+    "instance": 0,
+    "formula_sha256": 0,
+    "normalized_sha256": 0,
+    "structure_sha256": 0,
+    "motif_sha256": 0
+  }
+}
