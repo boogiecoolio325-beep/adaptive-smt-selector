@@ -32,11 +32,21 @@ def decide(bundle, path):
                 extra, second_sha = incidence.features(raw)
                 if second_sha != sha:
                     raise ValueError("incidence graph used different formula data")
+            if bundle.get("graph_context"):
+                from scipy import sparse
+                from . import context_graph
+
+                graph, graph_sha = context_graph.extract(raw)
+                if graph_sha != sha:
+                    raise ValueError("context graph used different formula data")
             parsed = perf_counter()
             z = design(vector[None, :], counts[None, :])
             if bundle.get("incidence"):
                 z = incidence.augment(z, extra[None, :])
-            j = int(rule.choose(z)[0])
+            if bundle.get("graph_context"):
+                j = int(rule.choose(z, sparse.csr_matrix(graph[None, :]))[0])
+            else:
+                j = int(rule.choose(z)[0])
         return dict(
             input=str(path),
             solver=bundle["solvers"][j],
