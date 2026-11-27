@@ -30,6 +30,15 @@ FORMULAS_URL = "https://zenodo.org/records/15493090/files/QF_NIA.tar.zst"
 RESULTS_SHA = "d79dd5d693e9cc645817ecbcad8ccc3cb92fba97418dbe011be3f181a6dd4a1e"
 FORMULAS_SHA = "4d40ff1ea0c517db1ed80fb5204109c941924d826c4bc173bedb3946eec5013d"
 DATASET = Path("data/qf_nia_2025.csv.gz")
+DATASET_2026 = Path("data/qf_nia_2026.csv.gz")
+SOLVERS_2026 = ("Z3-alpha2-base", "cvc5", "Yices2")
+SOURCES = {
+    2025: (RESULTS_URL, RESULTS_SHA, SOLVERS, EXPECTED),
+    2026: ("https://raw.githubusercontent.com/SMT-COMP/smt-comp.github.io/"
+           "6e327cced1289e0925bb444de23ebc24f45db6a0/data/results-sq-2026.json.gz",
+           "7abe5cadf800cc84db00506f85176378f714cdaa8c02a0e491059835f5039c58",
+           SOLVERS_2026, 2855),
+}
 
 
 def digest(path):
@@ -55,14 +64,14 @@ def download(cache, url, checksum):
     return path
 
 
-def read_runs(path):
+def read_runs(path, solvers, expected):
     runs = {}
     with gzip.open(path, "rb") as src:
         for row in ijson.items(src, "results.item", use_float=True):
             file = row["file"]
             solver = row["solver"]
             if (row["track"] != "SingleQuery" or file["incremental"]
-                    or file["logic"] != "QF_NIA" or solver not in SOLVERS):
+                    or file["logic"] != "QF_NIA" or solver not in solvers):
                 continue
             parts = [*file["family"], file["name"]]
             if any(not p or p in (".", "..") or "/" in p for p in parts):
@@ -76,12 +85,12 @@ def read_runs(path):
                 raise ValueError(f"invalid run for {key} / {solver}")
             records[solver] = status, wall
     for key, entries in runs.items():
-        if set(entries) != set(SOLVERS):
+        if set(entries) != set(solvers):
             raise ValueError(f"incomplete portfolio for {key}")
         if {status for status, _ in entries.values()} >= {"sat", "unsat"}:
             raise ValueError(f"disagreeing answers for {key}")
-    if len(runs) != EXPECTED:
-        raise ValueError(f"expected {EXPECTED} matched benchmarks, found {len(runs)}")
+    if len(runs) != expected:
+        raise ValueError(f"expected {expected} matched benchmarks, found {len(runs)}")
     return runs
 
 
@@ -122,16 +131,17 @@ def timed_features(path):
     return values, checksum, time.perf_counter() - start
 
 
-def prepare(cache, output, workers):
+def prepare(cache, output, workers, year=2025):
     if workers < 1:
         raise ValueError("workers must be positive")
     cache.mkdir(parents=True, exist_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
-    runs = read_runs(download(cache, RESULTS_URL, RESULTS_SHA))
+    url, sha, solvers, expected = SOURCES[year]
+    runs = read_runs(download(cache, url, sha), solvers, expected)
     archive = download(cache, FORMULAS_URL, FORMULAS_SHA)
     root = cache / "QF_NIA"
     unpack_selected(archive, root, set(runs))
-    result_cols = [f"{s}_{field}" for s in SOLVERS for field in ("result", "wall_s")]
+    result_cols = [f"{s}_{field}" for s in solvers for field in ("result", "wall_s")]
     fields = ["instance", "family", "formula_sha256", *FEATURES, "feature_s", *result_cols]
     keys = sorted(runs)
     fd, tmp = tempfile.mkstemp(dir=output.parent)
@@ -161,7 +171,9 @@ def prepare(cache, output, workers):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path(".cache"))
-    parser.add_argument("--output", type=Path, default=DATASET)
+    parser.add_argument("--year", type=int, choices=SOURCES, default=2025)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    prepare(args.cache, args.output, args.workers)
+    output = args.output or (DATASET if args.year == 2025 else DATASET_2026)
+    prepare(args.cache, output, args.workers, args.year)

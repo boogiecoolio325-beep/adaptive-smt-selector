@@ -1,0 +1,70 @@
+{
+  "train_year": 2025,
+  "test_year": 2026,
+  "train_sha256": "54d45f13e59890fbe662b3a1cc0ef2376fae9fdd83bfd55aaa1cd726d3175b43",
+  "model_sha256": "683f2d65aedc8bd86762ca335b0633b14abc8de3d16b894a29dc4355b40c4cc0",
+  "model": "DecisionTree",
+  "configs": {
+    "DecisionTree": {
+      "model": "DecisionTree",
+      "weight_power": 0.0,
+      "shrink": 0.25,
+      "macro_family_par2_s": 630.8926681358942,
+      "pooled_par2_s": 464.1694836110516
+    },
+    "RandomForest": {
+      "model": "RandomForest",
+      "weight_power": 0.0,
+      "shrink": 0.5,
+      "macro_family_par2_s": 631.2218073867505,
+      "pooled_par2_s": 467.336209458731
+    },
+    "XGBoost": {
+      "model": "XGBoost",
+      "weight_power": 1.0,
+      "shrink": 0.5,
+      "macro_family_par2_s": 672.3796353450555,
+      "pooled_par2_s": 471.0413340793736
+    },
+    "MLP": {
+      "model": "MLP",
+      "weight_power": 0.5,
+      "shrink": 0.5,
+      "macro_family_par2_s": 679.3797978286171,
+      "pooled_par2_s": 477.6735018516895
+    }
+  },
+  "train_configs": [
+    "Z3-alpha-base",
+    "cvc5",
+    "Yices2"
+  ],
+  "test_configs": [
+    "Z3-alpha2-base",
+    "cvc5",
+    "Yices2"
+  ],
+  "training_n": 10689,
+  "held_out_2025_n": 1589,
+  "seed": 2025,
+  "features": 38,
+  "limit_s": 1200.0,
+  "training_families": [
+    "20170427-VeryMax",
+    "2019-ezsmt",
+    "20230321-UltimateAutomizerSvcomp2023",
+    "20230328-sqrtmodinv-hoenicke",
+    "20250331-elster",
+    "LassoRanker",
+    "UltimateAutomizer",
+    "UltimateLassoRanker",
+    "calypto",
+    "leipzig"
+  ],
+  "held_out_families": [
+    "20210219-Dartagnan",
+    "20220315-MathProblems",
+    "AProVE",
+    "mcm"
+  ]
+}

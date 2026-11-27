@@ -22,7 +22,7 @@ from .metrics import classification, observed_cost, performance, replay
 WEIGHT_POWERS = (0.0, 0.5, 1.0)
 SHRINKAGES = (0.0, 0.25, 0.5)
 PROBES = [None, *itertools.product(range(len(SOLVERS)), (1, 5, 20, 60))]
-MODEL_PATH = Path("artifacts/selector.joblib")
+MODEL_PATH = Path("artifacts/family_holdout.joblib")
 RESULT_DIR = Path("results")
 
 
@@ -49,15 +49,15 @@ class Corpus:
     cost: np.ndarray
 
 
-def load_data(path):
+def load_data(path, solvers=SOLVERS):
     with gzip.open(path, "rt", newline="") as src:
         rows = list(csv.DictReader(src))
     ids = np.array([r["instance"] for r in rows])
     groups = np.array([r["family"] for r in rows])
     x = np.array([[float(r[k]) for k in FEATURES] for r in rows])
     overhead = np.array([float(r["feature_s"]) for r in rows])
-    wall = np.array([[float(r[f"{s}_wall_s"]) for s in SOLVERS] for r in rows])
-    answered = np.array([[r[f"{s}_result"] in ("sat", "unsat") for s in SOLVERS] for r in rows])
+    wall = np.array([[float(r[f"{s}_wall_s"]) for s in solvers] for r in rows])
+    answered = np.array([[r[f"{s}_result"] in ("sat", "unsat") for s in solvers] for r in rows])
     if len(set(ids)) != len(ids) or not np.isfinite(x).all() or not np.isfinite(wall).all():
         raise ValueError("duplicate IDs or non-finite data")
     return Corpus(ids, groups, np.array([r["formula_sha256"] for r in rows]),
@@ -86,9 +86,10 @@ def cv_score(values, groups):
     return float(macro), float(values.mean())
 
 
-def tune(data, train):
+def tune(data, train, full_family_path=False):
     x, cost, groups = data.x[train], data.cost[train], data.groups[train]
-    folds = list(GroupKFold(n_splits=4).split(x, groups=groups))
+    fold_groups = [v.rsplit("/", 1)[0] for v in data.ids[train]] if full_family_path else groups
+    folds = list(GroupKFold(n_splits=4).split(x, groups=fold_groups))
     best = {}
     scores = []
     oof = {}
@@ -108,18 +109,22 @@ def tune(data, train):
                 record = dict(model=name, weight_power=power, shrink=shrink, macro_family_par2_s=macro,
                               pooled_par2_s=pooled)
                 scores.append(record)
-                if name not in best or (macro, pooled) < best[name][0]:
-                    best[name] = ((macro, pooled), record)
+                score = (pooled, macro) if full_family_path else (macro, pooled)
+                if name not in best or score < best[name][0]:
+                    best[name] = (score, record)
                     oof[name] = choices
         print(f"Validated {name}: {best[name][0]}", flush=True)
     winner = min(MODELS, key=lambda m: best[m][0])
+    configs = {m: best[m][1] for m in MODELS}
+    if full_family_path:
+        return winner, configs, None, scores, []
     probe_scores = []
     for probe in PROBES:
         out = replay(data.wall[train], data.answered[train], oof[winner], data.overhead[train], probe)
         macro, pooled = cv_score(out.par2, groups)
         probe_scores.append((macro, pooled))
     probe = PROBES[min(range(len(PROBES)), key=lambda i: probe_scores[i])]
-    return winner, {m: best[m][1] for m in MODELS}, probe, scores, [
+    return winner, configs, probe, scores, [
         dict(probe=None if p is None else SOLVERS[p[0]], seconds=None if p is None else p[1],
              macro_family_par2_s=m, pooled_par2_s=s) for p, (m, s) in zip(PROBES, probe_scores)]
 
@@ -145,8 +150,11 @@ def timed_choices(model, x):
     return np.array(rows), np.array(elapsed)
 
 
-def evaluate(data, train, test, configs, winner, models, probe, result_dir):
+def evaluate(data, train, test, configs, winner, models, probe, result_dir, *,
+             training_data=None, solvers=SOLVERS):
     from .plots import draw
+    if training_data is None:
+        training_data = data
     wall, ans, cost = data.wall[test], data.answered[test], data.cost[test]
     x, feat_time = data.x[test], data.overhead[test]
     oracle = cost.argmin(axis=1)
@@ -154,7 +162,7 @@ def evaluate(data, train, test, configs, winner, models, probe, result_dir):
     kinds = {}
     confusions = {}
     classifications = []
-    for i, solver in enumerate(SOLVERS):
+    for i, solver in enumerate(solvers):
         outcomes[solver] = replay(wall, ans, np.full(len(test), i))
         kinds[solver] = "fixed"
     outcomes["VBS"] = replay(wall, ans, oracle)
@@ -174,18 +182,18 @@ def evaluate(data, train, test, configs, winner, models, probe, result_dir):
     metrics = [dict(policy=k, kind=kinds[k], **performance(v)) for k, v in outcomes.items()]
     save_csv(result_dir / "performance.csv", metrics)
     save_csv(result_dir / "classification.csv", classifications)
-    save_json(result_dir / "confusion.json", {"order": SOLVERS, "models": confusions})
+    save_json(result_dir / "confusion.json", {"order": solvers, "models": confusions})
 
-    baseline = min(SOLVERS, key=lambda s: outcomes[s].par2.mean())
+    baseline = min(solvers, key=lambda s: outcomes[s].par2.mean())
     by_family = []
     for g in sorted(set(data.groups[test])):
         mask = data.groups[test] == g
-        for name in [*SOLVERS, winner, *(["Probe+" + winner] if probe else []), "VBS"]:
+        for name in [*solvers, winner, *(["Probe+" + winner] if probe else []), "VBS"]:
             run = outcomes[name]
             by_family.append(dict(family=g, policy=name, instances=int(mask.sum()),
                                   solved=int(run.solved[mask].sum()), mean_par2_s=float(run.par2[mask].mean())))
     save_csv(result_dir / "by_family.csv", by_family)
-    preds = [dict(instance=data.ids[idx], choice=SOLVERS[picked[i]], feature_s=feat_time[i],
+    preds = [dict(instance=data.ids[idx], choice=solvers[picked[i]], feature_s=feat_time[i],
                   inference_s=inference[i], solved=int(outcomes[winner].solved[i]),
                   elapsed_s=outcomes[winner].wall[i], par2_s=outcomes[winner].par2[i],
                   plan_solved=int(plan.solved[i]), plan_elapsed_s=plan.wall[i], plan_par2_s=plan.par2[i])
@@ -210,14 +218,14 @@ def evaluate(data, train, test, configs, winner, models, probe, result_dir):
     ablations = [dict(removed="none", **performance(outcomes[winner]))]
     for group, removed in GROUPS.items():
         features = [k for k in FEATURES if k not in removed]
-        reduced = train_models(data, train, configs, features, (winner,))[winner]
+        reduced = train_models(training_data, train, configs, features, (winner,))[winner]
         reduced_x = x[:, [FEATURES.index(k) for k in features]]
         choices, elapsed = timed_choices(reduced, reduced_x)
         ablations.append(dict(removed=group, **performance(replay(wall, ans, choices, feat_time + elapsed))))
     save_csv(result_dir / "ablation.csv", ablations)
-    draw(result_dir, outcomes, winner, probe, confusions, importance, ablations)
+    draw(result_dir, outcomes, winner, probe, confusions, importance, ablations, solvers)
     return dict(best_fixed_test=baseline,
-                selection_count={s: int((picked == i).sum()) for i, s in enumerate(SOLVERS)},
+                selection_count={s: int((picked == i).sum()) for i, s in enumerate(solvers)},
                 feature_mean_s=float(feat_time.mean()), inference_mean_s=float(inference.mean()),
                 direct=performance(outcomes[winner]), fixed=performance(outcomes[baseline]),
                 plan=performance(plan), virtual_best=performance(outcomes["VBS"]))

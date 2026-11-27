@@ -10,10 +10,10 @@ from .data import SOLVERS
 COLORS = ("#28546b", "#cc7433", "#24836a", "#702f63", "#928862", "#5c7296")
 
 
-def draw(dest, outcomes, winner, probe, confusions, importance, ablations):
+def draw(dest, outcomes, winner, probe, confusions, importance, ablations, solvers=SOLVERS):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "savefig.dpi": 160, "savefig.bbox": "tight"})
-    names = [*SOLVERS, winner, *(["Probe+" + winner] if probe else []), "VBS"]
+    names = [*solvers, winner, *(["Probe+" + winner] if probe else []), "VBS"]
     fig, ax = plt.subplots(figsize=(7.0, 4.2), layout="constrained")
     for name, color in zip(names, COLORS):
         run = outcomes[name]

@@ -12,6 +12,7 @@ import z3
 from threadpoolctl import threadpool_limits
 
 from .features import extract
+from .runner import execute, load_commands
 
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib"
 
@@ -47,15 +48,28 @@ def main():
     parser.add_argument("files", type=Path, nargs="+", metavar="INSTANCE.smt2")
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     parser.add_argument("--plan", action="store_true", help="include the validated short-probe schedule")
+    parser.add_argument("--run", type=Path, metavar="COMMANDS.json",
+                        help="execute the selected configuration(s) using local binaries")
     args = parser.parse_args()
     bundle = joblib.load(args.model)
     if bundle["format"] != 1:
         parser.error("unsupported model format")
+    commands = None
+    if args.run:
+        try:
+            commands = load_commands(args.run, json.loads(args.run.read_text()))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
     failed = False
     with threadpool_limits(limits=1):
         for path in args.files:
             try:
-                print(json.dumps(select(bundle, path, args.plan), ensure_ascii=False), flush=True)
+                start = perf_counter()
+                result = select(bundle, path, args.plan)
+                if commands is not None:
+                    stages = result.get("stages", [{"solver": result["solver"], "max_wall_s": "remaining"}])
+                    result["run"] = execute(stages, commands, path, start, bundle["limit_s"])
+                print(json.dumps(result, ensure_ascii=False), flush=True)
             except (OSError, ValueError, z3.Z3Exception) as exc:
                 print(f"{path}: {exc}", file=sys.stderr)
                 failed = True

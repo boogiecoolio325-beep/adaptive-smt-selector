@@ -64,3 +64,23 @@ def fit(name, x, cost, families, weight_power, shrink=0.0, features=FEATURES):
         estimator.set_params(n_jobs=1)
     return CostModel(name, tuple(features), estimator, scaler,
                      np.average(cost, weights=weights, axis=0), shrink)
+
+
+def decision_rules(model, solvers):
+    """Collapse identical solver decisions while preserving the fitted tree's argmin."""
+    if not isinstance(model.estimator, DecisionTreeRegressor):
+        raise ValueError("a single decision tree is required to export split rules")
+    tree = model.estimator.tree_
+
+    def visit(i):
+        if tree.children_left[i] < 0:
+            leaf = np.clip(tree.value[i, :, 0], 0, 1) * (2 * LIMIT)
+            costs = (1 - model.shrink) * leaf + model.shrink * model.prior
+            return solvers[int(costs.argmin())]
+        left, right = visit(tree.children_left[i]), visit(tree.children_right[i])
+        if left == right:
+            return left
+        return {"feature": model.features[tree.feature[i]], "threshold": float(tree.threshold[i]),
+                "le": left, "gt": right}
+
+    return {"input_precision": "IEEE-754 binary32", "tree": visit(0)}

@@ -1,0 +1,354 @@
+{
+  "input_precision": "IEEE-754 binary32",
+  "tree": {
+    "feature": "nonlinear_product_fraction",
+    "threshold": 0.3081457316875458,
+    "le": {
+      "feature": "assertions",
+      "threshold": 4.5,
+      "le": "Z3-alpha2-base",
+      "gt": {
+        "feature": "mean_log_abs_coefficient",
+        "threshold": 1.766279399394989,
+        "le": {
+          "feature": "not_nodes",
+          "threshold": 3.5,
+          "le": {
+            "feature": "dag_nodes",
+            "threshold": 30572.0,
+            "le": {
+              "feature": "coefficient_factors",
+              "threshold": 520.0,
+              "le": "Z3-alpha2-base",
+              "gt": {
+                "feature": "max_var_uses",
+                "threshold": 58.0,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "mean_log_abs_numeral",
+                  "threshold": 2.8786405324935913,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                }
+              }
+            },
+            "gt": {
+              "feature": "inequalities",
+              "threshold": 7698.5,
+              "le": {
+                "feature": "mean_var_uses",
+                "threshold": 3.493231773376465,
+                "le": {
+                  "feature": "mean_depth",
+                  "threshold": 4.225750923156738,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                },
+                "gt": "Z3-alpha2-base"
+              },
+              "gt": "Yices2"
+            }
+          },
+          "gt": {
+            "feature": "mean_log_abs_numeral",
+            "threshold": 3.2023890018463135,
+            "le": {
+              "feature": "or_nodes",
+              "threshold": 44.0,
+              "le": {
+                "feature": "assertions",
+                "threshold": 8.5,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "max_var_uses",
+                  "threshold": 24.5,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                }
+              },
+              "gt": {
+                "feature": "declarations",
+                "threshold": 3898.5,
+                "le": "Yices2",
+                "gt": "Z3-alpha2-base"
+              }
+            },
+            "gt": "Z3-alpha2-base"
+          }
+        },
+        "gt": {
+          "feature": "mean_var_uses",
+          "threshold": 4.0365941524505615,
+          "le": {
+            "feature": "mean_log_abs_numeral",
+            "threshold": 2.5769715309143066,
+            "le": "Z3-alpha2-base",
+            "gt": {
+              "feature": "mean_log_abs_coefficient",
+              "threshold": 2.4126421213150024,
+              "le": {
+                "feature": "shared_node_fraction",
+                "threshold": 0.2908773869276047,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "mean_var_uses",
+                  "threshold": 3.8718918561935425,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                }
+              },
+              "gt": {
+                "feature": "and_nodes",
+                "threshold": 22.5,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "max_var_uses",
+                  "threshold": 30.5,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                }
+              }
+            }
+          },
+          "gt": {
+            "feature": "max_arity",
+            "threshold": 21.5,
+            "le": {
+              "feature": "mean_var_uses",
+              "threshold": 4.273120880126953,
+              "le": "Z3-alpha2-base",
+              "gt": {
+                "feature": "not_nodes",
+                "threshold": 0.5,
+                "le": "Yices2",
+                "gt": "Z3-alpha2-base"
+              }
+            },
+            "gt": {
+              "feature": "not_nodes",
+              "threshold": 4.5,
+              "le": {
+                "feature": "mean_depth",
+                "threshold": 4.242715120315552,
+                "le": "Yices2",
+                "gt": {
+                  "feature": "mean_depth",
+                  "threshold": 4.735150098800659,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                }
+              },
+              "gt": "Z3-alpha2-base"
+            }
+          }
+        }
+      }
+    },
+    "gt": {
+      "feature": "max_log_abs_numeral",
+      "threshold": 10.401289463043213,
+      "le": {
+        "feature": "assertions",
+        "threshold": 3.5,
+        "le": "Z3-alpha2-base",
+        "gt": {
+          "feature": "cooccurring_var_pairs",
+          "threshold": 5181.0,
+          "le": {
+            "feature": "nonlinear_product_fraction",
+            "threshold": 0.6471808850765228,
+            "le": {
+              "feature": "equalities",
+              "threshold": 205.5,
+              "le": "Z3-alpha2-base",
+              "gt": {
+                "feature": "inequalities",
+                "threshold": 1776.0,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "mean_log_abs_coefficient",
+                  "threshold": 0.7683758437633514,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                }
+              }
+            },
+            "gt": "Z3-alpha2-base"
+          },
+          "gt": {
+            "feature": "assertions",
+            "threshold": 144.5,
+            "le": {
+              "feature": "subtractions",
+              "threshold": 592.5,
+              "le": {
+                "feature": "equalities",
+                "threshold": 2868.5,
+                "le": {
+                  "feature": "dag_edges",
+                  "threshold": 40697.0,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                },
+                "gt": "Yices2"
+              },
+              "gt": {
+                "feature": "max_var_uses",
+                "threshold": 88.0,
+                "le": "Z3-alpha2-base",
+                "gt": "Yices2"
+              }
+            },
+            "gt": {
+              "feature": "mean_var_uses",
+              "threshold": 7.385379076004028,
+              "le": "Yices2",
+              "gt": {
+                "feature": "nonlinear_product_fraction",
+                "threshold": 0.8107363283634186,
+                "le": "Yices2",
+                "gt": "Z3-alpha2-base"
+              }
+            }
+          }
+        }
+      },
+      "gt": {
+        "feature": "nonlinear_product_fraction",
+        "threshold": 0.5339837372303009,
+        "le": {
+          "feature": "not_nodes",
+          "threshold": 3.5,
+          "le": {
+            "feature": "max_log_abs_numeral",
+            "threshold": 15.316682815551758,
+            "le": "Z3-alpha2-base",
+            "gt": {
+              "feature": "max_depth",
+              "threshold": 20.5,
+              "le": {
+                "feature": "not_nodes",
+                "threshold": 2.5,
+                "le": {
+                  "feature": "subtractions",
+                  "threshold": 45.5,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                },
+                "gt": "Yices2"
+              },
+              "gt": {
+                "feature": "formula_bytes",
+                "threshold": 61458.0,
+                "le": "Yices2",
+                "gt": "Z3-alpha2-base"
+              }
+            }
+          },
+          "gt": {
+            "feature": "additions",
+            "threshold": 456.5,
+            "le": {
+              "feature": "subtractions",
+              "threshold": 26.5,
+              "le": {
+                "feature": "mean_log_abs_numeral",
+                "threshold": 5.8578503131866455,
+                "le": {
+                  "feature": "mean_depth",
+                  "threshold": 3.5964372158050537,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                },
+                "gt": "Z3-alpha2-base"
+              },
+              "gt": {
+                "feature": "mean_depth",
+                "threshold": 4.217550992965698,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "mean_var_uses",
+                  "threshold": 5.612556219100952,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                }
+              }
+            },
+            "gt": {
+              "feature": "mean_var_uses",
+              "threshold": 4.915392637252808,
+              "le": "Z3-alpha2-base",
+              "gt": {
+                "feature": "mean_log_abs_coefficient",
+                "threshold": 1.8498973846435547,
+                "le": "Z3-alpha2-base",
+                "gt": "Yices2"
+              }
+            }
+          }
+        },
+        "gt": {
+          "feature": "subtractions",
+          "threshold": 21.5,
+          "le": {
+            "feature": "div_mod_nodes",
+            "threshold": 3.0,
+            "le": {
+              "feature": "mean_log_abs_coefficient",
+              "threshold": 3.067468285560608,
+              "le": {
+                "feature": "max_depth",
+                "threshold": 10.5,
+                "le": {
+                  "feature": "mean_log_abs_coefficient",
+                  "threshold": 1.767065942287445,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                },
+                "gt": "Z3-alpha2-base"
+              },
+              "gt": {
+                "feature": "coefficient_factors",
+                "threshold": 26.5,
+                "le": "Z3-alpha2-base",
+                "gt": {
+                  "feature": "shared_node_fraction",
+                  "threshold": 0.21034196764230728,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                }
+              }
+            },
+            "gt": "Z3-alpha2-base"
+          },
+          "gt": {
+            "feature": "mean_log_abs_numeral",
+            "threshold": 2.8008331060409546,
+            "le": {
+              "feature": "max_depth",
+              "threshold": 12.5,
+              "le": "Z3-alpha2-base",
+              "gt": {
+                "feature": "equalities",
+                "threshold": 132.0,
+                "le": {
+                  "feature": "declarations",
+                  "threshold": 180.0,
+                  "le": "Yices2",
+                  "gt": "Z3-alpha2-base"
+                },
+                "gt": {
+                  "feature": "and_nodes",
+                  "threshold": 285.5,
+                  "le": "Z3-alpha2-base",
+                  "gt": "Yices2"
+                }
+              }
+            },
+            "gt": "Z3-alpha2-base"
+          }
+        }
+      }
+    }
+  }
+}

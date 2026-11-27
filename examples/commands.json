@@ -1,0 +1,6 @@
+{
+  "Z3-alpha2-base": ["z3"],
+  "Z3-alpha-base": ["z3"],
+  "cvc5": ["starexec_run_sq"],
+  "Yices2": ["yices_smt2", "--mcsat-l2o"]
+}
