@@ -1,5 +1,6 @@
 """Render the fresh and repeated-cohort evidence after single-solver execution has finished."""
 
+import argparse
 import json
 
 from smtselect.study.data import read_table
@@ -19,7 +20,7 @@ def rate(entry):
     return "无可解题" if not entry["union"] else f'{entry["coverage"]:.2%}'
 
 
-def render():
+def render(update_indices=True):
     require_seal("primary", (PRIMARY,))
     scores = json.loads((DIR / "primary_results.json").read_text())
     live = json.loads((DIR / PRIMARY / "live_results.json").read_text())
@@ -76,6 +77,8 @@ def render():
     ids = {r["instance"] for r in reference}
     runs = [r for r in read_table(DIR / PRIMARY / "live.csv.gz") if r["instance"] in ids]
     draw_live_cactus(DIR / "fresh-cactus.png", actual, reference, runs, "Fresh single-engine inputs")
+    if not update_indices:
+        return
     for path, link in ((SINGLE.parents[2] / "README.md", "studies/coverage/transfer/FRESH.md"),
                        (DIR / "README.md", "FRESH.md")):
         source = path.read_text()
@@ -89,4 +92,6 @@ def render():
 
 
 if __name__ == "__main__":
-    render()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results-only", action="store_true", help="create the report without editing README files")
+    render(not parser.parse_args().results_only)
