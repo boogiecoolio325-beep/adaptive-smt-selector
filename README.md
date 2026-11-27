@@ -6,6 +6,8 @@
 
 训练和部署共享公式预处理。项目比较语法计数、规范化前后的 38 项结构特征、非线性乘积和布尔结构，另实现 MachSMT 的成对比较器与经验成本模型。按家族划分训练和测试，可直接查看每个结构组在两个集合上的实际求解器偏好。[聚类与 MachSMT 实验](studies/fastest/README.md) · [独立本机实验的封存记录](https://github.com/boogiecoolio325-beep/adaptive-smt-selector/commit/e1e99bbd88b2dbcd0883d17e2ae4b333b4ae43eb)
 
+使用全部合格的 2025 年历史数据预测 2026 年 1329 个新实例，单选随机森林覆盖三方并集中的 **1088/1127（96.54%）**，最佳固定 Z3 为 **1039/1127（92.19%）**。模型补解 55 题、漏掉 Z3 能解的 6 题，距并集还有 39 题。这个跨年场景允许同一源程序产生不同查询。额外排除共同源程序后，单选为 **1047/1127**。两种划分均按公式与结构去重，模型参数由开发集选取。[全部单选对照](studies/coverage/README.md) · [逐题记录](studies/coverage/official/temporal26/predictions.csv.gz)
+
 ## 使用
 
 从仓库根目录运行。默认使用 1200 秒的 SMT-COMP 跨年配置。本机 5 秒配置可用 `--coverage panel` 指定。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。
@@ -14,6 +16,7 @@
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m smtselect examples/product.smt2
+.venv/bin/python -m smtselect --coverage temporal26 --run examples/commands.json examples/product.smt2
 .venv/bin/python -m smtselect --coverage comp24 examples/product.smt2
 .venv/bin/python -m smtselect --coverage panel --run examples/commands-fastest-local.json examples/product.smt2
 ```

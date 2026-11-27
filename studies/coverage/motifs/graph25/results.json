@@ -1,0 +1,58 @@
+{
+  "total": 1589,
+  "selector": {
+    "solved": 957,
+    "union": 1183,
+    "missing": 226,
+    "coverage": 0.8089602704987321
+  },
+  "best_fixed": "cvc5",
+  "fixed": {
+    "Z3-alpha-base": {
+      "solved": 957,
+      "union": 1183,
+      "missing": 226,
+      "coverage": 0.8089602704987321
+    },
+    "cvc5": {
+      "solved": 1098,
+      "union": 1183,
+      "missing": 85,
+      "coverage": 0.9281487743026204
+    },
+    "Yices2": {
+      "solved": 1046,
+      "union": 1183,
+      "missing": 137,
+      "coverage": 0.8841927303465765
+    }
+  },
+  "gained_over_best_fixed": 50,
+  "lost_to_best_fixed": 191,
+  "family": {
+    "20210219-Dartagnan": {
+      "solved": 175,
+      "union": 175,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "20220315-MathProblems": {
+      "solved": 60,
+      "union": 235,
+      "missing": 175,
+      "coverage": 0.2553191489361702
+    },
+    "AProVE": {
+      "solved": 719,
+      "union": 746,
+      "missing": 27,
+      "coverage": 0.9638069705093834
+    },
+    "mcm": {
+      "solved": 3,
+      "union": 27,
+      "missing": 24,
+      "coverage": 0.1111111111111111
+    }
+  }
+}
