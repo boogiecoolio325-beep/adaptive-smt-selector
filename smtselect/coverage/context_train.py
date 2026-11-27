@@ -19,8 +19,7 @@ from .context_model import Baseline, GraphPolicy, METHODS, COMMITTEES
 from .single_features import DIR as SINGLE, ID_FIELDS
 from .single_train import PROGRAM_FOLDS
 from .standalone import SOLVERS
-from .temporal import origin
-from .transfer_data import DIR
+from .transfer_data import DIR, program_id
 from .transfer_inputs import Features, cross_year, historical_fold
 from .window_train import components, group_weights
 
@@ -119,12 +118,12 @@ def manifest(path, local, old, folds):
 
 def isolation(local, old, held):
     trains = local.rows + (old.rows if old is not None else [])
-    groups = {origin(r["instance"]) for r in trains}
+    groups = {program_id(r["instance"]) for r in trains}
     reports = {}
     for name in sorted({r.get("cohort", "cav") for r in held.rows}):
         rows = [r for r in held.rows if r.get("cohort", "cav") == name]
         collisions = {k: len({r[k] for r in rows} & {r[k] for r in trains}) for k in ID_FIELDS}
-        held_groups = {r.get("program") or origin(r["instance"]) for r in rows}
+        held_groups = {r.get("program") or program_id(r["instance"]) for r in rows}
         reports[name] = dict(formulas=len(rows), programs=len(held_groups),
                              matching_identifiers=collisions, shared_programs=len(held_groups & groups))
         if any(collisions.values()) or (name in ("unseen_program", "new_session", "cav") and held_groups & groups):

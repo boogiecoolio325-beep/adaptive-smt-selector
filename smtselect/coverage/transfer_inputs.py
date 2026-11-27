@@ -13,8 +13,7 @@ from .single_model import design
 from .single_score import align
 from .single_train import isolated, matrix
 from .standalone import SOLVERS
-from .temporal import origin
-from .transfer_data import DIR, DEV, TEST, SESSIONS
+from .transfer_data import DIR, DEV, TEST, SESSIONS, program_id
 from .window_train import historical_times
 
 
@@ -75,7 +74,7 @@ class Features:
         ix = [self.idx[r["instance"], r["formula_sha256"]] for r in rows]
         graph_ix = [self.graph_index[r["formula_sha256"]] for r in rows]
         return Sample(rows, self.z[ix], self.graph[graph_ix], times, limits,
-                      np.array([r.get("program") or origin(r["instance"]) for r in rows]))
+                      np.array([r.get("program") or program_id(r["instance"]) for r in rows]))
 
 
 def cohort_features(store, manifest, source):
@@ -100,7 +99,7 @@ def measurements(directory, hosts, manifest):
 
 
 def cross_year(store, preliminary=False):
-    original = [{**r, "cohort": "published_2026", "program": origin(r["instance"])}
+    original = [{**r, "cohort": "published_2026", "program": program_id(r["instance"])}
                 for r in store.tables["later"]]
     archived = cohort_features(store, read_table(DIR / (TEST + ".csv.gz")), "cav")
     external = cohort_features(store, read_table(DIR / (SESSIONS + ".csv.gz")), "sessions")
@@ -114,18 +113,18 @@ def cross_year(store, preliminary=False):
     if not preliminary:
         source_rows += extra_inputs
         records += measurements(DIR / DEV, ("node4", "node5"), extra_inputs)
-    local = isolated([r for r in source_rows if origin(r["instance"]) not in reserved], target, None)
+    local = isolated([r for r in source_rows if program_id(r["instance"]) not in reserved], target, None)
     ids = {r["instance"] for r in local}
     times = align(local, [r for r in records if r["instance"] in ids])
     caps = np.array([float(r["budget_s"]) for r in local])
-    old_pool = [r for r in store.tables["cav"] if origin(r["instance"]) not in reserved]
+    old_pool = [r for r in store.tables["cav"] if program_id(r["instance"]) not in reserved]
     # During preliminary development, future matched measurements and their old-version labels are reserved.
     old = isolated(old_pool, target + local + (extra_inputs if preliminary else []), None)
     for field in ID_FIELDS:
         train_ids = {r[field] for r in local + old}
         if train_ids.intersection(r[field] for r in target):
             raise ValueError(f"held-out {field} entered training")
-    if reserved & {origin(r["instance"]) for r in local + old}:
+    if reserved & {program_id(r["instance"]) for r in local + old}:
         raise ValueError("a reserved program entered training")
     return (store.build(local, times, caps), store.build(old, historical_times(old), np.full(len(old), 300.0)),
             store.build(target))

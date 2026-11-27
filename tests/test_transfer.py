@@ -33,6 +33,11 @@ class TransferTests(unittest.TestCase):
         sample = positions("s", 80)
         self.assertEqual(len(sample), 8)
         self.assertNotIn(1, sample)
+        from smtselect.coverage.transfer_data import program_id
+
+        session = "20260619-elster/example.smt2"
+        self.assertEqual(program_id(session), session)
+        self.assertEqual(program_id("20260619-elster/example/q000054.smt2"), session)
 
     def test_graph_preserves_shared_symbols_and_direction(self):
         pre = b"(set-logic QF_NIA)(declare-const x Int)(declare-const y Int)(declare-const z Int)"

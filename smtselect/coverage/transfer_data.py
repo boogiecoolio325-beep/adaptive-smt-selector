@@ -24,6 +24,15 @@ HOSTS = ("node4", "node5", "server")
 FIELDS = (*ID_FIELDS, "cohort", "program", "budget_s", "node")
 
 
+def program_id(key):
+    if key.startswith("20260619-elster/"):
+        parent, _, name = key.rpartition("/")
+        if "/" in parent and name.endswith(".smt2") and name.startswith("q") and name[1:-5].isdigit():
+            return parent + ".smt2"
+        return key
+    return origin(key)
+
+
 def signatures(rows):
     return [{r[k] for r in rows} for k in ID_FIELDS]
 
