@@ -34,6 +34,8 @@ COVERAGE_GROUPS["transfer"] = tuple(
 )
 if (DEFAULT_MODEL.parents[1] / "studies/coverage/conditional/conditional_holdout/model.joblib").is_file():
     COVERAGE_GROUPS["conditional"] = ("conditional_holdout",)
+if (DEFAULT_MODEL.parents[1] / "studies/coverage/family_transfer/family_transfer300/model.joblib").is_file():
+    COVERAGE_GROUPS["family_transfer"] = ("family_transfer300",)
 COVERAGE_DIRS = {name: folder for folder, entries in COVERAGE_GROUPS.items() for name in entries}
 
 def main():

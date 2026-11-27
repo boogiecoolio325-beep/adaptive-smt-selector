@@ -1,0 +1,57 @@
+{
+  "families": {
+    "family00": [
+      "20170427-VeryMax"
+    ],
+    "family01": [
+      "2019-ezsmt"
+    ],
+    "family02": [
+      "20210219-Dartagnan"
+    ],
+    "family03": [
+      "20220315-MathProblems"
+    ],
+    "family04": [
+      "AProVE"
+    ],
+    "family05": [
+      "LCTES"
+    ],
+    "family06": [
+      "LassoRanker"
+    ],
+    "family07": [
+      "UltimateAutomizer"
+    ],
+    "family08": [
+      "UltimateLassoRanker"
+    ],
+    "family09": [
+      "calypto"
+    ],
+    "family10": [
+      "leipzig"
+    ],
+    "family11": [
+      "mcm"
+    ],
+    "five_families": [
+      "20170427-VeryMax",
+      "20220315-MathProblems",
+      "LCTES",
+      "UltimateLassoRanker",
+      "leipzig"
+    ]
+  },
+  "sources": {
+    "family_transfer/PROTOCOL.md": "aa9b99e3b273d1657ecbb7c9b70873f0be8e456c912f3bf7452acb02a76195a6",
+    "single/cav.csv.gz": "346eb52294d902b3acefe2c16df238bb8604e259f011493899709040789e868f",
+    "single/cav.npz": "5776ec14f60b5ca33ef9679add16ab647e90187b6840f4914608f894489420e0",
+    "transfer/context/archive/index.csv.gz": "7e4026daa05ee4b12a9cf2395e9a2b333e9c6fcadbaf2e0b249f5a6e92b95651",
+    "single/cav_fold0/reference.csv.gz": "392665d088ab952d2c183b9d1b878e39e030b6a42d46474d88a5c3f155643794",
+    "single/cav_fold1/reference.csv.gz": "fda13a19414ed952a718f56022257555e077a3dad912dd843483b87ff34eb6d8",
+    "single/cav_fold2/reference.csv.gz": "9aec3282c4b4d179d5cba366a0e0cdbaca6f4897fdd4a2c50a161f1cb27e0985",
+    "single/cav_fold3/reference.csv.gz": "2ea6e553eb92b8ed7ea951625bcc202e5d96746f00886112edc5a2c2d2f60e3e"
+  }
+}
