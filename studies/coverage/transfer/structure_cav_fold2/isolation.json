@@ -1,0 +1,14 @@
+{
+  "cav": {
+    "formulas": 9842,
+    "programs": 387,
+    "matching_identifiers": {
+      "instance": 0,
+      "formula_sha256": 0,
+      "normalized_sha256": 0,
+      "structure_sha256": 0,
+      "motif_sha256": 0
+    },
+    "shared_programs": 0
+  }
+}
