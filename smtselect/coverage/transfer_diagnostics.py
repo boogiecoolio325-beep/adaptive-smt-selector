@@ -10,7 +10,7 @@ from smtselect.study.data import read_table, put_json
 from .context_train import PRIMARY, SPECS
 from .single_train import PROGRAM_FOLDS
 from .standalone import SOLVERS
-from .transfer_data import DIR
+from .transfer_data import DIR, bind_allocation
 from .transfer_inputs import Features
 from .transfer_score import COHORTS, require_seal, CAV
 
@@ -72,6 +72,7 @@ def run(group):
 
 
 if __name__ == "__main__":
+    bind_allocation()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("group", choices=("primary", "cav"))
     run(p.parse_args().group)

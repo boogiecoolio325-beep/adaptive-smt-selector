@@ -111,6 +111,9 @@ def verify_files(root, workers, profiles, directory=DIR, control=False):
 
 
 if __name__ == "__main__":
+    from .transfer_data import bind_allocation
+
+    bind_allocation()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify-files", type=Path, help="repeat every frozen decision on the original QF_NIA files")
     p.add_argument("--workers", type=int, default=8)

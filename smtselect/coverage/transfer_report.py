@@ -8,7 +8,7 @@ from .context_train import PRIMARY
 from .plot import draw_live_cactus
 from .single_features import DIR as SINGLE
 from .standalone import SOLVERS
-from .transfer_data import DIR, HOSTS, TEST, SESSIONS
+from .transfer_data import DIR, HOSTS, TEST, SESSIONS, bind_allocation
 from .transfer_inputs import measurements
 from .transfer_score import require_seal, verified_manifest
 
@@ -92,6 +92,7 @@ def render(update_indices=True):
 
 
 if __name__ == "__main__":
+    bind_allocation()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-only", action="store_true", help="create the report without editing README files")
     render(not parser.parse_args().results_only)

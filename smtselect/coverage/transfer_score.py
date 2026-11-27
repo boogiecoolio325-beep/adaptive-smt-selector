@@ -14,7 +14,7 @@ from .single_features import DIR as SINGLE, ID_FIELDS
 from .single_score import align, grade
 from .single_train import PROGRAM_FOLDS, program_fold
 from .standalone import DIR as STRICT, LIMIT, SOLVERS, verify as verify_strict
-from .transfer_data import DIR, HOSTS, SESSIONS, TEST
+from .transfer_data import DIR, HOSTS, SESSIONS, TEST, bind_allocation
 from .transfer_inputs import measurements
 
 CAV = tuple("structure_" + n for n in SPECS)
@@ -208,6 +208,7 @@ def score(group):
 
 
 if __name__ == "__main__":
+    bind_allocation()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("seal", "score"))
     p.add_argument("group", choices=("primary", "cav"))

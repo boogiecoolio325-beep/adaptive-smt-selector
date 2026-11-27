@@ -4,6 +4,8 @@ import argparse
 import hashlib
 import json
 import os
+import re
+import subprocess
 import shutil
 from pathlib import Path
 
@@ -22,6 +24,25 @@ TEST = "archive_test"
 SESSIONS = "session_test"
 HOSTS = ("node4", "node5", "server")
 FIELDS = (*ID_FIELDS, "cohort", "program", "budget_s", "node")
+
+
+def bind_allocation():
+    """The three measurement hosts expose all cores even for a partially allocated Slurm job."""
+    job = os.environ.get("SLURM_JOB_ID")
+    if not job or os.uname().nodename not in HOSTS or os.environ.get("SLURM_JOB_NUM_NODES", "1") != "1":
+        return
+    description = subprocess.check_output(["scontrol", "show", "job", "-d", job], text=True, timeout=20)
+    values = re.findall(r"^\s*Nodes=\S+\s+CPU_IDs=([0-9,-]+)(?=\s|$)", description, re.MULTILINE)
+    if len(values) != 1:
+        raise ValueError("could not read this single-node job's assigned CPU IDs")
+    assigned = set()
+    for span in values[0].split(","):
+        start, _, end = span.partition("-")
+        assigned.update(range(int(start), int(end or start) + 1))
+    usable = os.sched_getaffinity(0) & assigned
+    if not usable:
+        raise ValueError("process affinity excludes all cores assigned by Slurm")
+    os.sched_setaffinity(0, usable)
 
 
 def program_id(key):
@@ -104,6 +125,7 @@ def prepare_archive(cav, shared):
 
 
 def measure(stage, shared, binaries, workers):
+    bind_allocation()
     host = os.uname().nodename
     lock = DIR / (stage + "_lock.json")
     for name, expected in json.loads(lock.read_text()).items():

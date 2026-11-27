@@ -8,7 +8,7 @@ from .conditional_train import DIRECTORY, PROFILE
 from .single_features import ID_FIELDS
 from .single_score import align
 from .standalone import LIMIT
-from .transfer_data import DEV, DIR as TRANSFER, HOSTS
+from .transfer_data import DEV, DIR as TRANSFER, HOSTS, bind_allocation
 from .transfer_inputs import measurements
 from .transfer_score import check_rows, compare, filter_runs, historical_answers, paired_intervals, verified_manifest
 
@@ -86,4 +86,5 @@ def report(summaries):
 
 
 if __name__ == "__main__":
+    bind_allocation()
     score()

@@ -19,7 +19,7 @@ from .context_model import Baseline, GraphPolicy, METHODS, COMMITTEES
 from .single_features import DIR as SINGLE, ID_FIELDS
 from .single_train import PROGRAM_FOLDS
 from .standalone import SOLVERS
-from .transfer_data import DIR, program_id
+from .transfer_data import DIR, bind_allocation, program_id
 from .transfer_inputs import Features, cross_year, historical_fold
 from .window_train import components, group_weights
 
@@ -199,6 +199,7 @@ def train(profile, workers, preliminary=None):
 
 
 if __name__ == "__main__":
+    bind_allocation()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", choices=(PRIMARY, *SPECS), default=PRIMARY)
     p.add_argument("--workers", type=int, default=4)

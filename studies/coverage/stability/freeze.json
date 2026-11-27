@@ -1,0 +1,11 @@
+{
+  "single/window_temporal/freeze.json": "1eebe948258d26370db0e1c491414b6876120636fe0f3d8195d465c9524f49f7",
+  "single/window_temporal/predictions.csv.gz": "fdc2a38d2270ca4a7a109120d7af9195ca6fd5b5c57937087f72f1be1c472b5c",
+  "single/window_temporal/live.csv.gz": "c4797622075ed298c2e8fb725eaa2af8898bf9daa220442eb2743abc734207ac",
+  "single/window_temporal/live_machine.json": "0323ecb7a2f99cd3e3bfb05ac3a87dcf4163912feb1772c60298f23350275eeb",
+  "standalone/freeze.json": "e93e103802862aebe8ac766a06a6e527dc1c21edb77fa5cbc6cf651e6a37a8a5",
+  "standalone/reference.csv.gz": "2e6426071e27d248390ed0024765f26c059b04ed62ee84e7276956510d70376c",
+  "standalone/commands.json": "6e90ce4dbf83792b16a1ae902fe1d86ec19c9659f8f264f060e870dc60018f73",
+  "stability/PROTOCOL.md": "93a268d2ce69589df3fed77c4cc67182cdcb19b05414169930104ce00e24f30c",
+  "stability/repeat_inputs.csv.gz": "ec4028f8c6a1ada7d6294e1ed6c1eaf082fb578c59d981b5505f86e59d21d33f"
+}

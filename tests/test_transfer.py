@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from scipy import sparse
@@ -13,6 +14,40 @@ from smtselect.fastest.local import query_snapshots
 
 
 class TransferTests(unittest.TestCase):
+    def test_paired_single_action_ceiling_uses_overlap_even_when_chosen_solver_missed(self):
+        from smtselect.coverage.stability import reconcile
+
+        evidence = [
+            dict(instance="a", first={"z3", "cvc5"}, chosen="cvc5", witness=True),
+            dict(instance="b", first={"z3", "cvc5"}, chosen="yices2", witness=False),
+            dict(instance="c", first={"yices2"}, chosen="cvc5", witness=False),
+            dict(instance="d", first={"z3"}, chosen="z3", witness=False),
+        ]
+        second = {"b": {"cvc5"}, "c": {"cvc5"}, "d": set()}
+        report, _ = reconcile(evidence, second)
+        self.assertEqual(report["eligible_instance_rounds"], 7)
+        self.assertEqual(report["maximum_deterministic_hits"], 6)
+        self.assertEqual(report["disjoint_successful_sets"], 1)
+        self.assertEqual(report["second_union_empty"], 1)
+        self.assertEqual(report["selected_hits"], 4)
+        with self.assertRaisesRegex(ValueError, "repeat panel"):
+            reconcile(evidence, {"c": {"cvc5"}, "d": set()})
+
+    def test_measurements_use_only_cores_assigned_by_slurm(self):
+        from smtselect.coverage import transfer_data as t
+
+        with (patch.dict(t.os.environ, {"SLURM_JOB_ID": "7", "SLURM_JOB_NUM_NODES": "1"}),
+              patch.object(t.os, "uname") as hostname, patch.object(t.subprocess, "check_output") as report,
+              patch.object(t.os, "sched_getaffinity", return_value=set(range(3, 12))),
+              patch.object(t.os, "sched_setaffinity") as apply):
+            hostname.return_value.nodename = "node4"
+            report.return_value = "   Nodes=node4 CPU_IDs=1-4,8-9 Mem=0 GRES=\n"
+            t.bind_allocation()
+            apply.assert_called_once_with(0, {3, 4, 8, 9})
+            report.return_value = "   Nodes=node4 CPU_IDs=40-44 Mem=0 GRES=\n"
+            with self.assertRaisesRegex(ValueError, "excludes"):
+                t.bind_allocation()
+
     def test_published_cav_graph_hits_match_three_independent_runs_per_formula(self):
         from smtselect.study.data import read_table
         from smtselect.coverage.single_features import DIR as single

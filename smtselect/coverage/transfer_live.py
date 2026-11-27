@@ -12,7 +12,7 @@ from .single_features import DIR as SINGLE
 from .single_live import FIELDS, grade_live, measure_cohort
 from .single_score import known_answers
 from .standalone import DIR as STRICT, SOLVERS, verify
-from .transfer_data import DIR, HOSTS, TEST, SESSIONS
+from .transfer_data import DIR, HOSTS, TEST, SESSIONS, bind_allocation
 from .transfer_inputs import measurements
 from .transfer_score import COHORTS, check_rows, filter_runs, historical_answers, require_seal, verified_manifest
 
@@ -76,6 +76,7 @@ def score():
 
 
 if __name__ == "__main__":
+    bind_allocation()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("measure", "score"))
     p.add_argument("--formulas", type=Path)
