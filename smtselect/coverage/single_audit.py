@@ -10,7 +10,7 @@ from smtselect.study.data import read_table, put_json
 from .single_features import DIR, checked_counts
 from .single_model import design
 from .single_score import align
-from .single_train import matrix
+from .single_train import HISTORICAL_TESTS, matrix
 from .standalone import SOLVERS, DIR as STRICT
 
 DISPLAY = (
@@ -30,7 +30,7 @@ DISPLAY = (
 def audit(profile):
     path = DIR / profile
     p = read_table(path / "predictions.csv.gz")
-    historical = profile in ("single_family", "single_program")
+    historical = profile in HISTORICAL_TESTS
     source = "cav" if historical else "later"
     limit = 300 if historical else 1200
     table = read_table(DIR / (source + ".csv.gz"))

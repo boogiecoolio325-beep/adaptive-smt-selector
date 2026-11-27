@@ -20,6 +20,7 @@ DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib
 COVERAGE_GROUPS = {
     "": ("comp22", "comp23", "comp24", "cav25", "local", "panel", "rewrite", "algebra"),
     "single": ("single_family", "single_program", "single_temporal", "single_cold",
+               "cav_fold0", "cav_fold1", "cav_fold2", "cav_fold3",
                "matched300", "matched1200", "matched300_cold", "matched1200_cold",
                "window_temporal", "window_cold", "incidence_temporal", "incidence_cold"),
     "official": ("family25", "cross26", "temporal26", "program26"),

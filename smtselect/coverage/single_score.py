@@ -11,7 +11,7 @@ from smtselect.data import DATASET_2026, SOLVERS_2026, digest
 from smtselect.study.data import read_table, put_json, writer
 from .score import outcome
 from .single_features import DIR, archive
-from .single_train import PROFILES, observed
+from .single_train import HISTORICAL_TESTS, observed
 from .standalone import DIR as LATER, OFFICIAL, SOLVERS
 
 
@@ -176,7 +176,7 @@ def score(source):
     for name, sha in json.loads((path / "freeze.json").read_text()).items():
         if digest(path / name) != sha:
             raise ValueError("changed after freezing: " + name)
-    original = source in ("single_family", "single_program")
+    original = source in HISTORICAL_TESTS
     runs = read_table((path if original else LATER) / "reference.csv.gz")
     predictions = read_table(path / "predictions.csv.gz")
     res, rows = grade(
@@ -211,7 +211,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     for name in a.source:
         if a.stage == "reference":
-            if name not in PROFILES[:2]:
+            if name not in HISTORICAL_TESTS:
                 p.error("local cross-year references are collected independently")
             reference(name, a.cache)
         else:

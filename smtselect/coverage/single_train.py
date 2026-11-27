@@ -19,12 +19,19 @@ from .standalone import SOLVERS
 from .temporal import origin
 
 PROFILES = ("single_family", "single_program", "single_temporal", "single_cold")
+PROGRAM_FOLDS = tuple(f"cav_fold{i}" for i in range(4))
+HISTORICAL_TESTS = (*PROFILES[:2], *PROGRAM_FOLDS)
 KINDS = ("fixed", "cluster24", "cluster64", "tree", "extra", "forest", "boost", "mlp", "neighbors")
 BIASES = (0.0, 0.1, 0.3)
 
 
 def groups(key, profile):
     return key.split("/")[0] if profile == "single_family" else origin(key)
+
+
+def program_fold(key):
+    hashed = ordered_key(origin(key), "cav-strict/v1")
+    return int.from_bytes(hashed[:8], "big") % 4
 
 
 def isolated(training, test, group_profile):
@@ -45,13 +52,9 @@ def isolated(training, test, group_profile):
 def partition(profile, historical, later):
     if profile == "single_family":
         test = [r for r in historical if groups(r["instance"], profile) in TEST_FAMILIES]
-    elif profile == "single_program":
-        test = [
-            r
-            for r in historical
-            if int.from_bytes(ordered_key(groups(r["instance"], profile), "cav-strict/v1")[:8], "big") % 4
-            == 0
-        ]
+    elif profile == "single_program" or profile in PROGRAM_FOLDS:
+        fold = 0 if profile == "single_program" else PROGRAM_FOLDS.index(profile)
+        test = [r for r in historical if program_fold(r["instance"]) == fold]
     else:
         test = later
     blocked_profile = None if profile == "single_temporal" else profile
@@ -155,7 +158,11 @@ def save_policy(
             )
     put_json(path / "isolation.json", summarize_split(dev, test, profile))
     z = single_model.design(x, hists)
-    options = [(k, a) for k in KINDS for a in ((False,) if k == "fixed" else (False, True))]
+    options = [
+        (k, a)
+        for k in KINDS
+        for a in ((False,) if k == "fixed" or profile in PROGRAM_FOLDS else (False, True))
+    ]
 
     def evaluate(option):
         return validation(option, z, times, costs, group, splits, variable_caps, membership)
@@ -237,18 +244,18 @@ def train(profile, cache, workers):
     index = {r["instance"]: i for i, r in enumerate(historical)}
     hist = checked_counts("cav", historical)
     h = hist[[index[r["instance"]] for r in dev]]
-    if profile in ("single_family", "single_program"):
+    if profile in HISTORICAL_TESTS:
         htest = hist[[index[r["instance"]] for r in test]]
         cap = 300.0
     else:
         htest = checked_counts("later", later)
         cap = 1200.0
-    save_policy(profile, dev, test, h, htest, times, workers, cap)
+    save_policy(profile, dev, test, h, htest, times, workers, cap, membership=profile in PROGRAM_FOLDS)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--source", choices=PROFILES, nargs="+", default=list(PROFILES))
+    p.add_argument("--source", choices=(*PROFILES, *PROGRAM_FOLDS), nargs="+", default=list(PROFILES))
     p.add_argument("--cache", type=Path, required=True)
     p.add_argument("--workers", type=int, default=4)
     a = p.parse_args()
