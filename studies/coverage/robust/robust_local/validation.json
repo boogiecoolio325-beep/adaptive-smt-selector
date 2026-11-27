@@ -1,0 +1,382 @@
+{
+  "selected": "forest/0.5/0/0",
+  "training": 1504,
+  "training_union": 1394,
+  "scores": {
+    "fixed/0/0/0": {
+      "robust_coverage": 0.7502539919914677,
+      "solved": 1330,
+      "family_coverage": 0.8733710209130998
+    },
+    "fixed/0/0/1": {
+      "robust_coverage": 0.5194233007836747,
+      "solved": 1115,
+      "family_coverage": 0.6949312576520055
+    },
+    "fixed/0/0/2": {
+      "robust_coverage": 0.3879308981308879,
+      "solved": 1241,
+      "family_coverage": 0.6838390042389837
+    },
+    "groups/0/0/0": {
+      "robust_coverage": 0.7430508880778375,
+      "solved": 1325,
+      "family_coverage": 0.8692212233422496
+    },
+    "groups/0/0/0.07": {
+      "robust_coverage": 0.7430508880778375,
+      "solved": 1325,
+      "family_coverage": 0.8692212233422496
+    },
+    "groups/0/0/0.2": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "groups/0/0/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "groups/0/1/0": {
+      "robust_coverage": 0.7434163851538609,
+      "solved": 1326,
+      "family_coverage": 0.8699522174942964
+    },
+    "groups/0/1/0.07": {
+      "robust_coverage": 0.7431970147469289,
+      "solved": 1325,
+      "family_coverage": 0.8698425322908303
+    },
+    "groups/0/1/0.2": {
+      "robust_coverage": 0.7431970147469289,
+      "solved": 1325,
+      "family_coverage": 0.8698425322908303
+    },
+    "groups/0/1/0.45": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/0/0": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/0/0.07": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/0/0.2": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/0/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "groups/0.5/1/0": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/1/0.07": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/1/0.2": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/0.5/1/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "groups/1/0/0": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/0/0.07": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/0/0.2": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/0/0.45": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/1/0": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/1/0.07": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/1/0.2": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "groups/1/1/0.45": {
+      "robust_coverage": 0.5551628267127408,
+      "solved": 1215,
+      "family_coverage": 0.7758254382737362
+    },
+    "extra/0/0/0": {
+      "robust_coverage": 0.7479320406073249,
+      "solved": 1333,
+      "family_coverage": 0.8722100452210283
+    },
+    "extra/0/0/0.07": {
+      "robust_coverage": 0.7468351885726643,
+      "solved": 1328,
+      "family_coverage": 0.8716616192036981
+    },
+    "extra/0/0/0.2": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/0/0/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/0/1/0": {
+      "robust_coverage": 0.7468351885726643,
+      "solved": 1328,
+      "family_coverage": 0.8716616192036981
+    },
+    "extra/0/1/0.07": {
+      "robust_coverage": 0.7468351885726643,
+      "solved": 1328,
+      "family_coverage": 0.8716616192036981
+    },
+    "extra/0/1/0.2": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/0/1/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/0.5/0/0": {
+      "robust_coverage": 0.5632771473082837,
+      "solved": 1254,
+      "family_coverage": 0.7801031612089123
+    },
+    "extra/0.5/0/0.07": {
+      "robust_coverage": 0.5606470868860434,
+      "solved": 1240,
+      "family_coverage": 0.7785675683603875
+    },
+    "extra/0.5/0/0.2": {
+      "robust_coverage": 0.5575759011889939,
+      "solved": 1226,
+      "family_coverage": 0.7770319755118629
+    },
+    "extra/0.5/0/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "extra/0.5/1/0": {
+      "robust_coverage": 0.5600565353920196,
+      "solved": 1253,
+      "family_coverage": 0.7784928552507802
+    },
+    "extra/0.5/1/0.07": {
+      "robust_coverage": 0.5599889756652471,
+      "solved": 1237,
+      "family_coverage": 0.7782385127499895
+    },
+    "extra/0.5/1/0.2": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/0.5/1/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "extra/1/0/0": {
+      "robust_coverage": 0.5618207797031544,
+      "solved": 1255,
+      "family_coverage": 0.7794572413089471
+    },
+    "extra/1/0/0.07": {
+      "robust_coverage": 0.5632771473082837,
+      "solved": 1254,
+      "family_coverage": 0.7801031612089123
+    },
+    "extra/1/0/0.2": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/1/0/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "extra/1/1/0": {
+      "robust_coverage": 0.5600016927902866,
+      "solved": 1252,
+      "family_coverage": 0.7783831700473142
+    },
+    "extra/1/1/0.07": {
+      "robust_coverage": 0.5632223047065508,
+      "solved": 1253,
+      "family_coverage": 0.7799934760054463
+    },
+    "extra/1/1/0.2": {
+      "robust_coverage": 0.555820937933537,
+      "solved": 1218,
+      "family_coverage": 0.7761544938841344
+    },
+    "extra/1/1/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "forest/0/0/0": {
+      "robust_coverage": 0.7451257868632626,
+      "solved": 1327,
+      "family_coverage": 0.8708069183489973
+    },
+    "forest/0/0/0.07": {
+      "robust_coverage": 0.7451257868632626,
+      "solved": 1327,
+      "family_coverage": 0.8708069183489973
+    },
+    "forest/0/0/0.2": {
+      "robust_coverage": 0.7434163851538609,
+      "solved": 1326,
+      "family_coverage": 0.8699522174942964
+    },
+    "forest/0/0/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "forest/0/1/0": {
+      "robust_coverage": 0.7443206338841966,
+      "solved": 1326,
+      "family_coverage": 0.8691966123908651
+    },
+    "forest/0/1/0.07": {
+      "robust_coverage": 0.7451257868632626,
+      "solved": 1327,
+      "family_coverage": 0.8708069183489973
+    },
+    "forest/0/1/0.2": {
+      "robust_coverage": 0.7434163851538609,
+      "solved": 1326,
+      "family_coverage": 0.8699522174942964
+    },
+    "forest/0/1/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "forest/0.5/0/0": {
+      "robust_coverage": 0.7547849813630082,
+      "solved": 1367,
+      "family_coverage": 0.875939342138874
+    },
+    "forest/0.5/0/0.07": {
+      "robust_coverage": 0.7530207370518736,
+      "solved": 1365,
+      "family_coverage": 0.8749749560807072
+    },
+    "forest/0.5/0/0.2": {
+      "robust_coverage": 0.7514875286642937,
+      "solved": 1356,
+      "family_coverage": 0.8739877892495127
+    },
+    "forest/0.5/0/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "forest/0.5/1/0": {
+      "robust_coverage": 0.7547301387612753,
+      "solved": 1366,
+      "family_coverage": 0.875829656935408
+    },
+    "forest/0.5/1/0.07": {
+      "robust_coverage": 0.7529658944501405,
+      "solved": 1364,
+      "family_coverage": 0.8748652708772411
+    },
+    "forest/0.5/1/0.2": {
+      "robust_coverage": 0.7455645276771269,
+      "solved": 1329,
+      "family_coverage": 0.8710262887559294
+    },
+    "forest/0.5/1/0.45": {
+      "robust_coverage": 0.5318625556335951,
+      "solved": 1215,
+      "family_coverage": 0.7600621076041865
+    },
+    "forest/1/0/0": {
+      "robust_coverage": 0.7513113353424719,
+      "solved": 1364,
+      "family_coverage": 0.8741202552260063
+    },
+    "forest/1/0/0.07": {
+      "robust_coverage": 0.6248156088467453,
+      "solved": 1290,
+      "family_coverage": 0.8108723919781431
+    },
+    "forest/1/0/0.2": {
+      "robust_coverage": 0.5621826797345681,
+      "solved": 1247,
+      "family_coverage": 0.7793353647846499
+    },
+    "forest/1/0/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    },
+    "forest/1/1/0": {
+      "robust_coverage": 0.7433589013030812,
+      "solved": 1362,
+      "family_coverage": 0.870144038206311
+    },
+    "forest/1/1/0.07": {
+      "robust_coverage": 0.7513113353424719,
+      "solved": 1364,
+      "family_coverage": 0.8741202552260063
+    },
+    "forest/1/1/0.2": {
+      "robust_coverage": 0.5613051981068397,
+      "solved": 1243,
+      "family_coverage": 0.7788966239707857
+    },
+    "forest/1/1/0.45": {
+      "robust_coverage": 0.5553821971196728,
+      "solved": 1216,
+      "family_coverage": 0.7759351234772023
+    }
+  }
+}

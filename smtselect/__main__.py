@@ -17,6 +17,15 @@ from .features import extract
 from .runner import execute, load_commands
 
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "artifacts/selector.joblib"
+COVERAGE_GROUPS = {
+    "": ("comp22", "comp23", "comp24", "cav25", "local", "panel", "rewrite", "algebra"),
+    "official": ("family25", "cross26", "temporal26", "program26"),
+    "motifs": ("graph25", "graph26", "rolling26"),
+    "multitask": ("neural25", "neural26", "neural_program26"),
+    "scrambled": ("order25", "order26", "order_program26"),
+    "robust": ("robust25", "robust26", "robust_local"),
+}
+COVERAGE_DIRS = {name: folder for folder, entries in COVERAGE_GROUPS.items() for name in entries}
 
 def read_fixed_plan(path):
     plan = json.loads(path.read_text())
@@ -91,7 +100,7 @@ def main():
     policies.add_argument("--fixed-plan", type=Path, help="use a published fixed schedule with no feature extraction")
     policies.add_argument("--fastest", choices=("comp22","comp23","comp24","cav25","local","panel"),
                           help="predict one fastest solver after formula normalization")
-    policies.add_argument("--coverage", choices=("family25","cross26","temporal26","program26","graph25","graph26","rolling26","neural25","neural26","neural_program26","order25","order26","order_program26","comp22","comp23","comp24","cav25","local","panel","rewrite","algebra"),
+    policies.add_argument("--coverage", choices=tuple(COVERAGE_DIRS),
                           help="choose exactly one solver to maximize solved-union coverage")
     parser.add_argument("--routing", choices=("cluster","cluster_only","selected","normalized_direct","raw_direct",
                                               "paper_pwc","paper_ehm","paper_cluster","small_tree","local255","majority"),
@@ -117,17 +126,14 @@ def main():
     fixed = bundle = None
     if args.coverage:
         from .coverage.serve import decide as cover
-        directory = DEFAULT_MODEL.parents[1] / "studies/coverage"
-        if args.coverage in ("family25", "cross26", "temporal26", "program26"):
-            directory = directory / "official"
-        if args.coverage in ("graph25", "graph26", "rolling26"):
-            directory = directory / "motifs"
-        if args.coverage in ("neural25","neural26","neural_program26"):
-            directory = directory / "multitask"
-        if args.coverage in ("order25","order26","order_program26"):
-            directory = directory / "scrambled"
+        directory = DEFAULT_MODEL.parents[1] / "studies/coverage" / COVERAGE_DIRS[args.coverage]
         bundle = joblib.load(directory / args.coverage / "model.joblib")
-        if (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed") or args.coverage == "algebra" or bundle.get("enriched", False):
+        uses_geometry = (
+            (args.coverage == "rewrite" and bundle["action"].mode != "canonical_fixed")
+            or args.coverage == "algebra" or bundle.get("enriched", False)
+            or ("robust" in bundle and bundle["robust"].kind != "fixed")
+        )
+        if uses_geometry:
             from .coverage.rewrite import library
             library()
         if "motif_rule" in bundle and bundle["motif_rule"].kind != "fixed":

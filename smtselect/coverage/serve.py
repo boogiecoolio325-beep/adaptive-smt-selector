@@ -13,6 +13,32 @@ from .features import surface
 
 def decide(bundle, path):
     start = perf_counter()
+    if "robust" in bundle:
+        from .rewrite import prepare as bounded
+
+        rule = bundle["robust"]
+        raw = Path(path).read_bytes()
+        if rule.kind == "fixed":
+            j = rule.anchor
+            inference = 0.0
+        else:
+            _, z, _ = bounded(raw)
+            t = perf_counter()
+            j = int(rule.predict(z[None, :])[0])
+            inference = perf_counter() - t
+        data = normalize(raw) if bundle["normalized_solver_input"] else None
+        return dict(
+            input=str(path),
+            solver=bundle["solvers"][j],
+            objective="solved_union_coverage",
+            profile=bundle["source"],
+            model=bundle["name"],
+            representation="base",
+            solver_input="normalized" if data is not None else "original",
+            total_budget_s=bundle["limit_s"],
+            feature_s=perf_counter() - start - inference,
+            inference_s=inference,
+        ), data
     if "ordered" in bundle:
         from .scrambled import features, design
         from .official_model import transform

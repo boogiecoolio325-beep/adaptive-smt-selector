@@ -1,0 +1,331 @@
+{
+  "selected": "forest/plain/contrast/0.15",
+  "scores": {
+    "fixed/plain/absolute/0": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "tree/plain/contrast/0": {
+      "solved": 8352,
+      "macro": 0.9355609732239265
+    },
+    "tree/plain/contrast/0.05": {
+      "solved": 8352,
+      "macro": 0.9355609732239265
+    },
+    "tree/plain/contrast/0.15": {
+      "solved": 8352,
+      "macro": 0.9355609732239265
+    },
+    "tree/plain/contrast/0.35": {
+      "solved": 8352,
+      "macro": 0.9355609732239265
+    },
+    "tree/plain/absolute/0": {
+      "solved": 8348,
+      "macro": 0.9688284668374738
+    },
+    "tree/plain/absolute/0.05": {
+      "solved": 8348,
+      "macro": 0.9688284668374738
+    },
+    "tree/plain/absolute/0.15": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "tree/plain/absolute/0.35": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "tree/position/contrast/0": {
+      "solved": 8349,
+      "macro": 0.9008387510017043
+    },
+    "tree/position/contrast/0.05": {
+      "solved": 8350,
+      "macro": 0.9022276398905932
+    },
+    "tree/position/contrast/0.15": {
+      "solved": 8351,
+      "macro": 0.9244498621128154
+    },
+    "tree/position/contrast/0.35": {
+      "solved": 8351,
+      "macro": 0.9244498621128154
+    },
+    "tree/position/absolute/0": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "tree/position/absolute/0.05": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "tree/position/absolute/0.15": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "tree/position/absolute/0.35": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "forest/plain/contrast/0": {
+      "solved": 8058,
+      "macro": 0.9761077062570307
+    },
+    "forest/plain/contrast/0.05": {
+      "solved": 8147,
+      "macro": 0.9772796532692243
+    },
+    "forest/plain/contrast/0.15": {
+      "solved": 8365,
+      "macro": 0.9801502650519005
+    },
+    "forest/plain/contrast/0.35": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "forest/plain/absolute/0": {
+      "solved": 7651,
+      "macro": 0.9707483530664379
+    },
+    "forest/plain/absolute/0.05": {
+      "solved": 7894,
+      "macro": 0.973948163448045
+    },
+    "forest/plain/absolute/0.15": {
+      "solved": 8345,
+      "macro": 0.9798869061727559
+    },
+    "forest/plain/absolute/0.35": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "forest/position/contrast/0": {
+      "solved": 7691,
+      "macro": 0.9712750708247272
+    },
+    "forest/position/contrast/0.05": {
+      "solved": 7743,
+      "macro": 0.9719598039105032
+    },
+    "forest/position/contrast/0.15": {
+      "solved": 7815,
+      "macro": 0.9729078958754237
+    },
+    "forest/position/contrast/0.35": {
+      "solved": 8344,
+      "macro": 0.9798737382287988
+    },
+    "forest/position/absolute/0": {
+      "solved": 7758,
+      "macro": 0.9721573230698617
+    },
+    "forest/position/absolute/0.05": {
+      "solved": 8345,
+      "macro": 0.9798869061727559
+    },
+    "forest/position/absolute/0.15": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "forest/position/absolute/0.35": {
+      "solved": 8349,
+      "macro": 0.9799395779485849
+    },
+    "extra/plain/contrast/0": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/plain/contrast/0.05": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/plain/contrast/0.15": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/plain/contrast/0.35": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/plain/absolute/0": {
+      "solved": 7577,
+      "macro": 0.969773925213603
+    },
+    "extra/plain/absolute/0.05": {
+      "solved": 7840,
+      "macro": 0.9732370944743545
+    },
+    "extra/plain/absolute/0.15": {
+      "solved": 8036,
+      "macro": 0.9758180114899717
+    },
+    "extra/plain/absolute/0.35": {
+      "solved": 8334,
+      "macro": 0.9797420587892264
+    },
+    "extra/position/contrast/0": {
+      "solved": 8327,
+      "macro": 0.9796498831815258
+    },
+    "extra/position/contrast/0.05": {
+      "solved": 8344,
+      "macro": 0.9798737382287988
+    },
+    "extra/position/contrast/0.15": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/position/contrast/0.35": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "extra/position/absolute/0": {
+      "solved": 7836,
+      "macro": 0.9731844226985257
+    },
+    "extra/position/absolute/0.05": {
+      "solved": 8013,
+      "macro": 0.9755151487789555
+    },
+    "extra/position/absolute/0.15": {
+      "solved": 8100,
+      "macro": 0.9766607599032344
+    },
+    "extra/position/absolute/0.35": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "boost/plain/contrast/0": {
+      "solved": 7693,
+      "macro": 0.9744496739993304
+    },
+    "boost/plain/contrast/0.05": {
+      "solved": 7701,
+      "macro": 0.9714067502642995
+    },
+    "boost/plain/contrast/0.15": {
+      "solved": 7804,
+      "macro": 0.9727630484918942
+    },
+    "boost/plain/contrast/0.35": {
+      "solved": 8354,
+      "macro": 0.980005417668371
+    },
+    "boost/plain/absolute/0": {
+      "solved": 7819,
+      "macro": 0.9669970275382018
+    },
+    "boost/plain/absolute/0.05": {
+      "solved": 8040,
+      "macro": 0.9690132816182488
+    },
+    "boost/plain/absolute/0.15": {
+      "solved": 8338,
+      "macro": 0.9729373289175035
+    },
+    "boost/plain/absolute/0.35": {
+      "solved": 8350,
+      "macro": 0.9735772036554212
+    },
+    "boost/position/contrast/0": {
+      "solved": 7634,
+      "macro": 0.9660156865147892
+    },
+    "boost/position/contrast/0.05": {
+      "solved": 7635,
+      "macro": 0.9660288544587464
+    },
+    "boost/position/contrast/0.15": {
+      "solved": 7637,
+      "macro": 0.9705640018510368
+    },
+    "boost/position/contrast/0.35": {
+      "solved": 7646,
+      "macro": 0.9706825133466518
+    },
+    "boost/position/absolute/0": {
+      "solved": 8159,
+      "macro": 0.9673125946278014
+    },
+    "boost/position/absolute/0.05": {
+      "solved": 8316,
+      "macro": 0.9732085012246188
+    },
+    "boost/position/absolute/0.15": {
+      "solved": 8347,
+      "macro": 0.9799132420606704
+    },
+    "boost/position/absolute/0.35": {
+      "solved": 8347,
+      "macro": 0.9799132420606704
+    },
+    "mlp/plain/contrast/0": {
+      "solved": 8199,
+      "macro": 0.858249663142495
+    },
+    "mlp/plain/contrast/0.05": {
+      "solved": 8209,
+      "macro": 0.8583813425820672
+    },
+    "mlp/plain/contrast/0.15": {
+      "solved": 8228,
+      "macro": 0.8586315335172546
+    },
+    "mlp/plain/contrast/0.35": {
+      "solved": 8245,
+      "macro": 0.8588553885645276
+    },
+    "mlp/plain/absolute/0": {
+      "solved": 7691,
+      "macro": 0.8432999955927698
+    },
+    "mlp/plain/absolute/0.05": {
+      "solved": 7700,
+      "macro": 0.8449926407317293
+    },
+    "mlp/plain/absolute/0.15": {
+      "solved": 7709,
+      "macro": 0.8673202065056093
+    },
+    "mlp/plain/absolute/0.35": {
+      "solved": 7787,
+      "macro": 0.8667731724909289
+    },
+    "mlp/position/contrast/0": {
+      "solved": 7173,
+      "macro": 0.9392161593245975
+    },
+    "mlp/position/contrast/0.05": {
+      "solved": 7175,
+      "macro": 0.9392424952125117
+    },
+    "mlp/position/contrast/0.15": {
+      "solved": 7177,
+      "macro": 0.937694697457082
+    },
+    "mlp/position/contrast/0.35": {
+      "solved": 7198,
+      "macro": 0.9379712242801838
+    },
+    "mlp/position/absolute/0": {
+      "solved": 7389,
+      "macro": 0.8391096870920287
+    },
+    "mlp/position/absolute/0.05": {
+      "solved": 7411,
+      "macro": 0.8409735155024323
+    },
+    "mlp/position/absolute/0.15": {
+      "solved": 7434,
+      "macro": 0.8412763782134486
+    },
+    "mlp/position/absolute/0.35": {
+      "solved": 7521,
+      "macro": 0.8566681997915702
+    }
+  },
+  "training": 10283,
+  "training_union": 8677
+}

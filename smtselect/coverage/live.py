@@ -28,7 +28,7 @@ def init(cpu_queue, bins, directory):
     os.sched_setaffinity(0, {cpu})
     limits = threadpool_limits(1)
     bundle = joblib.load(directory / "model.joblib")
-    if bundle["source"] == "algebra" or bundle["action"].mode != "canonical_fixed":
+    if bundle["source"] in ("algebra", "robust_local") or bundle["action"].mode != "canonical_fixed":
         library()
     commands = dict(zip(LOCAL, [[bins[0]], [bins[1]], [bins[2], "--mcsat-l2o"]]))
 
@@ -177,13 +177,23 @@ def score():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=("measure", "score"))
-    p.add_argument("--profile", choices=("rewrite", "algebra"), default="rewrite")
+    p.add_argument("--profile", choices=("rewrite", "algebra", "robust_local"), default="rewrite")
     p.add_argument("--formulas", type=Path)
     p.add_argument("--bins", nargs=3)
     p.add_argument("--cache", type=Path)
     p.add_argument("--workers", type=int, default=40)
     a = p.parse_args()
-    if a.profile == "algebra":
+    if a.profile == "robust_local":
+        from .robust_data import DIR as robust_directory, check
+
+        directory = robust_directory / a.profile
+        if a.stage == "measure":
+            run(a.formulas, a.bins, a.workers, a.cache, directory, lambda: check(directory))
+        else:
+            from .robust_score import score as robust_score
+
+            robust_score(a.profile)
+    elif a.profile == "algebra":
         from .algebra_data import DIR as algebra_directory, verify_freeze
 
         if a.stage == "measure":

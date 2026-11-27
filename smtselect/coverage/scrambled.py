@@ -45,20 +45,22 @@ def one(task):
     year, row, root, binpath, cache = task
     k = row["instance"]
     original = (root / k).read_bytes()
-    executable,_=formula_input(original)
+    executable, _ = formula_input(original)
     if hashlib.sha256(executable).hexdigest() != row["formula_sha256"]:
         raise ValueError("source digest mismatch: " + k)
-    args=[str(binpath), "-term_annot", "pattern", "-seed", str(SEEDS[year])]
-    run=subprocess.run(args,input=original,capture_output=True)
-    method="competition_command"
+    args = [str(binpath), "-term_annot", "pattern", "-seed", str(SEEDS[year])]
+    run = subprocess.run(args, input=original, capture_output=True)
+    method = "competition_command"
     if run.returncode and b"Encountered non-SMT-COMP command" in run.stderr:
         # The public source edition contains optional commands on a few formulas.
         # Retain the entire test population and mark these reconstructions separately.
-        method="without_auxiliary_commands"
-        run=subprocess.run(args,input=b"(set-logic QF_NIA)\n"+executable+b"\n(check-sat)\n",capture_output=True)
+        method = "without_auxiliary_commands"
+        run = subprocess.run(
+            args, input=b"(set-logic QF_NIA)\n" + executable + b"\n(check-sat)\n", capture_output=True
+        )
     if run.returncode:
         raise ValueError(f"scrambler error for {k}: {run.stderr[:250]!r}")
-    data=run.stdout
+    data = run.stdout
     dst = cache / str(year) / k
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
@@ -78,19 +80,27 @@ def one(task):
 
 def build(root, binary, cache, workers):
     # The official scrambler recursively prints nested terms and requests a 1 GiB stack.
-    soft,hard=resource.getrlimit(resource.RLIMIT_STACK)
-    limit=1<<30
-    if hard!=resource.RLIM_INFINITY:
-        limit=min(limit,hard)
-    if soft!=resource.RLIM_INFINITY and soft<limit:
-        resource.setrlimit(resource.RLIMIT_STACK,(limit,hard))
+    soft, hard = resource.getrlimit(resource.RLIMIT_STACK)
+    limit = 1 << 30
+    if hard != resource.RLIM_INFINITY:
+        limit = min(limit, hard)
+    if soft != resource.RLIM_INFINITY and soft < limit:
+        resource.setrlimit(resource.RLIMIT_STACK, (limit, hard))
     for year, source in ((2025, DATASET), (2026, DATASET_2026)):
         items = read_table(source)
         with (
             ProcessPoolExecutor(workers) as pool,
             writer(
                 DIR / f"features_{year}.csv.gz",
-                ["instance", "source_sha256", "scrambled_sha256", "reconstruction", "feature_s", *FEATURES, *POSITIONS],
+                [
+                    "instance",
+                    "source_sha256",
+                    "scrambled_sha256",
+                    "reconstruction",
+                    "feature_s",
+                    *FEATURES,
+                    *POSITIONS,
+                ],
             ) as out,
         ):
             for i, r in enumerate(

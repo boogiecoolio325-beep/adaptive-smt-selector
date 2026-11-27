@@ -132,7 +132,7 @@ def prepare_data(earlier, current, cache, workers):
     )
 
 
-def time_batch(rows, rep, side, cache, bins, workers, existing):
+def time_batch(rows, rep, side, cache, bins, workers, existing, directory=DIR):
     allruns = {r["instance"]: [] for r in rows}
     for run in existing:
         if run["instance"] in allruns:
@@ -149,7 +149,7 @@ def time_batch(rows, rep, side, cache, bins, workers, existing):
         print(side, rep, i + len(keys), "/", len(missing), flush=True)
     if any(len(v) != 9 for v in allruns.values()):
         raise ValueError("incomplete trial set")
-    with writer(DIR / f"{side}_{rep}_runs.csv.gz", RUN_KEYS) as out:
+    with writer(directory / f"{side}_{rep}_runs.csv.gz", RUN_KEYS) as out:
         for runs in allruns.values():
             out.writerows(runs)
 
