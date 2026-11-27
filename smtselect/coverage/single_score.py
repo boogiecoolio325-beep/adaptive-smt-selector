@@ -106,6 +106,19 @@ def grade(predictions, runs, cutoffs, official=False):
                 for i, s in enumerate(SOLVERS)
             },
         )
+        successes = fixed.sum(axis=1)
+        detail["where_choice_matters"] = {}
+        for key, subset in (
+            ("one_or_two", (successes == 1) | (successes == 2)),
+            ("one", successes == 1),
+            ("two", successes == 2),
+        ):
+            detail["where_choice_matters"][key] = {
+                "eligible": int(subset.sum()),
+                "correct_choice": int(member[subset].sum()),
+                "fixed": {s: int(fixed[subset, j].sum()) for j, s in enumerate(SOLVERS)},
+                "expected_uniform_random_hits": float(successes[subset].sum() / len(SOLVERS)),
+            }
         set_id = fixed @ np.array([1, 2, 4], int)
         detail["by_solvable_set"] = {}
         for bits in range(8):

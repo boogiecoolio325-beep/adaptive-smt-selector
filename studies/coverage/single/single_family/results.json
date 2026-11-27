@@ -66,6 +66,38 @@
         "coverage": 0.5005675368898979
       }
     },
+    "where_choice_matters": {
+      "one_or_two": {
+        "eligible": 7329,
+        "correct_choice": 5576,
+        "fixed": {
+          "z3": 5977,
+          "cvc5": 964,
+          "yices2": 5496
+        },
+        "expected_uniform_random_hits": 4145.666666666667
+      },
+      "one": {
+        "eligible": 2221,
+        "correct_choice": 1057,
+        "fixed": {
+          "z3": 1181,
+          "cvc5": 159,
+          "yices2": 881
+        },
+        "expected_uniform_random_hits": 740.3333333333334
+      },
+      "two": {
+        "eligible": 5108,
+        "correct_choice": 4519,
+        "fixed": {
+          "z3": 4796,
+          "cvc5": 805,
+          "yices2": 4615
+        },
+        "expected_uniform_random_hits": 3405.3333333333335
+      }
+    },
     "by_solvable_set": {
       "none": {
         "instances": 4825,
