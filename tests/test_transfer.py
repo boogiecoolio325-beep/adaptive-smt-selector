@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import numpy as np
@@ -12,6 +13,34 @@ from smtselect.fastest.local import query_snapshots
 
 
 class TransferTests(unittest.TestCase):
+    def test_published_cav_graph_hits_match_three_independent_runs_per_formula(self):
+        from smtselect.study.data import read_table
+        from smtselect.coverage.single_features import DIR as single
+        from smtselect.coverage.single_train import PROGRAM_FOLDS
+        from smtselect.coverage.transfer_data import DIR as transfer
+
+        totals = np.zeros(3 + len(SOLVERS), dtype=int)
+        seen = set()
+        for fold in PROGRAM_FOLDS:
+            valid = {}
+            for r in read_table(single / fold / "reference.csv.gz"):
+                candidates = valid.setdefault(r["instance"], {})
+                self.assertNotIn(r["solver"], candidates)
+                candidates[r["solver"]] = r["status"] in {"sat", "unsat"} and float(r["seconds"]) <= 300.0
+            held = read_table(transfer / ("structure_" + fold) / "predictions.csv.gz")
+            self.assertEqual({r["instance"] for r in held}, set(valid))
+            for r in held:
+                key = r["instance"]
+                self.assertNotIn(key, seen)
+                seen.add(key)
+                flags = valid[key]
+                self.assertEqual(set(flags), set(SOLVERS))
+                totals += [any(flags.values()), flags[r["solver"]], flags[r["baseline_solver"]], *(flags[s] for s in SOLVERS)]
+        report = json.loads((transfer / "cav_results.json").read_text())["combined"]
+        self.assertEqual(report["total"], len(seen))
+        self.assertEqual(totals.tolist(), [report["prediction"]["union"], report["prediction"]["solved"],
+                         report["control"]["solved"], *(report["fixed"][s]["solved"] for s in SOLVERS)])
+
     def test_snapshots_follow_query_positions_and_pop_scoped_declarations(self):
         raw = b"""(set-logic QF_NIA)
 (set-info :status unknown) (declare-const x Int) (assert (> x 0)) (check-sat)

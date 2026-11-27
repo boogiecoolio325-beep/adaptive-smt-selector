@@ -1,0 +1,9 @@
+{
+  "instances": 9842,
+  "choices": {
+    "z3": 8126,
+    "yices2": 1701,
+    "cvc5": 15
+  },
+  "freeze_sha256": "8a9362b27e398d97556fef5d74cae526f406d66c0d2b94ecef2412be4d711679"
+}
