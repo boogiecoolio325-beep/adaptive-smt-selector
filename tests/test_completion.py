@@ -11,6 +11,23 @@ from smtselect.coverage import completion_model as model
 
 
 class CompletionTests(unittest.TestCase):
+    def test_full_run_is_prioritized_before_historical_structures_are_deduplicated(self):
+        from smtselect.coverage.completion_train import isolate_observations
+        from smtselect.coverage.single_features import ID_FIELDS
+        from smtselect.coverage.transfer_data import program_id
+
+        shared = {key: "same formula" for key in ID_FIELDS}
+        short = dict(shared, instance="f/a/short.smt2", budget_s=300)
+        full = dict(shared, instance="f/b/full.smt2", budget_s=1200)
+        held = dict({key: "held identity" for key in ID_FIELDS},
+                    instance="f/held/test.smt2", cohort="new_query", program="held")
+        self.assertEqual(isolate_observations([short, full], [held]), [full])
+        held["formula_sha256"] = full["formula_sha256"]
+        self.assertEqual(isolate_observations([short, full], [held]), [])
+        held["formula_sha256"] = "unseen formula"
+        held.update(cohort="unseen_program", program=program_id(full["instance"]))
+        self.assertNotIn(full, isolate_observations([short, full], [held]))
+
     def test_promotion_and_serving_require_both_comparators_and_the_frozen_model(self):
         from smtselect.data import digest
         from smtselect.coverage.completion_score import promotion

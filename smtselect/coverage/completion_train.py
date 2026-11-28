@@ -19,7 +19,7 @@ from .single_features import DIR as SINGLE, ID_FIELDS
 from .single_score import align
 from .single_train import isolated
 from .standalone import DIR as STRICT, LIMIT, SOLVERS
-from .transfer_data import DIR as TRANSFER, bind_allocation, disjoint, program_id, signatures
+from .transfer_data import DIR as TRANSFER, bind_allocation, program_id
 from .transfer_inputs import Features, cohort_features, measurements
 from .window_train import group_weights, historical_times
 
@@ -44,6 +44,14 @@ def historical(store):
     return manifests, records
 
 
+def isolate_observations(rows, held):
+    reserved = {r["program"] for r in held if r["cohort"] == "unseen_program"}
+    eligible = [r for r in rows if program_id(r["instance"]) not in reserved]
+    # Prioritize full runs before the shared isolator removes duplicate structures.
+    ordered = sorted(eligible, key=lambda r: (-float(r["budget_s"]), r["instance"]))
+    return isolated(ordered, held, None)
+
+
 def datasets(preliminary=False):
     store = Features()
     held = cohort_features(store, verified_manifest("test"), "cav")
@@ -53,15 +61,7 @@ def datasets(preliminary=False):
     if not preliminary:
         rows.extend(development)
         records.extend(measurements(DIR / "development", HOSTS[:2], development))
-    candidates = isolated([r for r in rows if program_id(r["instance"]) not in reserved], held, None)
-    forbidden = signatures(held)
-    local = []
-    # A complete measurement is retained ahead of a censored duplicate of the same structure.
-    for row in sorted(candidates, key=lambda r: (-float(r["budget_s"]), r["instance"])):
-        if disjoint(row, forbidden):
-            local.append(row)
-            for key, values in zip(ID_FIELDS, forbidden):
-                values.add(row[key])
+    local = isolate_observations(rows, held)
     ids = {r["instance"] for r in local}
     times = align(local, [r for r in records if r["instance"] in ids])
     caps = np.array([float(r["budget_s"]) for r in local])
