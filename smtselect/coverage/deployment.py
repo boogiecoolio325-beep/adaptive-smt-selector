@@ -19,6 +19,14 @@ def deployed_profile(role, root=DIR):
 
 
 def serving_profile(role, root):
+    completion = root / "completion/release.json"
+    if role == "primary" and completion.is_file():
+        selection = json.loads(completion.read_text())
+        if selection["promoted"]:
+            name = selection["profile"]
+            if name != "completion_primary" or digest(root / "completion" / name / "model.joblib") != selection["model_sha256"]:
+                raise ValueError("different promoted completion model")
+            return name
     release = root / "transfer/release.json"
     if role == "primary" and release.is_file():
         selection = json.loads(release.read_text())
