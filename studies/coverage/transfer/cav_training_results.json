@@ -1,0 +1,137 @@
+{
+  "criterion": "selected solver belongs to the successful solver set",
+  "budget_s": 300,
+  "in_sample": "frozen model evaluated on its own outer-fold training rows",
+  "development": "source-program-held fourfold validation within each outer training set",
+  "folds": {
+    "cav_fold0": {
+      "training_instances": 17408,
+      "training_programs": 1091,
+      "training_union": 14510,
+      "training_fit_hits": 14305,
+      "training_fit_coverage": 0.9858718125430738,
+      "development_union": 14510,
+      "development_hits": 14014,
+      "development_coverage": 0.965816678152998,
+      "winner": [
+        "boost",
+        1.0,
+        1.0
+      ],
+      "baseline_model": "extra",
+      "test_instances": 4679,
+      "test_programs": 412,
+      "test_union": 3612,
+      "test_hits": 3468,
+      "fixed_test_hits": {
+        "z3": 3316,
+        "cvc5": 2188,
+        "yices2": 3206
+      },
+      "source_sha256": {
+        "model.joblib": "6107628930110a0b009add9617d26f2108eb09a9cfd352d9682cf75c11ccf694",
+        "training.csv.gz": "c3a385f9ec64b3b5281ccc05ed015b1a9aa5ba6ea7404aaee24533b93b4d7233",
+        "validation.json": "a16b639a5025e0563503b7e950f341fcbdef198a202bb2191bb89764b3645988",
+        "predictions.csv.gz": "d27bfd21ae85bb3ebe6bd683c088a80265b53c631521289cca7d8a3fa5f91dfc",
+        "freeze.json": "8730c4ca0f784d05f202d1f640fafd7979e25219d322472fcbe498c2d5b54f67"
+      }
+    },
+    "cav_fold1": {
+      "training_instances": 18193,
+      "training_programs": 1112,
+      "training_union": 14817,
+      "training_fit_hits": 14730,
+      "training_fit_coverage": 0.9941283660660053,
+      "development_union": 14817,
+      "development_hits": 14282,
+      "development_coverage": 0.9638928258081932,
+      "winner": [
+        "boost",
+        1.0,
+        0.6
+      ],
+      "baseline_model": "extra",
+      "test_instances": 4843,
+      "test_programs": 398,
+      "test_union": 3517,
+      "test_hits": 3313,
+      "fixed_test_hits": {
+        "z3": 3184,
+        "cvc5": 2349,
+        "yices2": 3086
+      },
+      "source_sha256": {
+        "model.joblib": "11b1b4874dd0bf1899d7bda41793c164118deee73ebf5146f5b7d1d024266156",
+        "training.csv.gz": "e388abe23421a21fee13647c4548dcf4714a6378aa51d6f0a780db24433b9d2d",
+        "validation.json": "ce7d68ba13e0126e2d9a99d926a3284338c0cdc9af158405fab9f4c5a94bd27a",
+        "predictions.csv.gz": "0728f905507e0d789c14a3c55da557de68d762d4d9310a60397666e713a583ab",
+        "freeze.json": "fbccba95640bb010816845b84ec4464b4ba31a4e5288241856c9b09b3f08776a"
+      }
+    },
+    "cav_fold2": {
+      "training_instances": 12710,
+      "training_programs": 1124,
+      "training_union": 10046,
+      "training_fit_hits": 10026,
+      "training_fit_coverage": 0.9980091578737806,
+      "development_union": 10046,
+      "development_hits": 9675,
+      "development_coverage": 0.9630698785586304,
+      "winner": [
+        "baseline",
+        1.0,
+        0.0
+      ],
+      "baseline_model": "extra",
+      "test_instances": 9842,
+      "test_programs": 387,
+      "test_union": 8537,
+      "test_hits": 8261,
+      "fixed_test_hits": {
+        "z3": 8049,
+        "cvc5": 6169,
+        "yices2": 7974
+      },
+      "source_sha256": {
+        "model.joblib": "c727ae32b343b48d3a14c9be53749f730a942fe4af9e474cfc906688c2ef71ac",
+        "training.csv.gz": "f719f11689b0518fe8fdec7affb74b580ad0d20002cced4be80a3840ca543b9b",
+        "validation.json": "e9fd581c1ec828e9c42866140e576de9c7410e780c544cd6c2822d70960e86eb",
+        "predictions.csv.gz": "bdca49b29d85e9b6aad26f1480b2c9f8ff05de863342125a692e27579095460f",
+        "freeze.json": "8a9362b27e398d97556fef5d74cae526f406d66c0d2b94ecef2412be4d711679"
+      }
+    },
+    "cav_fold3": {
+      "training_instances": 16164,
+      "training_programs": 1091,
+      "training_union": 13538,
+      "training_fit_hits": 13325,
+      "training_fit_coverage": 0.984266509085537,
+      "development_union": 13538,
+      "development_hits": 13086,
+      "development_coverage": 0.9666124981533462,
+      "winner": [
+        "boost",
+        1.0,
+        1.0
+      ],
+      "baseline_model": "boost",
+      "test_instances": 5994,
+      "test_programs": 424,
+      "test_union": 4654,
+      "test_hits": 4497,
+      "fixed_test_hits": {
+        "z3": 4312,
+        "cvc5": 2778,
+        "yices2": 4121
+      },
+      "source_sha256": {
+        "model.joblib": "07e007c778f231d56c5b3df726a8781cd2b243d0226b61eab015563d3740a3b6",
+        "training.csv.gz": "daa88f93ac057c02e0b3258383ee8a095e6910c430ffbe3191c49eacb7b2e7f5",
+        "validation.json": "6608d5cb96e8dbe1c850fd771a5839fe31dc3831945befa38ac730c64a5d7059",
+        "predictions.csv.gz": "921f5c07ccbaf0c8cc97afc15b54f59c4c91638f8cf442addd60c4ecc1aa66e4",
+        "freeze.json": "4b2d82d0641d65aa99ec68d0fb56d2508239af65a0cb9894621e7dcfdc26292e"
+      }
+    }
+  },
+  "unique_outer_test_instances": 25358
+}
