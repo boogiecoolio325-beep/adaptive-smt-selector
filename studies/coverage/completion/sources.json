@@ -1,0 +1,16 @@
+{
+  "selection_sources": {
+    "studies/coverage/single/matched.csv.gz": "2f901958c0d6128a7fc782286d78a00739407ff5d2795d9168ffadc76fc829b8",
+    "studies/coverage/single/later.csv.gz": "1be5dace30a4f7c8f2f4442a685edb5f856062cad015444a14a837c72658eceb",
+    "studies/coverage/transfer/development.csv.gz": "029c11c9eca873925482e6de45381d95217d1c48b6e619fcf69bf5dae75634dc",
+    "studies/coverage/transfer/archive_test.csv.gz": "e8d2f85ddd1c1ebba435cf63e9152129422f8ba8b3cc80909e60e2db919811b9",
+    "studies/coverage/single/cav.csv.gz": "346eb52294d902b3acefe2c16df238bb8604e259f011493899709040789e868f"
+  },
+  "solver_configuration_sha256": "6e90ce4dbf83792b16a1ae902fe1d86ec19c9659f8f264f060e870dc60018f73",
+  "unique_unmeasured": 12579,
+  "remaining_programs": 491,
+  "held_programs": 122,
+  "unseen_program": 3210,
+  "new_query": 2048,
+  "development": 4096
+}

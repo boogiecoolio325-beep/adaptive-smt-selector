@@ -20,7 +20,7 @@
 
 ## 使用
 
-从仓库根目录运行。默认使用 `--coverage primary`，对应在查看 2026 单引擎实测成绩前冻结的 `window_temporal`。训练使用相同求解器版本的历史实测，并以较低权重利用 CAV 旧版本的运行记录，按源程序留出验证。部署预算为 1200 秒。若要求历史训练样本与本次测试连源程序也完全不同，使用 `--coverage unseen_program`，对应独立训练的 `window_cold`。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。预处理首次使用时通过 C++17 编译器编译结构提取模块，后续调用复用缓存。[部署选择记录](studies/coverage/single/deployment.json)
+从仓库根目录运行。默认使用 `--coverage primary`，对应在新增 3,484 题的成绩公布前冻结、并通过发布条件的 `structure_primary`。训练使用相同求解器版本的历史实测，并以较低权重利用 CAV 旧版本的运行记录，按源程序留出验证。部署预算为 1200 秒。若要求原 2026 测试与历史训练连源程序也完全不同，使用 `--coverage unseen_program`，对应独立训练的 `window_cold`。一次传入多个文件会复用模型，每题输出一行 JSON，包含实际所选求解器和选择开销。预处理首次使用时通过 C++17 编译器编译结构提取模块，后续调用复用缓存。[当前发布记录](studies/coverage/transfer/release.json) · [原部署选择记录](studies/coverage/single/deployment.json)
 
 ```bash
 python3 -m venv .venv
